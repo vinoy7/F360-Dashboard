@@ -762,6 +762,130 @@
     .scroll-area:hover { scrollbar-color: #D4D4D6 transparent; }
     .scroll-area::-webkit-scrollbar-thumb { background: transparent; transition: background 200ms ease; }
     .scroll-area:hover::-webkit-scrollbar-thumb { background: #D4D4D6; }
+
+    /* ===== FuseAgents: Risk Analyst (spec: FuseAgents v1, 2 Dec 2026) ===== */
+    #agents-view { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); } /* 70% agent, 30% chat; shown with display:grid */ /* beats inline display:flex */
+    .ag-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .ag-title { font-size: 28px; font-weight: 400; line-height: 36px; letter-spacing: -0.56px; color: #262626; margin: 0; }
+    .ag-sub { font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; }
+    .ag-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .ag-table { outline: 1px solid #EDEDED; outline-offset: -1px; border-radius: 8px; overflow: hidden; }
+    .ag-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(128px, 1.2fr) minmax(144px, 1.4fr) 184px 136px 152px; min-width: 744px; /* chevron column dropped (row is clickable); 744 fits the 70% column from ~1400px */ align-items: center; width: 100%; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
+    .ag-row > * { padding: 0 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ag-row.head { height: 40px; background: #F4F4F5; color: #8C8D8F; font-size: 12px; line-height: 16px; letter-spacing: 0; }
+    .ag-row:not(.head) { height: 76px; border-top: 1px solid #EDEDED; cursor: pointer; }
+    .ag-row:not(.head):hover { background: #F9FAFB; }
+    .ag-row.urgent { box-shadow: inset 4px 0 0 #CC2828; } /* red edge: Review rows waiting for action */
+    .ag-row.fresh { animation: ag-flash 1600ms ease-out; }
+    @keyframes ag-flash { from { background: #F4F4F5; } }
+    .ag-row:not(.head):focus-visible { outline: 2px solid #623CEA; outline-offset: -2px; }
+    .ag-row .ag-cta { min-width: 100px; height: 32px; font-size: 12px; line-height: 16px; letter-spacing: 0; padding: 0 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    #ag-state-tabs .tab-btn { flex: none; padding: 6px 16px; } /* tabs size to their labels */
+    .ag-row > *:first-child { padding-left: 16px; }
+    .ag-row > span > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* long names and reasons end in … */
+    #agents-view { font-variant-numeric: tabular-nums; } /* money lines up */
+    .ag-red { color: #CC2828; } .ag-red-strong { color: #CC2828; font-weight: 500; }
+    .ag-trend { display: flex; gap: 3px; }
+    .ag-trend > i { width: 10px; height: 16px; border-radius: 1px; display: block; } /* last-10 bars, same colours as Credit Intelligence */
+    .ag-empty { padding: 48px 16px; text-align: center; color: #8C8D8F; font-size: 16px; line-height: 24px; border-top: 1px solid #EDEDED; }
+    .ag-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; color: #262626; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: -0.24px; }
+    .ag-chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; } .ag-chip.review::before { background: #CC2828; }
+    .ag-chip.watch::before { background: #E07509; }
+    .ag-cents { font-size: 12px; }
+    /* Detail page (replaces list inside the white container) */
+    #ag-main.scroll-area { padding: 16px; gap: 24px; } /* 16px all round on the FuseAgents page (dashboard keeps 48/72) */
+    #agents-view.detail #ag-main > :not(#ag-detail), #agents-view:not(.detail) #ag-detail { display: none !important; }
+    #ag-chat { border-left: 1px solid #EDEDED; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+    .agc-head { padding: 16px; border-bottom: 1px solid #EDEDED; display: flex; flex-direction: column; }
+    .agc-log { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; }
+    .agc-item { display: flex; flex-direction: column; gap: 4px; animation: agr-fade 200ms ease-out; }
+    .agc-bubble { padding: 8px 12px; border-radius: 12px; font-size: 14px; line-height: 20px; letter-spacing: 0; color: #262626; overflow-wrap: anywhere; }
+    .agc-item.agent .agc-bubble { background: #fff; border: 1px solid #EDEDED; border-top-left-radius: 4px; }
+    .agc-item.user { align-items: flex-end; }
+    .agc-item.user .agc-bubble { background: #fff; border: 1px solid #E3E3E5; border-top-right-radius: 4px; max-width: 88%; }
+    .agc-event { display: flex; gap: 8px; font-size: 14px; line-height: 20px; letter-spacing: 0; color: #8C8D8F; }
+    .agc-event::before { content: ''; width: 6px; height: 6px; margin-top: 7px; border-radius: 50%; background: #D4D4D6; flex-shrink: 0; }
+    .agc-steps { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .agc-steps li { display: flex; align-items: flex-start; gap: 8px; color: #8C8D8F; }
+    .agc-steps li i { width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #D4D4D6; flex-shrink: 0; position: relative; }
+    .agc-steps li.running { color: #262626; }
+    .agc-steps li.running i { box-shadow: inset 0 0 0 1.5px #D7CCFF; }
+    .agc-steps li.running i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid transparent; border-top-color: #623CEA; animation: refresh-spin 0.8s linear infinite; }
+    .agc-steps li.done { color: #262626; }
+    .agc-steps li.done i { background: #0E8F53; box-shadow: none; }
+    .agc-bubble p { margin: 0; } .agc-bubble p + p { margin-top: 8px; }
+    #ag-chat .ag-sub { font-size: 14px; line-height: 20px; letter-spacing: 0; } /* chat panel text all 14 */
+    .agc-item details summary { cursor: pointer; color: #623CEA; margin-top: 4px; list-style: none; }
+    .agc-form { padding: 12px 16px 16px; border-top: 1px solid #EDEDED; display: flex; flex-direction: column; gap: 8px; }
+    .agc-form textarea { font: inherit; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; border: 1px solid #D4D4D6; border-radius: 8px; padding: 8px 12px; resize: none; }
+    .agc-form textarea:focus { outline: 2px solid #623CEA; outline-offset: -1px; border-color: transparent; }
+    .ag-table { overflow-x: auto; } /* narrow screens: scroll sideways inside the table */
+    #ag-detail { display: flex; flex-direction: column; gap: 16px; animation: agr-fade 200ms ease-out; }
+    .agp-head { display: flex; align-items: center; gap: 12px; }
+    .agp-back { all: unset; box-sizing: border-box; width: 40px; height: 40px; border-radius: 8px; border: 1px solid #E3E3E5; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .agp-back:hover { background: #F4F4F5; }
+    .agp-back:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
+    .agp-grid { display: flex; flex-direction: column; gap: 16px; }
+    .agf-chart { position: relative; height: 160px; margin: 8px 0 12px; }
+    .agf-grid { position: absolute; left: 32px; right: 0; border-top: 1px dashed #EDEDED; }
+    .agf-grid > span { position: absolute; left: -32px; top: -8px; width: 24px; text-align: right; font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    .agf-bars { position: absolute; inset: 0 0 0 40px; display: flex; align-items: flex-end; gap: 8px; }
+    .agf-bars > i { flex: 1; max-width: 40px; border-radius: 4px 4px 0 0; display: block; position: relative; z-index: 1; }
+    .agf-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-left: 40px; font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    .agf-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .agf-legend i { width: 12px; height: 12px; border-radius: 2px; display: block; }
+    .agd-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
+    .agd-stats > div { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid #EDEDED; font-size: 16px; line-height: 24px; }
+    .agd-stats > div > span:first-child { font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    .agd-stats .agd-bar { margin: 4px 0 0; }
+    .agp-card { border: 1px solid #EDEDED; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    /* Dialog, toast, run modal: data-no-lisse so the squircle clip doesn't cut their shadows */
+    #ag-scrim { position: fixed; inset: 0; background: rgba(38,38,38,0.3); z-index: 300; display: none; }
+    #ag-scrim.open { display: block; }
+    .agd-label { font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; margin-bottom: 8px; }
+    .agd-text { font-size: 16px; line-height: 24px; letter-spacing: -0.32px; margin: 0; }
+    .agd-action { border: 1px solid #EDEDED; background: #fff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .agd-bar { height: 8px; border-radius: 4px; background: #F4F4F5; overflow: hidden; margin: 8px 0 4px; }
+    .agd-bar > div { height: 100%; border-radius: 4px; }
+    .ag-btn { min-width: 100px; height: 40px; padding: 0 16px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -0.32px; cursor: pointer; border: 1px solid #623CEA; background: #fff; color: #623CEA; text-align: center; }
+    .ag-btn.primary { background: #623CEA; color: #fff; }
+    .ag-btn:disabled { border-color: #D7CCFF; color: #D7CCFF; cursor: default; }
+    .ag-btn.primary:disabled { background: #D7CCFF; color: #fff; }
+    .ag-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #623CEA; } /* selected verdict: thicker border, no fill */
+    .ag-btn:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
+    #ag-dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; background: #fff; border-radius: 16px; padding: 24px; z-index: 400; box-shadow: 0 8px 32px rgba(0,0,0,0.16); display: none; flex-direction: column; gap: 24px; text-align: center; color: #262626; }
+    #ag-dialog.open { display: flex; }
+    #ag-dialog label { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 8px; text-align: left; font-size: 16px; line-height: 24px; cursor: pointer; }
+    #ag-dialog label:hover { background: #F9FAFB; }
+    #ag-dialog input { accent-color: #623CEA; width: 16px; height: 16px; margin: 0; }
+    #ag-toasts { position: fixed; top: 24px; left: calc(266px + (100vw - 266px) / 2); transform: translateX(-50%); z-index: 500; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+    .ag-toast { background: #1E1E1F; color: #fff; padding: 12px 16px; border-radius: 8px; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; box-shadow: 0 4px 16px rgba(0,0,0,0.16); animation: ag-toast-in 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+    @keyframes ag-toast-in { from { opacity: 0; transform: translateY(-8px); } }
+    /* Run agent modal */
+    #ag-run-modal { position: fixed; top: 50%; left: 50%; width: 448px; background: #fff; border-radius: 16px; z-index: 400; box-shadow: 0 8px 32px rgba(0,0,0,0.16); display: none; flex-direction: column; color: #262626; overflow: hidden; transform: translate(-50%, -50%); }
+    #ag-run-modal.open { display: flex; animation: ag-modal-in 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+    @keyframes ag-modal-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.96); } }
+    .agr-progress { height: 4px; background: #EDEDED; }
+    .agr-progress > div { height: 100%; width: 0; background: #623CEA; transition: width 400ms cubic-bezier(0.23, 1, 0.32, 1); }
+    .agr-head { padding: 24px 24px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .agr-steps { list-style: none; margin: 0; padding: 0 24px 8px; }
+    .agr-step { display: grid; grid-template-columns: 24px 1fr; column-gap: 12px; position: relative; padding-bottom: 16px; }
+    .agr-step:not(:last-child)::before { content: ''; position: absolute; left: 11px; top: 28px; bottom: 4px; width: 2px; border-radius: 1px; background: #EDEDED; transition: background 300ms; }
+    .agr-step.done:not(:last-child)::before { background: #87D08A; }
+    .agr-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px #EDEDED; transition: box-shadow 200ms, background 200ms; }
+    .agr-step.running .agr-icon { box-shadow: inset 0 0 0 2px #F3F0FF; position: relative; }
+    .agr-step.running .agr-icon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: #623CEA; animation: refresh-spin 0.8s linear infinite; }
+    .agr-step.done .agr-icon { background: #0E8F53; box-shadow: none; animation: agr-pop 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+    .agr-step .agr-icon svg { opacity: 0; } .agr-step.done .agr-icon svg { opacity: 1; }
+    @keyframes agr-pop { from { transform: scale(0.6); } }
+    .agr-title { font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #8C8D8F; transition: color 200ms; }
+    .agr-step.running .agr-title, .agr-step.done .agr-title { color: #262626; }
+    .agr-step.running .agr-title { font-weight: 500; }
+    .agr-detail { font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; min-height: 16px; }
+    .agr-step.done .agr-detail { animation: agr-fade 250ms ease-out; }
+    @keyframes agr-fade { from { opacity: 0; transform: translateY(-4px); } }
+    .agr-foot { padding: 16px 24px 24px; border-top: 1px solid #EDEDED; display: flex; gap: 12px; }
+    @media (prefers-reduced-motion: reduce) { #ag-run-modal.open, .agr-step.done .agr-icon, .agr-step.done .agr-detail { animation: none; } .agr-progress > div { transition: none; } }
   </style>
 </head>
 <body>
@@ -855,6 +979,12 @@
           <span class="nav-label">Reports</span>
         </div>
       </div>
+      <div class="nav-item" data-nav="FuseAgents">
+        <div class="nav-item-content">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="nav-icon"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">FuseAgents</span>
+        </div>
+      </div>
     </nav>
     </div>
 
@@ -903,8 +1033,71 @@
     </div>
     -->
 
+    <!-- ---- FUSEAGENTS: RISK ANALYST (shown via sidebar "FuseAgents" or #agents) ---- -->
+    <div id="agents-view" style="display:none; max-width:1300px; margin:0 auto; width:100%; flex:1; min-height:0;">
+     <div id="ag-main" class="scroll-area" style="display:flex; flex-direction:column; min-height:0; min-width:0; overflow-y:auto;">
+      <div class="ag-head" style="align-items:center;">
+        <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+          <button class="agp-back" id="ag-back" aria-label="Back to Dashboard"><img src="assets/icon-chevron-right-24.svg" width="24" height="24" alt="" style="transform:rotate(180deg);" /></button>
+          <div style="min-width:0;">
+            <h2 class="ag-title" style="font-size:24px; line-height:32px; letter-spacing:-0.48px;">Risk Analyst</h2>
+            <div class="ag-sub" id="ag-asof" style="font-size:16px; line-height:24px; letter-spacing:-0.32px;"></div>
+          </div>
+        </div>
+        <button class="ag-btn primary" id="ag-run">Run agent</button>
+      </div>
+      <!-- Total exposure: same design as the dashboard's Total Due card (Figma 8136:18332), header only -->
+      <div class="stat-cards-wrapper">
+        <div class="snap-card">
+          <div class="snap-head" style="border-bottom:none;">
+            <div class="snap-summary">
+              <img src="assets/icon-dues-20.svg" width="20" height="21" alt="" />
+              <div class="snap-metric">
+                <div style="display:flex; align-items:center;">
+                  <span class="stat-card-label">Total exposure</span>
+                  <img class="info-icon" src="assets/icon-info-16.svg" width="16" height="16" alt="Due plus overdue on delivered invoices" tabindex="0" data-info="Due plus overdue on delivered invoices" />
+                </div>
+                <span class="stat-card-value" id="ag-exp"></span>
+              </div>
+            </div>
+            <div class="snap-breakdown">
+              <div style="display:flex; gap:16px;">
+                <div class="due-split"><span class="due-split-label"><i class="snap-dot" style="background:#0A84FF;"></i>Due</span><span id="ag-exp-due" class="due-split-value"></span></div>
+                <div class="due-split"><span class="due-split-label"><i class="snap-dot" style="background:#CC2828;"></i>Overdue</span><span id="ag-exp-overdue" class="due-split-value"></span></div>
+              </div>
+              <div class="due-bar">
+                <div id="ag-seg-due" class="prog-segment" style="background:#0A84FF; border-radius:5px 2px 2px 5px;"></div>
+                <div id="ag-seg-overdue" class="prog-segment" style="background:#E72D2D; border-radius:2px 5px 5px 2px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="ag-toolbar">
+          <div class="tab-group" id="ag-state-tabs"></div>
+        </div>
+        <div class="ag-table">
+          <div class="ag-row head"><span>Customer</span><span>Why</span><span>Last 10 invoices</span><span>Overdue (SR)</span><span>Next step</span></div>
+          <div id="ag-rows"></div>
+        </div>
+      </div>
+      <!-- Finding detail page (opened from a table row) -->
+      <div id="ag-detail" aria-live="polite"></div>
+     </div>
+     <!-- Activity + chat: runs (scheduled or manual) with their steps, user actions, questions -->
+     <aside id="ag-chat" aria-label="Risk Analyst activity">
+       <div class="agc-head"><span class="agd-text" style="font-weight:500;">Activity</span><span class="ag-sub">Runs and actions</span></div>
+       <div class="agc-log" id="agc-log" aria-live="polite"></div>
+       <form class="agc-form" id="agc-form">
+         <textarea id="agc-text" rows="2" placeholder="Ask about a customer…" aria-label="Ask the Risk Analyst"></textarea>
+         <div style="display:flex; justify-content:flex-end;"><button class="ag-btn" type="submit">Send</button></div>
+       </form>
+     </aside>
+    </div>
+
     <!-- ---- SCROLLABLE CONTENT ---- -->
-    <div class="scroll-area" style="display:flex; flex-direction:column; max-width:1300px; margin:0 auto; width:100%; flex:1; min-height:0; overflow-y:auto;">
+    <div id="dash-view" class="scroll-area" style="display:flex; flex-direction:column; max-width:1300px; margin:0 auto; width:100%; flex:1; min-height:0; overflow-y:auto;">
 
       <!-- Welcome + Action Buttons -->
       <div style="display:flex; flex-direction:column; gap:24px;">
@@ -2341,12 +2534,21 @@ document.querySelectorAll('.nav-item').forEach(item => {
     document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
     item.classList.add('active');
     moveNavIndicator(item);
+    if (item.dataset.nav === 'FuseAgents' || item.dataset.nav === 'Dashboard') showView(item.dataset.nav); // ponytail: only these two have views; other nav items stay visual
   });
 });
 
-// Init: position indicator on Dashboard (default active)
+function showView(nav) {
+  const agents = nav === 'FuseAgents';
+  document.getElementById('agents-view').style.display = agents ? 'grid' : 'none';
+  document.getElementById('dash-view').style.display = agents ? 'none' : 'flex';
+  history.replaceState(null, '', agents ? '#agents' : location.pathname + location.search);
+}
+
+// Init: position indicator on Dashboard (default active), or FuseAgents when opened with #agents
 (function initNavIndicator() {
-  const active = document.querySelector('[data-nav="Dashboard"]');
+  const active = document.querySelector(location.hash === '#agents' ? '[data-nav="FuseAgents"]' : '[data-nav="Dashboard"]');
+  if (location.hash === '#agents') showView('FuseAgents');
   active.classList.add('active');
   if (active.offsetHeight > 0) {
     moveNavIndicator(active);
@@ -2581,7 +2783,7 @@ function getBorderInset(s) {
   return { width: w, color };
 }
 
-const LISSE_SKIP = '.action-btn, .dropdown-trigger, .dropdown-menu, .user-card, .nav-indicator, .nav-item, .nav-section, #sidebar, .pay-tooltip, .pt-swatch, #ci-bar-tooltip, #info-tooltip';
+const LISSE_SKIP = '.action-btn, .dropdown-trigger, .dropdown-menu, .user-card, .nav-indicator, .nav-item, .nav-section, #sidebar, .pay-tooltip, .pt-swatch, #ci-bar-tooltip, #info-tooltip, #agents-view *, #ag-dialog *, #ag-run-modal *'; // ponytail: FuseAgents UI keeps native radius (squircle clip rendered square corners there)
 
 function applyLisse(el) {
   if (lisseMap.has(el)) return;
@@ -2620,6 +2822,510 @@ window.addEventListener('load', () => {
   scanAndApply(document.body);
   mo.observe(document.body, { childList: true, subtree: true });
 });
+</script>
+<!-- FuseAgents overlays -->
+<div id="ag-scrim" data-no-lisse></div>
+<div id="ag-dialog" data-no-lisse role="dialog" aria-modal="true" aria-labelledby="agdlg-title">
+  <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+    <img src="assets/icon-info-16.svg" width="32" height="32" alt="" />
+    <h3 id="agdlg-title" style="margin:0; font-size:20px; line-height:28px; font-weight:500; letter-spacing:-0.4px;">Dismiss this finding?</h3>
+    <p class="agd-text" style="color:#8C8D8F;">The customer is snoozed until their risk gets worse. Your reason helps tune the rules.</p>
+  </div>
+  <div id="agdlg-reasons" style="display:flex; flex-direction:column;"></div>
+  <div style="display:flex; gap:12px;">
+    <button class="ag-btn" style="flex:1;" id="agdlg-cancel">Cancel</button>
+    <button class="ag-btn primary" style="flex:1;" id="agdlg-ok" disabled>Dismiss</button>
+  </div>
+</div>
+<div id="ag-run-modal" data-no-lisse role="dialog" aria-modal="true" aria-labelledby="agr-title">
+  <div class="agr-progress"><div id="agr-bar"></div></div>
+  <div class="agr-head">
+    <h3 id="agr-title" style="margin:0; font-size:20px; line-height:28px; font-weight:500; letter-spacing:-0.4px;">Running Risk Analyst</h3>
+    <div class="ag-sub" id="agr-sub" aria-live="polite"></div>
+  </div>
+  <ol class="agr-steps" id="agr-steps"></ol>
+  <div class="agr-foot" id="agr-foot"></div>
+</div>
+<div id="ag-toasts" aria-live="polite"></div>
+<script>
+// ============================================================
+// FuseAgents: Risk Analyst prototype.
+// Rules compute categories, triggers and every number; the "model" text below is
+// built from slots only (spec: Model use, numbers and privacy). Mock data, as of 2 Dec 2026.
+// ============================================================
+(() => {
+let ASOF_NOW = 'Data as of 2 Dec 2026, 02:04 · Runs nightly at 02:00';
+const FLOOR = 500; // SR, minimum bucket amount that can trigger a category
+const TRIG = { // strongest first; Review triggers carry review: true
+  cheque:    { label: 'Cheque returned', review: true, actions: ['Require payment before delivery', 'Hold new credit', 'Call customer'] },
+  od61:      { label: '61+ days overdue', review: true, actions: ['Call customer', 'Hold new credit', 'Send statement'] },
+  overLimit: { label: 'Over limit, still ordering', review: true, actions: ['Hold new credit', 'Review credit limit'] },
+  od31:      { label: '31–60 days overdue', actions: ['Call customer', 'Send statement'] },
+  slower:    { label: 'Paying slower', actions: ['Call customer', 'Send statement'] },
+  limit80:   { label: 'Over 80% of limit', actions: ['Review credit limit', 'No action'] },
+  override:  { label: 'Ordered while overdue', actions: ['Call customer', 'Review credit limit'] },
+};
+const OPENS = { 'Call customer': 'customer page', 'Send statement': 'statement report', 'Review credit limit': 'vendor edit', 'Hold new credit': 'customer page', 'Require payment before delivery': 'customer page' };
+const REASONS = ['Already handled', 'Customer is fine (known situation)', 'Payment arranged', 'Numbers wrong', 'Other'];
+
+// b = [not due, 1–30, 31–60, 61–90, 90+] in SR. speed = avg days late, last 90 vs previous 90.
+const CUSTOMERS = [
+  { code: 'C-017', name: 'Anse Royale Supermarket', area: 'Anse Royale', prev: 'watch', limit: 50000, b: [8200, 12400, 9600, 14250.5, 0], speed: [34, 18], onTime: 41, lastPay: 46, lastOrder: 3, pick: 'Hold new credit', state: 'open', waiting: 4 },
+  { code: 'C-042', name: 'Takamaka Bar & Grill', area: 'Takamaka', prev: 'stable', limit: 20000, b: [6400, 3800, 0, 0, 0], speed: [6, 4], onTime: 78, lastPay: 9, lastOrder: 6, cheque: { amount: 3800, date: '28 Nov 2026', days: 4, reason: 'insufficient balance' }, state: 'open' },
+  { code: 'C-008', name: 'Beau Vallon Mini Mart', area: 'Beau Vallon', prev: 'watch', limit: 20000, b: [11200, 9800, 0, 0, 0], speed: [5, 3], onTime: 72, lastPay: 12, lastOrder: 2, state: 'open', waiting: 1 },
+  { code: 'C-031', name: 'Praslin Bay Hotel', area: 'Praslin', prev: 'stable', limit: 60000, b: [18500, 7400, 6200, 0, 0], speed: [11, 3], onTime: 64, lastPay: 21, lastOrder: 10, state: 'open' },
+  { code: 'C-003', name: 'Victoria Wholesale Traders', area: 'Victoria', prev: 'stable', limit: 120000, b: [64000, 38000, 0, 0, 0], speed: [4, 5], onTime: 86, lastPay: 5, lastOrder: 1, state: 'open' },
+  { code: 'C-055', name: 'La Digue Corner Shop', area: 'La Digue', prev: 'stable', limit: 8000, b: [1200, 2650, 0, 0, 0], speed: [3, 2], onTime: 80, lastPay: 18, lastOrder: 3, override: { date: '29 Nov 2026', by: 'Rohan (owner)' }, state: 'open' },
+  { code: 'C-024', name: 'Grand Anse Store', area: 'Grand Anse', prev: 'stable', limit: 25000, b: [5200, 3100, 4300, 0, 0], speed: [9, 7], onTime: 69, lastPay: 15, lastOrder: 8, pick: 'Send statement', state: 'open' },
+  { code: 'C-012', name: 'Mont Fleuri Retail', area: 'Mont Fleuri', prev: 'stable', limit: 30000, b: [9800, 4100, 2900, 0, 0], speed: [6, 5], onTime: 74, lastPay: 11, lastOrder: 5, state: 'done', verdict: 'right' },
+  { code: 'C-066', name: 'Cascade Bakery', area: 'Cascade', prev: 'stable', limit: 15000, b: [4300, 2200, 0, 0, 0], speed: [12, 4], onTime: 58, lastPay: 13, lastOrder: 4, state: 'dismissed', reason: 'Payment arranged' },
+];
+const OTHERS = { count: 37, owed: 286450.75, overdue: 21870.25 }; // stable customers not listed
+
+const sum = a => a.reduce((s, x) => s + x, 0);
+function assess(c) {
+  const owed = sum(c.b), overdue = owed - c.b[0], od31 = c.b[2], od61 = c.b[3] + c.b[4];
+  const exposure = owed, use = c.limit ? exposure / c.limit : null, t = [];
+  if (c.cheque && c.cheque.days <= 30) t.push('cheque');
+  if (od61 >= FLOOR) t.push('od61');
+  if (c.limit && exposure > c.limit && c.lastOrder <= 14) t.push('overLimit');
+  if (od31 >= FLOOR) t.push('od31');
+  if (c.speed[0] - c.speed[1] >= 7) t.push('slower');
+  if (use > 0.8 && !t.includes('overLimit')) t.push('limit80');
+  if (c.override && overdue > 0) t.push('override');
+  const cat = t.some(k => TRIG[k].review) ? 'review' : t.length ? 'watch' : 'stable';
+  const allowed = [...new Set(t.flatMap(k => TRIG[k].actions))];
+  const action = c.pick && allowed.includes(c.pick) ? c.pick : allowed[0]; // model may pick within the list; anything else falls back to top-ranked
+  return Object.assign(c, { owed, overdue, od31, od61, exposure, use, triggers: t, cat, allowed, action });
+}
+CUSTOMERS.forEach(assess);
+const EXPECT = { 'C-017': 'review', 'C-042': 'review', 'C-008': 'review', 'C-031': 'watch', 'C-003': 'watch', 'C-055': 'watch', 'C-024': 'watch', 'C-012': 'watch', 'C-066': 'watch' };
+CUSTOMERS.forEach(c => console.assert(c.cat === EXPECT[c.code] && c.allowed.includes(c.action), 'Risk rule self-check failed', c.code, c.cat, c.action));
+
+const money = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const sr = (n, cls = 'ag-cents') => { const [w, d] = money(n).split('.'); return `SR ${w}<span class="${cls}">.${d}</span>`; };
+const esc = s => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const pct = x => Math.round(x * 100) + '%';
+const catName = c => c === 'review' ? 'Review' : 'Watch';
+
+// "Model" explanation: wording around slots, every value filled from the customer's computed facts
+function explain(c) {
+  const s = {
+    cheque: () => `A cheque for SR ${money(c.cheque.amount)} was returned on ${c.cheque.date} (${c.cheque.reason}).`,
+    od61: () => `SR ${money(c.od61)} has been overdue for more than 60 days.`,
+    overLimit: () => `Exposure of SR ${money(c.exposure)} is above the SR ${money(c.limit)} credit limit, and they ordered ${c.lastOrder} days ago.`,
+    od31: () => `SR ${money(c.od31)} is 31–60 days overdue.`,
+    slower: () => `They now pay ${c.speed[0]} days late on average, up from ${c.speed[1]} days in the previous 90 days.`,
+    limit80: () => `They are using ${pct(c.use)} of their SR ${money(c.limit)} credit limit.`,
+    override: () => `An order was created on ${c.override.date} by ${c.override.by} while they were overdue.`,
+  };
+  return c.triggers.slice(0, 3).map(k => s[k]()).join(' ');
+}
+
+// Run briefing, written like a staff report. Same slot rule: every number and name comes from the computed facts.
+// daysAgo replays an earlier night: a Review customer was on the list that night if it had been flagged by then (waiting >= daysAgo).
+function briefing(daysAgo = 0, withTotals = true) {
+  const onList = c => c.state === 'open' && c.cat === 'review' && (c.waiting || 0) >= daysAgo;
+  const review = CUSTOMERS.filter(onList).sort((a, b) => (b.waiting || 0) - (a.waiting || 0) || b.od61 - a.od61);
+  const watch = CUSTOMERS.filter(c => c.state === 'open' && (c.cat === 'watch' || (!onList(c) && c.cat === 'review' && c.prev === 'watch')));
+  const night = daysAgo ? 'that night' : 'today', lc = a => a[0].toLowerCase() + a.slice(1);
+  const p = [];
+  p.push(review.length
+    ? `<b>${review.length} customer${review.length > 1 ? 's need' : ' needs'} your attention, with SR ${money(sum(review.map(c => c.overdue)))} overdue${review.length > 1 ? ' between them' : ''}.</b>${review.length > 1 ? ` Start with ${esc(review[0].name)}.` : ''}`
+    : '<b>Nobody needs your attention.</b> No customer crossed a Review rule.');
+  review.forEach(c => {
+    const days = (c.waiting || 0) - daysAgo;
+    const status = days >= 2 ? `has been on this list for ${days} days${days >= 3 ? ' with no action yet' : ''}` : days === 1 ? 'was flagged yesterday and is still open' : !daysAgo && c.fresh === 'worse' ? 'got worse today' : !daysAgo && c.fresh === 'up' ? 'moved up from Watch today' : `is new ${night}`; // matches the table's status line
+    const next = days >= 3 ? `Please act today: ${lc(c.action)}.` : `Suggested next step: ${lc(c.action)}.`;
+    p.push(`<b>${esc(c.name)}</b> ${status}. ${explain(c)} ${next}`);
+  });
+  if (watch.length) p.push(`${watch.length} more to watch, nothing to do yet: ${watch.map(c => `${esc(c.name)} (${{ od31: '31–60 days overdue', slower: 'paying slower', limit80: `${pct(c.use)} of limit used`, override: 'order created while overdue', overLimit: 'close to its credit limit' }[c.triggers.find(k => !TRIG[k].review) || c.triggers[0]]})`).join(', ')}.`);
+  if (withTotals) { const owed = sum(CUSTOMERS.map(c => c.owed)) + OTHERS.owed, od = sum(CUSTOMERS.map(c => c.overdue)) + OTHERS.overdue; p.push(`Total exposure is SR ${money(owed)}, of which SR ${money(od)} (${pct(od / owed)}) is overdue.`); }
+  return { html: p.map(x => `<p>${x}</p>`).join(''), review: review.length, watch: watch.length };
+}
+
+let stateTab = 'attention', current = null;
+
+let lastDuePct = null;
+function renderCards() {
+  const owed = sum(CUSTOMERS.map(c => c.owed)) + OTHERS.owed;           // total exposure = due + overdue
+  const overdue = sum(CUSTOMERS.map(c => c.overdue)) + OTHERS.overdue, due = owed - overdue;
+  document.getElementById('ag-exp').innerHTML = sr(owed, 'cents');
+  document.getElementById('ag-exp-due').innerHTML = sr(due, 'due-cents');
+  document.getElementById('ag-exp-overdue').innerHTML = sr(overdue, 'due-cents');
+  // Split bar, same motion as the dashboard: first time grows in, later only glides when the split changes
+  const duePct = due * 100 / owed, w = p => `calc(${p}% - 2px)`;
+  if (duePct !== lastDuePct) [[document.getElementById('ag-seg-due'), duePct], [document.getElementById('ag-seg-overdue'), 100 - duePct]].forEach(([el, end]) => {
+    el.getAnimations().forEach(an => an.cancel());
+    const from = el.style.width || '0px';
+    el.style.width = w(end);
+    el.animate(lastDuePct === null
+      ? [{ width: '0px', easing: 'cubic-bezier(0.33, 1, 0.68, 1)' }, { width: w(50), offset: 0.43, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }, { width: w(end) }]
+      : [{ width: from }, { width: w(end) }], { duration: lastDuePct === null ? 1400 : 600, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+  });
+  lastDuePct = duePct;
+  document.getElementById('ag-asof').textContent = `${ASOF_NOW} · ${CUSTOMERS.filter(c => c.state === 'open').length} open findings`;
+}
+
+function tabs(id, items, active, onPick) {
+  const el = document.getElementById(id);
+  el.innerHTML = items.map(([k, label]) => `<button class="tab-btn${k === active ? ' active' : ''}" data-k="${k}">${label}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (b) onPick(b.dataset.k); };
+}
+
+const SHORT = { 'Require payment before delivery': 'Require prepayment' };
+const oldest = c => c.b[4] ? 95 : c.b[3] ? 68 : c.b[2] ? 42 : c.b[1] ? 18 : 0; // ponytail: bucket midpoints; real data uses the oldest open invoice's age
+// Last 10 invoices, oldest → newest, derived from the customer's own signals: on-time share → green, still-open buckets → red, rest paid late → orange
+function trend(c) {
+  const red = Math.min(c.b.slice(1).filter(Boolean).length, 3), green = Math.min(Math.round(c.onTime / 10), 10 - red), orange = 10 - green - red;
+  const amt = i => ((c.code.charCodeAt(4) * 7 + i * 13) % 9 + 2) * 1000;
+  const ages = [c.b[4] && 95, c.b[3] && 68, c.b[2] && 42, c.b[1] && 18].filter(Boolean);
+  return [...Array(green).fill('G'), ...Array(orange).fill('O'), ...Array(red).fill('R')].map((k, i) => ({
+    k, amount: amt(i), days: k === 'G' ? 0 : k === 'O' ? Math.max(1, c.speed[0] + (i % 3) - 1) : ages[i - green - orange],
+    label: k === 'G' ? 'Paid on or before due date' : k === 'O' ? `Paid ${Math.max(1, c.speed[0] + (i % 3) - 1)} days after due date` : `Overdue since ${ages[i - green - orange]} days`,
+  }));
+}
+const BAR = { G: '#0E8F53', O: '#E07509', R: '#E72D2D' };
+// Balance history for the detail chart: due (not yet past due date) and overdue, day by day, built from
+// the paid invoices in trend() plus the open aging buckets. Ends exactly at today's buckets.
+// Forecast (only when something is due): the due amount turns overdue at its due date and is paid
+// at the customer's projected lateness (90-day trend carried forward one step). ponytail: other overdue held flat.
+const DUE_IN = 8, START = -120;
+function balance(c) {
+  const paid = trend(c).filter(x => x.k !== 'R'), gap = Math.floor(100 / Math.max(paid.length, 1)), inv = [];
+  paid.forEach((x, i) => { const due = -150 + i * gap + 14; inv.push({ amount: x.amount, due, paid: Math.min(-1, x.k === 'G' ? due - 2 : due + x.days), late: x.k === 'G' ? 0 : x.days }); });
+  [[c.b[1], 18], [c.b[2], 42], [c.b[3], 68], [c.b[4], 95]].forEach(([a, od]) => a && inv.push({ amount: a, due: -od, paid: Infinity }));
+  if (c.b[0]) inv.push({ amount: c.b[0], due: DUE_IN, paid: Infinity, issued: DUE_IN - 14 });
+  const at = d => { let due = 0, over = 0; inv.forEach(v => { if (d < (v.issued ?? v.due - 14) || d >= v.paid) return; if (d < v.due) due += v.amount; else over += v.amount; }); return { x: d, due, over }; };
+  const days = []; for (let d = START; d < 0; d += 2) days.push(d); days.push(0);
+  const pts = days.map(at), fc = [];
+  if (c.b[0]) {
+    const late = Math.max(0, Math.round(c.speed[0] + (c.speed[0] - c.speed[1]) / 3)), payDay = DUE_IN + late;
+    inv[inv.length - 1].paid = payDay;
+    for (let d = 2; d <= payDay + 8; d += 2) fc.push(at(d));
+    [DUE_IN, payDay].forEach(d => { if (!fc.some(p => p.x === d)) fc.push(at(d)); });
+    fc.sort((a, b) => a.x - b.x);
+    return { pts, fc, payDay, late, payments: inv.filter(v => v.paid >= START && v.paid < 0) };
+  }
+  return { pts, fc, payments: inv.filter(v => v.paid >= START && v.paid < 0) };
+}
+{ const t = balance(CUSTOMERS[0]).pts.at(-1); console.assert(t.due === CUSTOMERS[0].b[0] && Math.abs(t.over - CUSTOMERS[0].overdue) < 0.01, 'balance self-check'); }
+let agChart = null;
+const dayLabel = d => new Date(2026, 11, 2 + d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+function drawBalance(c) {
+  agChart?.destroy();
+  const el = document.getElementById('agd-balance'); if (!el) return;
+  const { pts, fc, payments } = balance(c), all = [...pts, ...fc.filter(p => p.x > 0)];
+  const peak = Math.max(c.limit || 0, ...all.map(p => p.due + p.over)), max = Math.ceil(peak * 1.15 / 10000) * 10000, xMax = all.at(-1).x;
+  const fcSeg = (solid, faded) => ({ borderDash: ctx => ctx.p0.parsed.x >= 0 ? [4, 4] : undefined, backgroundColor: ctx => ctx.p0.parsed.x >= 0 ? faded : solid });
+  agChart = new Chart(el, {
+    type: 'line',
+    data: { datasets: [
+      { label: 'Due', data: all.map(p => ({ x: p.x, y: p.due })), stack: 'bal', fill: 'origin', borderColor: '#0A84FF', backgroundColor: 'rgba(10,132,255,0.16)', segment: fcSeg('rgba(10,132,255,0.16)', 'rgba(10,132,255,0.06)'), borderWidth: 2, pointRadius: 0, tension: 0 },
+      { label: 'Overdue', data: all.map(p => ({ x: p.x, y: p.over })), stack: 'bal', fill: '-1', borderColor: '#E72D2D', backgroundColor: 'rgba(231,45,45,0.16)', segment: fcSeg('rgba(231,45,45,0.16)', 'rgba(231,45,45,0.06)'), borderWidth: 2, pointRadius: 0, tension: 0 },
+      { label: 'Credit limit', data: [{ x: START, y: c.limit }, { x: xMax, y: c.limit }], stack: 'lim', borderColor: '#262626', borderDash: [6, 4], borderWidth: 1, pointRadius: 0, fill: false },
+      { type: 'scatter', label: 'Payments', data: payments.map(v => ({ x: v.paid, y: (() => { const p = pts.reduce((a, b) => Math.abs(b.x - v.paid) < Math.abs(a.x - v.paid) ? b : a); return p.due + p.over; })(), v })), stack: 'pay', pointRadius: 5, pointHoverRadius: 6, pointBackgroundColor: payments.map(v => v.late ? '#E07509' : '#0E8F53'), pointBorderColor: '#fff', pointBorderWidth: 2 },
+    ] },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
+      interaction: { mode: 'nearest', axis: 'x', intersect: false },
+      scales: {
+        x: { type: 'linear', min: START, max: xMax, grid: { display: false }, border: { color: '#EDEDED' }, ticks: { stepSize: 30, color: '#8C8D8F', font: { size: 12 }, callback: d => d === 0 ? 'Today' : dayLabel(d) } },
+        y: { stacked: true, min: 0, max, grid: { color: '#F4F4F5' }, border: { display: false }, ticks: { color: '#8C8D8F', font: { size: 12 }, maxTicksLimit: 5, callback: v => v ? `${v / 1000}k` : '0' } },
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { backgroundColor: '#1E1E1F', padding: 12, cornerRadius: 8, displayColors: false, titleFont: { weight: 500 },
+          filter: (it, i, arr) => it.dataset.type === 'scatter' ? true : !arr.some(a => a.dataset.type === 'scatter') && it.datasetIndex < 2,
+          callbacks: {
+            title: items => items[0].dataset.type === 'scatter' ? `Paid ${dayLabel(items[0].raw.x)}` : `${dayLabel(items[0].raw.x)}${items[0].raw.x > 0 ? ' · forecast' : ''}`,
+            label: it => it.dataset.type === 'scatter' ? [`SR ${money(it.raw.v.amount)}`, it.raw.v.late ? `${it.raw.v.late} days late` : 'On time'] : `${it.dataset.label}: SR ${money(it.raw.y)}`,
+          } },
+      },
+    },
+    plugins: [{ id: 'today', afterDatasetsDraw(ch) { const x = ch.scales.x.getPixelForValue(0), { top, bottom } = ch.chartArea, g = ch.ctx; g.save(); g.strokeStyle = '#D4D4D6'; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(x, top); g.lineTo(x, bottom); g.stroke(); g.restore(); } }],
+  });
+}
+
+function renderTable() {
+  const n = f => CUSTOMERS.filter(f).length;
+  const isOpen = (c, cat) => c.state === 'open' && c.cat === cat;
+  const TABS = { attention: c => isOpen(c, 'review'), watch: c => isOpen(c, 'watch'), done: c => c.state === 'done', dismissed: c => c.state === 'dismissed' };
+  tabs('ag-state-tabs', [['attention', `Needs your attention (${n(TABS.attention)})`], ['watch', `Watch (${n(TABS.watch)})`], ['done', `Done (${n(TABS.done)})`], ['dismissed', `Dismissed (${n(TABS.dismissed)})`]], stateTab, k => { stateTab = k; renderTable(); });
+  const rows = CUSTOMERS.filter(TABS[stateTab]).sort((a, b) => (b.waiting || 0) - (a.waiting || 0) || b.od61 - a.od61 || b.overdue - a.overdue);
+  const urgent = stateTab === 'attention';
+  // Urgency banner: counts and money from the rows themselves
+  const status = c => {
+    if (c.state === 'dismissed') return `${catName(c.cat)} · dismissed: ${esc(c.reason)}`;
+    if (c.state === 'done') return `${catName(c.cat)} · done`;
+    if (c.fresh) return c.fresh === 'new' ? 'New · just now' : c.fresh === 'up' ? `Moved up from ${catName(c.prev)} · just now` : 'Got worse · just now';
+    if (c.waiting >= 3) return `<span class="ag-red-strong">Waiting ${c.waiting} days, no action yet</span>`;
+    if (c.waiting) return `Flagged ${c.waiting === 1 ? 'yesterday' : c.waiting + ' days ago'}`;
+    return c.prev === 'stable' ? 'New today' : `Moved up from ${catName(c.prev)} today`;
+  };
+  document.getElementById('ag-rows').innerHTML = rows.length ? rows.map(c => {
+    const t = trend(c), onTime = t.filter(x => x.k === 'G').length, open = c.state === 'open', age = oldest(c);
+    return `
+    <div class="ag-row${c.fresh ? ' fresh' : ''}${urgent ? ' urgent' : ''}" data-code="${c.code}" role="button" tabindex="0">
+      <span><div>${esc(c.name)}</div><div class="ag-sub">${status(c)}</div></span>
+      <span title="${c.triggers.map(k => TRIG[k].label).join(', ')}"><div>${TRIG[c.triggers[0]].label}</div><div class="ag-sub">${c.triggers.slice(1).map(k => TRIG[k].label).join(' · ') || '&nbsp;'}</div></span>
+      <span><div class="ag-trend">${t.map(x => `<i style="background:${BAR[x.k]}" data-tt-line1="Amount - SR ${x.amount.toLocaleString('en-US')}.00" data-tt-line2="${x.label}" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}</div><div class="ag-sub" style="margin-top:4px;">${onTime}/10 paid on time</div></span>
+      <span><div class="${urgent ? 'ag-red-strong' : ''}">${sr(c.overdue).replace('SR ', '')}</div><div class="ag-sub${urgent && age > 60 ? ' ag-red' : ''}">${age ? `Oldest ${age} days` : 'Nothing overdue'}</div></span>
+      <span>${open && OPENS[c.action] ? `<button class="ag-btn ag-cta" data-act="${c.code}" title="${c.action}">${SHORT[c.action] || c.action}</button>` : `<span class="ag-sub">${c.action}</span>`}</span>
+    </div>`; }).join('') : `<div class="ag-empty">${urgent ? 'Nothing needs your attention right now' : `No ${stateTab} findings`}</div>`;
+}
+document.getElementById('ag-rows').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]');
+  if (a) { const c = CUSTOMERS.find(x => x.code === a.dataset.act); logEvent(`You chose “${c.action}” for ${c.name}`); return toast(`Opens ${c.name}'s ${OPENS[c.action]} in Fuse360`); }
+  const r = e.target.closest('[data-code]'); if (r) openDetail(CUSTOMERS.find(c => c.code === r.dataset.code));
+});
+document.getElementById('ag-rows').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-code]')) openDetail(CUSTOMERS.find(c => c.code === e.target.dataset.code)); });
+
+function openDetail(c) {
+  current = c;
+  const totalOwed = sum(CUSTOMERS.map(x => x.owed)) + OTHERS.owed;
+  const hist = trend(c), bal = balance(c), top = Math.max(30, Math.ceil(Math.max(...hist.map(x => x.days)) / 30) * 30);
+  const useColor = c.use > 1 ? '#CC2828' : c.use > 0.8 ? '#E07509' : '#623CEA';
+  const needsVerdict = c.cat === 'review' && !c.verdict;
+  const open = c.state === 'open';
+  const others = c.allowed.filter(a => a !== c.action), second = others.find(a => OPENS[a]), rest = others.filter(a => a !== second);
+  const v = document.getElementById('agents-view'), wasOpen = v.classList.contains('detail');
+  document.getElementById('ag-detail').innerHTML = `
+    <div class="agp-head" style="justify-content:space-between; align-items:flex-start;">
+      <div style="display:flex; align-items:flex-start; gap:12px; min-width:0;">
+        <button class="agp-back" id="agp-back" aria-label="Back to findings"><img src="assets/icon-chevron-right-24.svg" width="24" height="24" alt="" style="transform:rotate(180deg);" /></button>
+        <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+          <h2 class="ag-title" style="font-size:24px; line-height:32px; letter-spacing:-0.48px;">${esc(c.name)}</h2>
+          <div style="display:flex; align-items:center; gap:8px;"><span class="ag-chip ${c.cat}">${catName(c.cat)}</span><span class="ag-sub">${esc(c.area)} · credit period 14 days · ${ASOF_NOW.split(' · ')[0]}</span></div>
+        </div>
+      </div>
+      ${open ? `<div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
+        <div style="display:flex; gap:12px;">
+          <button class="ag-btn" id="agd-dismiss" ${needsVerdict ? 'disabled' : ''}>Dismiss</button>
+          <button class="ag-btn" id="agd-done" ${needsVerdict ? 'disabled' : ''}>Mark as done</button>
+        </div>
+        ${needsVerdict ? '<a href="#agd-verdict" class="ag-sub" id="agd-jump" style="color:#623CEA;">Rate this call below first</a>' : ''}
+      </div>` : `<span class="ag-sub" style="flex-shrink:0;">${c.state === 'done' ? 'Marked as done' : 'Dismissed: ' + esc(c.reason)}</span>`}
+    </div>
+    <div class="agp-grid">
+      <section class="agp-card">
+        <div><div class="agd-label">Why</div><p class="agd-text">${explain(c)}</p></div>
+        <div class="agd-action">
+          <div><div class="agd-label" style="margin-bottom:4px;">Recommended action</div><div class="agd-text" style="font-weight:500;">${c.action}</div>
+          ${rest.length ? `<div class="ag-sub" style="margin-top:4px;">Also possible: ${rest.join(', ')}</div>` : ''}</div>
+          ${open && (OPENS[c.action] || second) ? `<div style="display:flex; gap:12px; flex-wrap:wrap;">
+            ${OPENS[c.action] ? `<button class="ag-btn primary" data-go="${c.action}">${c.action}</button>` : ''}
+            ${second ? `<button class="ag-btn" data-go="${second}">${second}</button>` : ''}
+          </div>` : ''}
+        </div>
+      </section>
+      <section class="agp-card">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+          <div><div class="agd-label">Payment pattern</div><span class="agd-text" style="font-weight:500;">Last 10 invoices</span></div>
+          <span class="ag-sub">Days paid after due date</span>
+        </div>
+        <div>
+          <div class="agf-chart" role="img" aria-label="Days paid after due date for the last 10 invoices">
+            ${[1, 0.5, 0].map(f => `<div class="agf-grid" style="bottom:${f * 100}%"><span>${Math.round(top * f)}</span></div>`).join('')}
+            <div class="agf-bars">
+              ${hist.map(x => `<i style="height:${Math.max(3, x.days / top * 100)}%; background:${BAR[x.k]}" data-tt-line1="${x.k === 'G' ? 'Paid on time' : x.k === 'O' ? `Paid ${x.days} days late` : `Unpaid, ${x.days} days overdue`}" data-tt-line2="SR ${x.amount.toLocaleString('en-US')}.00" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}
+            </div>
+          </div>
+          <div class="agf-legend"><span><i style="background:#0E8F53"></i>On time</span><span><i style="background:#E07509"></i>Paid late</span><span><i style="background:#E72D2D"></i>Still overdue</span></div>
+        </div>
+        <div class="agd-stats">
+          <div><span>Days late, last 90 days</span><span>${c.speed[0]} (was ${c.speed[1]})</span></div>
+          <div><span>Paid on time</span><span>${c.onTime}%</span></div>
+          <div><span>Last payment</span><span>${c.lastPay} days ago</span></div>
+          <div><span>Returned cheques, 90 days</span><span>${c.cheque ? 1 : 0}</span></div>
+          <div><span>Share of receivables</span><span>${(c.owed / totalOwed * 100).toFixed(1)}%</span></div>
+          <div><span>Credit use</span><span>${c.limit ? `${pct(c.use)} <span class="ag-sub">of SR ${money(c.limit)}</span>` : 'No limit set'}</span>
+            <div class="agd-bar"><div style="width:${Math.min(c.use || 0, 1) * 100}%; background:${useColor};"></div></div></div>
+        </div>
+      </section>
+      <section class="agp-card">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+          <div><div class="agd-label">Due and overdue</div><span class="agd-text" style="font-weight:500;">Owed against the SR ${money(c.limit)} credit limit</span></div>
+          <span class="ag-sub">${bal.fc.length ? `Forecast: SR ${money(c.b[0])} due ${dayLabel(DUE_IN)}, likely paid around ${dayLabel(bal.payDay)} (${bal.late ? `${bal.late} days late` : 'on time'})` : 'Nothing due, so no forecast'}</span>
+        </div>
+        <div style="height:240px; position:relative;"><canvas id="agd-balance" aria-label="Due and overdue balance over the last 120 days${bal.fc.length ? ' with forecast' : ''}, against the credit limit" role="img"></canvas></div>
+        <div class="agf-legend" style="padding-left:0;"><span><i style="background:rgba(10,132,255,0.3); box-shadow:inset 0 0 0 1px #0A84FF;"></i>Due</span><span><i style="background:rgba(231,45,45,0.3); box-shadow:inset 0 0 0 1px #E72D2D;"></i>Overdue</span><span><i style="height:0; border-top:1px dashed #262626; border-radius:0;"></i>Credit limit</span><span><i style="border-radius:50%; background:#0E8F53;"></i>Paid on time</span><span><i style="border-radius:50%; background:#E07509;"></i>Paid late</span>${bal.fc.length ? '<span><i style="height:0; border-top:2px dashed #8C8D8F; border-radius:0;"></i>Forecast</span>' : ''}</div>
+      </section>
+      <section class="agp-card" id="agd-verdict">
+        <span class="agd-text">Was this call right?</span>
+        <div style="display:flex; gap:12px;">
+          <button class="ag-btn" data-verdict="right" aria-pressed="${c.verdict === 'right'}">Right</button>
+          <button class="ag-btn" data-verdict="wrong" aria-pressed="${c.verdict === 'wrong'}">Wrong</button>
+        </div>
+      </section>
+    </div>`;
+  v.classList.add('detail');
+  if (!wasOpen) { document.getElementById('ag-main').scrollTop = 0; document.getElementById('agp-back').focus({ preventScroll: true }); }
+  document.getElementById('agp-back').onclick = backToList;
+  drawBalance(c);
+  const jump = document.getElementById('agd-jump'); if (jump) jump.onclick = e => { e.preventDefault(); document.getElementById('agd-verdict').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  document.querySelectorAll('#ag-detail [data-go]').forEach(b => b.onclick = () => { const a = b.dataset.go; logEvent(`You chose “${a}” for ${c.name}`); toast(`Opens ${c.name}'s ${OPENS[a]} in Fuse360`); });
+  document.querySelectorAll('#ag-detail [data-verdict]').forEach(b => b.onclick = () => { c.verdict = b.dataset.verdict; logEvent(`You marked the call on ${c.name} as ${c.verdict}`); openDetail(c); toast(c.verdict === 'right' ? 'Thanks, marked as right' : 'Thanks, marked as wrong'); });
+  const done = document.getElementById('agd-done'); if (done) done.onclick = () => close('done');
+  const dis = document.getElementById('agd-dismiss'); if (dis) dis.onclick = openDialog;
+}
+function backToList() {
+  const v = document.getElementById('agents-view');
+  v.classList.remove('detail'); document.getElementById('ag-main').scrollTop = 0;
+}
+function close(state, reason) {
+  current.state = state; current.reason = reason;
+  logEvent(state === 'done' ? `You marked ${current.name} as done` : `You dismissed ${current.name}: ${reason}`);
+  backToList(); renderCards(); renderTable();
+  toast(state === 'done' ? `${current.name} marked as done` : `Finding dismissed: ${reason}`);
+}
+
+function openDialog() {
+  const box = document.getElementById('agdlg-reasons'), ok = document.getElementById('agdlg-ok');
+  box.innerHTML = REASONS.map(r => `<label><input type="radio" name="ag-reason" value="${r}" />${r}</label>`).join('');
+  ok.disabled = true;
+  box.onchange = () => { ok.disabled = false; };
+  ok.onclick = () => { const r = box.querySelector('input:checked').value; closeDialog(); close('dismissed', r); };
+  document.getElementById('ag-dialog').classList.add('open');
+  document.getElementById('ag-scrim').style.zIndex = 350;
+}
+function closeDialog() { document.getElementById('ag-dialog').classList.remove('open'); document.getElementById('ag-scrim').style.zIndex = ''; }
+document.getElementById('agdlg-cancel').onclick = closeDialog;
+document.getElementById('ag-scrim').onclick = () => document.getElementById('ag-run-modal').classList.contains('open') ? hideRun() : document.getElementById('ag-dialog').classList.contains('open') && closeDialog();
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.getElementById('ag-run-modal').classList.contains('open')) return hideRun(); document.getElementById('ag-dialog').classList.contains('open') ? closeDialog() : document.getElementById('agents-view').classList.contains('detail') && backToList(); });
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'ag-toast'; t.textContent = msg;
+  document.getElementById('ag-toasts').prepend(t); // newest at the 24px spot, older ones move down
+  setTimeout(() => t.remove(), 3000);
+}
+
+// Run agent: step-by-step run modal. Every result line is computed from the same data the table uses.
+const RUN_STEPS = [
+  ['Refreshing the numbers', () => { refreshData(); return `${run.changed} customers have new invoices or payments since the last run`; }],
+  ['Applying the rules', () => { CUSTOMERS.forEach(assess); const n = k => CUSTOMERS.filter(c => c.cat === k).length; return `${n('review')} Review · ${n('watch')} Watch · ${OTHERS.count} Stable`; }],
+  ['Comparing with the last run', () => { const f = k => CUSTOMERS.filter(c => c.fresh === k).length; return `${f('new')} new · ${f('up')} moved up · ${f('worse')} got worse`; }],
+  ['Protecting customer names', () => `${openFindings().length} names replaced with codes (e.g. ${openFindings()[0].code}) before writing`],
+  ['Writing reasons and actions', () => `${CUSTOMERS.filter(c => c.fresh).length} explanations written, each action picked from its allowed list`],
+  ['Checking every number', () => { const n = sum(openFindings().map(c => (explain(c).match(/\d[\d,.]*/g) || []).length)); return `${n} numbers checked against the data, all match`; }],
+  ['Publishing', () => 'Inbox, risk badges and tomorrow\'s briefing updated'],
+];
+const openFindings = () => CUSTOMERS.filter(c => c.state === 'open');
+// Mock "new activity" per run: open findings' overdue grows ~6%, Grand Anse slips into 61–90, first run adds a new customer.
+let runs = 0;
+function refreshData() {
+  run.snap = JSON.stringify({ c: CUSTOMERS, o: OTHERS, runs });
+  runs++;
+  const r2 = n => Math.round(n * 100) / 100;
+  CUSTOMERS.forEach(c => { c.fresh = null; });
+  openFindings().forEach(c => {
+    const was = c.cat, before = c.overdue;
+    c.b = c.b.map((v, i) => i && v ? r2(v * 1.06) : v);
+    if (c.code === 'C-024' && runs === 1) c.b[3] = 1240;
+    assess(c);
+    if (c.cat !== was) { c.prev = was; c.fresh = 'up'; } else if (c.overdue > before) c.fresh = 'worse';
+  });
+  if (runs === 1) {
+    const n = assess({ code: 'C-071', name: 'Bel Ombre Traders', area: 'Bel Ombre', prev: 'stable', limit: 18000, b: [2800, 1900, 3450, 0, 0], speed: [8, 6], onTime: 70, lastPay: 19, lastOrder: 6, state: 'open' });
+    n.fresh = 'new'; CUSTOMERS.push(n);
+    OTHERS.count--; OTHERS.owed = r2(OTHERS.owed - n.owed); OTHERS.overdue = r2(OTHERS.overdue - n.overdue); // moved out of the stable pool
+  }
+  run.changed = CUSTOMERS.filter(c => c.fresh).length;
+}
+function restoreData() {
+  const { c, o, runs: r } = JSON.parse(run.snap);
+  CUSTOMERS.splice(0, CUSTOMERS.length, ...c); Object.assign(OTHERS, o); runs = r;
+  CUSTOMERS.forEach(assess);
+}
+const TICK = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.5L5.75 10L11 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let run = null; // { step, timer, finished }
+
+function runFoot() {
+  const foot = document.getElementById('agr-foot');
+  foot.innerHTML = run && !run.finished
+    ? '<button class="ag-btn" style="flex:1;" id="agr-cancel">Cancel run</button><button class="ag-btn primary" style="flex:1;" id="agr-bg">Run in background</button>'
+    : '<button class="ag-btn" style="flex:1;" id="agr-again">Run again</button><button class="ag-btn primary" style="flex:1;" id="agr-view">View findings</button>';
+  const on = (id, fn) => { const b = document.getElementById(id); if (b) b.onclick = fn; };
+  on('agr-cancel', cancelRun); on('agr-bg', hideRun); on('agr-again', startRun); on('agr-view', () => { hideRun(); showFindings(); });
+}
+function showRun() { document.getElementById('ag-run-modal').classList.add('open'); const sc = document.getElementById('ag-scrim'); sc.classList.add('open'); sc.style.zIndex = 350; }
+function hideRun() { document.getElementById('ag-run-modal').classList.remove('open'); const sc = document.getElementById('ag-scrim'); sc.classList.remove('open'); sc.style.zIndex = ''; }
+function runButton() { const b = document.getElementById('ag-run'); b.textContent = run && !run.finished ? 'View progress' : 'Run agent'; }
+
+function startRun() {
+  clearTimeout(run && run.timer);
+  run = { step: 0, finished: false };
+  document.getElementById('agr-title').textContent = 'Running Risk Analyst';
+  document.getElementById('agr-steps').innerHTML = RUN_STEPS.map(([t]) => `<li class="agr-step"><span class="agr-icon">${TICK}</span><div><div class="agr-title">${t}</div><div class="agr-detail"></div></div></li>`).join('');
+  document.getElementById('agr-bar').style.width = '0';
+  run.log = logAgent(`<b>Run started by you.</b><ol class="agc-steps">${RUN_STEPS.map(([t]) => `<li><i></i>${t}</li>`).join('')}</ol>`);
+  runFoot(); runButton(); showRun(); tick();
+}
+function tick() {
+  const items = document.querySelectorAll('#agr-steps .agr-step'), k = run.step;
+  if (k === RUN_STEPS.length) return finishRun();
+  items[k].classList.add('running');
+  run.log.querySelectorAll('li')[k].classList.add('running');
+  items[k].querySelector('.agr-detail').textContent = 'Working…';
+  document.getElementById('agr-sub').textContent = `Step ${k + 1} of ${RUN_STEPS.length}`;
+  run.timer = setTimeout(() => {
+    items[k].classList.replace('running', 'done');
+    run.log.querySelectorAll('li')[k].classList.replace('running', 'done');
+    items[k].querySelector('.agr-detail').textContent = RUN_STEPS[k][1]();
+    document.getElementById('agr-bar').style.width = `${(k + 1) / RUN_STEPS.length * 100}%`;
+    run.step++; tick();
+  }, 700 + (k % 3) * 250); // ponytail: fixed fake durations, real runs report progress from the worker
+}
+function finishRun() {
+  run.finished = true;
+  const t = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Indian/Mahe' });
+  ASOF_NOW = `Data as of 2 Dec 2026, ${t} · Runs nightly at 02:00`;
+  document.getElementById('agr-title').textContent = 'Risk Analyst finished';
+  document.getElementById('agr-sub').textContent = `Finished at ${t} · ${run.changed} findings updated`;
+  const steps = [...document.querySelectorAll('#agr-steps .agr-step')].map(li => `<li class="done"><i></i>${li.querySelector('.agr-detail').textContent}</li>`).join('');
+  run.log.innerHTML = `<p class="ag-sub">Run finished at ${t}</p>${briefing().html}<details><summary>Show ${RUN_STEPS.length} steps</summary><ol class="agc-steps">${steps}</ol></details>`;
+  runFoot(); runButton();
+  if (!document.getElementById('ag-run-modal').classList.contains('open')) { showFindings(); toast(`Risk Analyst finished. ${run.changed} findings updated`); }
+}
+function cancelRun() { clearTimeout(run.timer); run.log.innerHTML = '<b>Run cancelled by you.</b> Nothing was changed.'; if (run.snap) restoreData(); run = null; hideRun(); runButton(); toast('Run cancelled. Nothing was changed'); }
+function showFindings() { renderCards(); renderTable(); }
+const now = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Indian/Mahe' });
+function addLog(cls, html, time = `Today, ${now()}`) {
+  const log = document.getElementById('agc-log');
+  log.insertAdjacentHTML('beforeend', `<div class="agc-item ${cls}"><span class="ag-sub">${time}</span><div class="${cls === 'event' ? 'agc-event' : 'agc-bubble'}">${html}</div></div>`);
+  log.scrollTop = log.scrollHeight;
+  return log.lastElementChild.lastElementChild;
+}
+const logAgent = (html, time) => addLog('agent', html, time);
+const logEvent = text => addLog('event', esc(text));
+// Prototype answers, built from the same computed facts as the table (no free typing of numbers)
+function answer(q) {
+  const t = q.toLowerCase(), c = CUSTOMERS.find(x => t.includes(x.name.toLowerCase().split(' ').slice(0, 2).join(' ')) || t.includes(x.name.toLowerCase().split(' ')[0]));
+  if (c) return `<b>${esc(c.name)}</b> is in ${catName(c.cat)}. ${explain(c)} Suggested next step: ${c.action}.`;
+  if (/attention|review|urgent|who/.test(t)) { const r = openFindings().filter(x => x.cat === 'review'); return r.length ? `${r.length} need your attention: ${r.map(x => `${esc(x.name)} (SR ${money(x.overdue)} overdue)`).join(', ')}.` : 'Nobody needs your attention right now.'; }
+  return 'I can explain any customer’s risk. Try “Why is Anse Royale in Review?” or “Who needs attention?”';
+}
+document.getElementById('agc-form').onsubmit = e => {
+  e.preventDefault();
+  const box = document.getElementById('agc-text'), q = box.value.trim(); if (!q) return;
+  addLog('user', esc(q)); box.value = '';
+  setTimeout(() => logAgent(answer(q)), 400);
+};
+document.getElementById('agc-text').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('agc-form').requestSubmit(); } };
+document.getElementById('ag-back').onclick = () => document.querySelector('[data-nav="Dashboard"]').click();
+// Past scheduled nightly runs. ponytail: static history, mock only
+const NIGHTLY = [['30 Nov, 02:00', '02:03', 2, 39], ['1 Dec, 02:00', '02:04', 1, 44], ['Today, 02:00', '02:04', 0, 41]]; // [when, finished, daysAgo, numbers checked]
+NIGHTLY.forEach(([when, end, ago, nums]) => {
+  const br = briefing(ago, ago === 0);
+  const steps = [`Aging, payment speed and credit use calculated for ${CUSTOMERS.length + OTHERS.count} customers`, 'Review and Watch rules applied to every customer',
+    `${br.review} in Review, ${br.watch} to watch`, `${br.review + br.watch} names replaced with codes before writing`,
+    `${br.review + br.watch} explanations written, each action picked from its allowed list`, `${nums} numbers checked against the data, all match`, 'Inbox, risk badges and tomorrow’s briefing updated'];
+  logAgent(`<p class="ag-sub">Nightly run finished at ${end}</p>${br.html}<details><summary>Show ${steps.length} steps</summary><ol class="agc-steps">${steps.map(t => `<li class="done"><i></i>${t}</li>`).join('')}</ol></details>`, `${when} · Scheduled`);
+});
+document.getElementById('ag-run').onclick = () => run && !run.finished ? showRun() : startRun();
+renderCards(); renderTable();
+})();
 </script>
 <div id="info-tooltip" data-no-lisse style="display:none;position:fixed;z-index:9999;pointer-events:none;background:#1E1E1F;color:#fff;font-size:14px;font-weight:500;line-height:20px;letter-spacing:-0.28px;text-align:center;padding:8px 12px;border-radius:6px;width:max-content;max-width:200px;box-sizing:border-box;"></div>
 <div id="ci-bar-tooltip" data-no-lisse style="display:none;position:fixed;z-index:9999;pointer-events:none;background:white;border-radius:8px;padding:8px 10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);min-width:140px;">
