@@ -764,7 +764,8 @@
     .scroll-area:hover::-webkit-scrollbar-thumb { background: #D4D4D6; }
 
     /* ===== FuseAgents: Risk Analyst (spec: FuseAgents v1, 2 Dec 2026) ===== */
-    #agents-view { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); } /* 70% agent, 30% chat; shown with display:grid */ /* beats inline display:flex */
+    #agents-view { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); } /* 70% agent, 30% chat; shown with display:grid */
+    #agents-view.detail { grid-template-columns: minmax(0, 1fr); } #agents-view.detail #ag-chat { display: none; } /* detail page uses the full width */ /* beats inline display:flex */
     .ag-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
     .ag-title { font-size: 28px; font-weight: 400; line-height: 36px; letter-spacing: -0.56px; color: #262626; margin: 0; }
     .ag-sub { font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; }
@@ -826,18 +827,30 @@
     .agp-back:hover { background: #F4F4F5; }
     .agp-back:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
     .agp-grid { display: flex; flex-direction: column; gap: 16px; }
-    .agf-chart { position: relative; height: 160px; margin: 8px 0 12px; }
-    .agf-grid { position: absolute; left: 32px; right: 0; border-top: 1px dashed #EDEDED; }
-    .agf-grid > span { position: absolute; left: -32px; top: -8px; width: 24px; text-align: right; font-size: 12px; line-height: 16px; color: #8C8D8F; }
-    .agf-bars { position: absolute; inset: 0 0 0 40px; display: flex; align-items: flex-end; gap: 8px; }
-    .agf-bars > i { flex: 1; max-width: 40px; border-radius: 4px 4px 0 0; display: block; position: relative; z-index: 1; }
-    .agf-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-left: 40px; font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    .agf-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; line-height: 16px; color: #8C8D8F; }
     .agf-legend span { display: inline-flex; align-items: center; gap: 6px; }
     .agf-legend i { width: 12px; height: 12px; border-radius: 2px; display: block; }
     .agd-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
     .agd-stats > div { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid #EDEDED; font-size: 16px; line-height: 24px; }
     .agd-stats > div > span:first-child { font-size: 12px; line-height: 16px; color: #8C8D8F; }
-    .agd-stats .agd-bar { margin: 4px 0 0; }
+    .agp-acc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .agp-acc > summary::-webkit-details-marker { display: none; }
+    .agp-acc > summary img { transform: rotate(90deg); transition: transform 200ms ease-out; flex-shrink: 0; }
+    .agp-acc[open] > summary img { transform: rotate(-90deg); }
+    .agp-acc > summary:focus-visible { outline: 2px solid #623CEA; outline-offset: 4px; border-radius: 4px; }
+    .agp-acc { display: block; } .agp-acc > * + * { margin-top: 16px; } /* details ignores flex gap, so space with margins */
+    .agp-about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .agp-box { border: 1px solid #EDEDED; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .agp-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+    .agp-items li + li, .agp-kpis > div:nth-child(n+3) { border-top: 1px solid #EDEDED; }
+    .agp-items li { padding: 8px 0; display: flex; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 24px; }
+    .agp-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+    .agp-kpis > div { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; font-size: 16px; line-height: 24px; }
+    .agp-kpis > div > span:first-child { font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    @media (max-width: 1100px) { .agp-about { grid-template-columns: 1fr; } }
+    .ag-trend.big { gap: 8px; flex-wrap: wrap; }
+    .ag-trend.big > i { width: 50px; height: 80px; border-radius: 4px; } /* 5x the table boxes */
+    .ag-trend.big > i.due { background: #CFE6FF; box-shadow: inset 0 0 0 1px #0A84FF; }
     .agp-card { border: 1px solid #EDEDED; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
     /* Dialog, toast, run modal: data-no-lisse so the squircle clip doesn't cut their shadows */
     #ag-scrim { position: fixed; inset: 0; background: rgba(38,38,38,0.3); z-index: 300; display: none; }
@@ -2944,7 +2957,34 @@ function briefing(daysAgo = 0, withTotals = true) {
   return { html: p.map(x => `<p>${x}</p>`).join(''), review: review.length, watch: watch.length };
 }
 
-let stateTab = 'attention', current = null;
+// Customer profile: what they buy and how they pay, in plain words. Same slot rule as explain(): every figure from data.
+// ponytail: mock buying history per customer; comes from Fuse360 orders once wired in
+const PROFILE = {
+  'C-017': { since: 2022, perMonth: 6, buys: [['AA and AAA batteries', 38], ['phone chargers and cables', 24], ['LED bulbs', 15]] },
+  'C-042': { since: 2024, perMonth: 4, buys: [['Bluetooth speakers', 41], ['extension cords', 22], ['LED strip lights', 18]] },
+  'C-008': { since: 2021, perMonth: 9, buys: [['phone chargers and cables', 35], ['AA and AAA batteries', 30], ['earphones', 14]] },
+  'C-031': { since: 2020, perMonth: 3, buys: [['32-inch TVs', 36], ['electric kettles', 21], ['hair dryers', 17]] },
+  'C-003': { since: 2019, perMonth: 14, buys: [['phone chargers and cables', 27], ['extension cords', 23], ['LED bulbs', 20]] },
+  'C-055': { since: 2023, perMonth: 5, buys: [['AA and AAA batteries', 46], ['torches', 19], ['phone chargers and cables', 16]] },
+  'C-024': { since: 2022, perMonth: 4, buys: [['rice cookers', 29], ['electric fans', 26], ['extension cords', 15]] },
+  'C-012': { since: 2021, perMonth: 5, buys: [['LED bulbs', 33], ['electric fans', 24], ['AA and AAA batteries', 18]] },
+  'C-066': { since: 2023, perMonth: 4, buys: [['microwave ovens', 34], ['electric kettles', 28], ['extension cords', 12]] },
+  'C-071': { since: 2024, perMonth: 4, buys: [['electric fans', 31], ['LED bulbs', 25], ['AA and AAA batteries', 20]] },
+};
+function profile(c) {
+  const p = PROFILE[c.code]; if (!p) return '';
+  const years = 2026 - p.since, slower = c.speed[0] - c.speed[1] >= 7;
+  const payer = c.onTime >= 80 && !c.od61 ? 'a reliable payer' : c.onTime >= 65 ? 'a generally reliable payer who is sometimes late' : 'a slow payer';
+  const verdict = c.onTime >= 80 && !c.od61 && !c.cheque ? 'A good customer to keep giving credit to.'
+    : c.cat === 'review' ? 'A valuable account, but one to manage closely until the overdue is cleared.'
+    : 'A steady account; keep an eye on payments.';
+  return `${esc(c.name)} has bought from you since ${p.since}${years > 1 ? ` (${years} years)` : ''}. `
+    + `They are ${payer}: ${c.onTime}% of invoices paid on time, ${c.speed[0]} days late on average${slower ? `, up from ${c.speed[1]} days, so payments are getting slower` : ''}. `
+    + `Their last payment was ${c.lastPay} days ago${c.limit ? ` and they are using ${pct(c.use)} of their SR ${money(c.limit)} limit` : ''}. ${verdict}`;
+}
+console.assert(CUSTOMERS.every(c => profile(c).length > 0), 'profile self-check: every customer has a profile');
+
+let stateTab = 'attention', current = null, aboutOpen = false; // About card stays closed until opened; kept open across re-renders
 
 let lastDuePct = null;
 function renderCards() {
@@ -2986,66 +3026,12 @@ function trend(c) {
   }));
 }
 const BAR = { G: '#0E8F53', O: '#E07509', R: '#E72D2D' };
-// Balance history for the detail chart: due (not yet past due date) and overdue, day by day, built from
-// the paid invoices in trend() plus the open aging buckets. Ends exactly at today's buckets.
-// Forecast (only when something is due): the due amount turns overdue at its due date and is paid
-// at the customer's projected lateness (90-day trend carried forward one step). ponytail: other overdue held flat.
-const DUE_IN = 8, START = -120;
-function balance(c) {
-  const paid = trend(c).filter(x => x.k !== 'R'), gap = Math.floor(100 / Math.max(paid.length, 1)), inv = [];
-  paid.forEach((x, i) => { const due = -150 + i * gap + 14; inv.push({ amount: x.amount, due, paid: Math.min(-1, x.k === 'G' ? due - 2 : due + x.days), late: x.k === 'G' ? 0 : x.days }); });
-  [[c.b[1], 18], [c.b[2], 42], [c.b[3], 68], [c.b[4], 95]].forEach(([a, od]) => a && inv.push({ amount: a, due: -od, paid: Infinity }));
-  if (c.b[0]) inv.push({ amount: c.b[0], due: DUE_IN, paid: Infinity, issued: DUE_IN - 14 });
-  const at = d => { let due = 0, over = 0; inv.forEach(v => { if (d < (v.issued ?? v.due - 14) || d >= v.paid) return; if (d < v.due) due += v.amount; else over += v.amount; }); return { x: d, due, over }; };
-  const days = []; for (let d = START; d < 0; d += 2) days.push(d); days.push(0);
-  const pts = days.map(at), fc = [];
-  if (c.b[0]) {
-    const late = Math.max(0, Math.round(c.speed[0] + (c.speed[0] - c.speed[1]) / 3)), payDay = DUE_IN + late;
-    inv[inv.length - 1].paid = payDay;
-    for (let d = 2; d <= payDay + 8; d += 2) fc.push(at(d));
-    [DUE_IN, payDay].forEach(d => { if (!fc.some(p => p.x === d)) fc.push(at(d)); });
-    fc.sort((a, b) => a.x - b.x);
-    return { pts, fc, payDay, late, payments: inv.filter(v => v.paid >= START && v.paid < 0) };
-  }
-  return { pts, fc, payments: inv.filter(v => v.paid >= START && v.paid < 0) };
-}
-{ const t = balance(CUSTOMERS[0]).pts.at(-1); console.assert(t.due === CUSTOMERS[0].b[0] && Math.abs(t.over - CUSTOMERS[0].overdue) < 0.01, 'balance self-check'); }
-let agChart = null;
+// Due invoice (not yet past its due date) and when it is likely paid: lateness carried one step along the 90-day trend.
+// ponytail: one due invoice per customer (the "not due" bucket), split per invoice once real invoice data is wired in
+const DUE_IN = 8;
 const dayLabel = d => new Date(2026, 11, 2 + d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-function drawBalance(c) {
-  agChart?.destroy();
-  const el = document.getElementById('agd-balance'); if (!el) return;
-  const { pts, fc, payments } = balance(c), all = [...pts, ...fc.filter(p => p.x > 0)];
-  const peak = Math.max(c.limit || 0, ...all.map(p => p.due + p.over)), max = Math.ceil(peak * 1.15 / 10000) * 10000, xMax = all.at(-1).x;
-  const fcSeg = (solid, faded) => ({ borderDash: ctx => ctx.p0.parsed.x >= 0 ? [4, 4] : undefined, backgroundColor: ctx => ctx.p0.parsed.x >= 0 ? faded : solid });
-  agChart = new Chart(el, {
-    type: 'line',
-    data: { datasets: [
-      { label: 'Due', data: all.map(p => ({ x: p.x, y: p.due })), stack: 'bal', fill: 'origin', borderColor: '#0A84FF', backgroundColor: 'rgba(10,132,255,0.16)', segment: fcSeg('rgba(10,132,255,0.16)', 'rgba(10,132,255,0.06)'), borderWidth: 2, pointRadius: 0, tension: 0 },
-      { label: 'Overdue', data: all.map(p => ({ x: p.x, y: p.over })), stack: 'bal', fill: '-1', borderColor: '#E72D2D', backgroundColor: 'rgba(231,45,45,0.16)', segment: fcSeg('rgba(231,45,45,0.16)', 'rgba(231,45,45,0.06)'), borderWidth: 2, pointRadius: 0, tension: 0 },
-      { label: 'Credit limit', data: [{ x: START, y: c.limit }, { x: xMax, y: c.limit }], stack: 'lim', borderColor: '#262626', borderDash: [6, 4], borderWidth: 1, pointRadius: 0, fill: false },
-      { type: 'scatter', label: 'Payments', data: payments.map(v => ({ x: v.paid, y: (() => { const p = pts.reduce((a, b) => Math.abs(b.x - v.paid) < Math.abs(a.x - v.paid) ? b : a); return p.due + p.over; })(), v })), stack: 'pay', pointRadius: 5, pointHoverRadius: 6, pointBackgroundColor: payments.map(v => v.late ? '#E07509' : '#0E8F53'), pointBorderColor: '#fff', pointBorderWidth: 2 },
-    ] },
-    options: {
-      responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
-      interaction: { mode: 'nearest', axis: 'x', intersect: false },
-      scales: {
-        x: { type: 'linear', min: START, max: xMax, grid: { display: false }, border: { color: '#EDEDED' }, ticks: { stepSize: 30, color: '#8C8D8F', font: { size: 12 }, callback: d => d === 0 ? 'Today' : dayLabel(d) } },
-        y: { stacked: true, min: 0, max, grid: { color: '#F4F4F5' }, border: { display: false }, ticks: { color: '#8C8D8F', font: { size: 12 }, maxTicksLimit: 5, callback: v => v ? `${v / 1000}k` : '0' } },
-      },
-      plugins: {
-        legend: { display: false },
-        tooltip: { backgroundColor: '#1E1E1F', padding: 12, cornerRadius: 8, displayColors: false, titleFont: { weight: 500 },
-          filter: (it, i, arr) => it.dataset.type === 'scatter' ? true : !arr.some(a => a.dataset.type === 'scatter') && it.datasetIndex < 2,
-          callbacks: {
-            title: items => items[0].dataset.type === 'scatter' ? `Paid ${dayLabel(items[0].raw.x)}` : `${dayLabel(items[0].raw.x)}${items[0].raw.x > 0 ? ' · forecast' : ''}`,
-            label: it => it.dataset.type === 'scatter' ? [`SR ${money(it.raw.v.amount)}`, it.raw.v.late ? `${it.raw.v.late} days late` : 'On time'] : `${it.dataset.label}: SR ${money(it.raw.y)}`,
-          } },
-      },
-    },
-    plugins: [{ id: 'today', afterDatasetsDraw(ch) { const x = ch.scales.x.getPixelForValue(0), { top, bottom } = ch.chartArea, g = ch.ctx; g.save(); g.strokeStyle = '#D4D4D6'; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(x, top); g.lineTo(x, bottom); g.stroke(); g.restore(); } }],
-  });
-}
+const likelyLate = c => Math.max(0, Math.round(c.speed[0] + (c.speed[0] - c.speed[1]) / 3));
+console.assert(likelyLate({ speed: [34, 18] }) === 39 && likelyLate({ speed: [2, 9] }) === 0, 'forecast self-check');
 
 function renderTable() {
   const n = f => CUSTOMERS.filter(f).length;
@@ -3083,8 +3069,8 @@ document.getElementById('ag-rows').addEventListener('keydown', e => { if (e.key 
 
 function openDetail(c) {
   current = c;
-  const totalOwed = sum(CUSTOMERS.map(x => x.owed)) + OTHERS.owed;
-  const hist = trend(c), bal = balance(c), top = Math.max(30, Math.ceil(Math.max(...hist.map(x => x.days)) / 30) * 30);
+  const late = likelyLate(c), hist = trend(c), pf = PROFILE[c.code], amts = hist.map(x => x.amount);
+  const avgInv = sum(amts) / amts.length, minInv = Math.min(...amts), maxInv = Math.max(...amts);
   const useColor = c.use > 1 ? '#CC2828' : c.use > 0.8 ? '#E07509' : '#623CEA';
   const needsVerdict = c.cat === 'review' && !c.verdict;
   const open = c.state === 'open';
@@ -3108,6 +3094,27 @@ function openDetail(c) {
       </div>` : `<span class="ag-sub" style="flex-shrink:0;">${c.state === 'done' ? 'Marked as done' : 'Dismissed: ' + esc(c.reason)}</span>`}
     </div>
     <div class="agp-grid">
+      ${pf ? `<details class="agp-card agp-acc" id="agd-about"${aboutOpen ? ' open' : ''}>
+        <summary><span class="agd-text" style="font-weight:500;">About this customer</span><img src="assets/icon-chevron-right-24.svg" width="24" height="24" alt="" /></summary>
+        <p class="agd-text">${profile(c)}</p>
+        <div class="agp-about">
+          <div class="agp-box">
+            <div class="agd-label">Usually orders</div>
+            <ol class="agp-items">${pf.buys.map(([item, share]) => `<li><span>${item[0].toUpperCase() + item.slice(1)}</span><span>${share}%</span></li>`).join('')}</ol>
+            <div class="ag-sub">Share of what they bought in the last 12 months</div>
+          </div>
+          <div class="agp-box">
+            <div class="agd-label">Invoices</div>
+            <div class="agp-kpis">
+              <div><span>Average invoice</span><span>SR ${money(avgInv)}</span></div>
+              <div><span>Orders a month</span><span>About ${pf.perMonth}</span></div>
+              <div><span>Monthly spend</span><span>SR ${money(avgInv * pf.perMonth)}</span></div>
+              <div><span>Usual range</span><span>SR ${money(minInv)} – ${money(maxInv)}</span></div>
+            </div>
+            <div class="ag-sub">Based on the last 10 invoices</div>
+          </div>
+        </div>
+      </details>` : ''}
       <section class="agp-card">
         <div><div class="agd-label">Why</div><p class="agd-text">${explain(c)}</p></div>
         <div class="agd-action">
@@ -3120,36 +3127,24 @@ function openDetail(c) {
         </div>
       </section>
       <section class="agp-card">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
-          <div><div class="agd-label">Payment pattern</div><span class="agd-text" style="font-weight:500;">Last 10 invoices</span></div>
-          <span class="ag-sub">Days paid after due date</span>
+        <div class="agd-label">Payment behaviour</div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;"><span class="agd-text" style="font-weight:500;">Credit use ${c.limit ? pct(c.use) : ''}</span><span class="ag-sub">${c.limit ? `SR ${money(c.exposure)} owed of SR ${money(c.limit)} limit` : 'No limit set'}</span></div>
+          <div class="agd-bar"><div style="width:${Math.min(c.use || 0, 1) * 100}%; background:${useColor};"></div></div>
         </div>
         <div>
-          <div class="agf-chart" role="img" aria-label="Days paid after due date for the last 10 invoices">
-            ${[1, 0.5, 0].map(f => `<div class="agf-grid" style="bottom:${f * 100}%"><span>${Math.round(top * f)}</span></div>`).join('')}
-            <div class="agf-bars">
-              ${hist.map(x => `<i style="height:${Math.max(3, x.days / top * 100)}%; background:${BAR[x.k]}" data-tt-line1="${x.k === 'G' ? 'Paid on time' : x.k === 'O' ? `Paid ${x.days} days late` : `Unpaid, ${x.days} days overdue`}" data-tt-line2="SR ${x.amount.toLocaleString('en-US')}.00" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}
-            </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-bottom:12px;"><span class="agd-text" style="font-weight:500;">Last 10 invoices${c.b[0] ? ' and what’s due' : ''}</span>${c.b[0] ? `<span class="ag-sub">Hover the blue box for the forecast</span>` : ''}</div>
+          <div class="ag-trend big">
+            ${hist.map(x => `<i style="background:${BAR[x.k]}" data-tt-line1="Amount - SR ${x.amount.toLocaleString('en-US')}.00" data-tt-line2="${x.label}" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}
+            ${c.b[0] ? `<i class="due" data-tt-line1="Due ${dayLabel(DUE_IN)} - SR ${money(c.b[0])}" data-tt-line2="Forecast: likely paid around ${dayLabel(DUE_IN + late)}${late ? ` (${late} days late)` : ' (on time)'}" data-tt-color="#0A84FF" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>` : ''}
           </div>
-          <div class="agf-legend"><span><i style="background:#0E8F53"></i>On time</span><span><i style="background:#E07509"></i>Paid late</span><span><i style="background:#E72D2D"></i>Still overdue</span></div>
+          <div class="agf-legend" style="margin-top:12px;"><span><i style="background:#0E8F53"></i>Paid on time</span><span><i style="background:#E07509"></i>Paid late</span><span><i style="background:#E72D2D"></i>Overdue</span>${c.b[0] ? '<span><i style="background:#CFE6FF; box-shadow:inset 0 0 0 1px #0A84FF;"></i>Due, not paid yet</span>' : ''}</div>
         </div>
         <div class="agd-stats">
           <div><span>Days late, last 90 days</span><span>${c.speed[0]} (was ${c.speed[1]})</span></div>
           <div><span>Paid on time</span><span>${c.onTime}%</span></div>
           <div><span>Last payment</span><span>${c.lastPay} days ago</span></div>
-          <div><span>Returned cheques, 90 days</span><span>${c.cheque ? 1 : 0}</span></div>
-          <div><span>Share of receivables</span><span>${(c.owed / totalOwed * 100).toFixed(1)}%</span></div>
-          <div><span>Credit use</span><span>${c.limit ? `${pct(c.use)} <span class="ag-sub">of SR ${money(c.limit)}</span>` : 'No limit set'}</span>
-            <div class="agd-bar"><div style="width:${Math.min(c.use || 0, 1) * 100}%; background:${useColor};"></div></div></div>
         </div>
-      </section>
-      <section class="agp-card">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
-          <div><div class="agd-label">Due and overdue</div><span class="agd-text" style="font-weight:500;">Owed against the SR ${money(c.limit)} credit limit</span></div>
-          <span class="ag-sub">${bal.fc.length ? `Forecast: SR ${money(c.b[0])} due ${dayLabel(DUE_IN)}, likely paid around ${dayLabel(bal.payDay)} (${bal.late ? `${bal.late} days late` : 'on time'})` : 'Nothing due, so no forecast'}</span>
-        </div>
-        <div style="height:240px; position:relative;"><canvas id="agd-balance" aria-label="Due and overdue balance over the last 120 days${bal.fc.length ? ' with forecast' : ''}, against the credit limit" role="img"></canvas></div>
-        <div class="agf-legend" style="padding-left:0;"><span><i style="background:rgba(10,132,255,0.3); box-shadow:inset 0 0 0 1px #0A84FF;"></i>Due</span><span><i style="background:rgba(231,45,45,0.3); box-shadow:inset 0 0 0 1px #E72D2D;"></i>Overdue</span><span><i style="height:0; border-top:1px dashed #262626; border-radius:0;"></i>Credit limit</span><span><i style="border-radius:50%; background:#0E8F53;"></i>Paid on time</span><span><i style="border-radius:50%; background:#E07509;"></i>Paid late</span>${bal.fc.length ? '<span><i style="height:0; border-top:2px dashed #8C8D8F; border-radius:0;"></i>Forecast</span>' : ''}</div>
       </section>
       <section class="agp-card" id="agd-verdict">
         <span class="agd-text">Was this call right?</span>
@@ -3162,7 +3157,7 @@ function openDetail(c) {
   v.classList.add('detail');
   if (!wasOpen) { document.getElementById('ag-main').scrollTop = 0; document.getElementById('agp-back').focus({ preventScroll: true }); }
   document.getElementById('agp-back').onclick = backToList;
-  drawBalance(c);
+  const about = document.getElementById('agd-about'); if (about) about.ontoggle = () => { aboutOpen = about.open; };
   const jump = document.getElementById('agd-jump'); if (jump) jump.onclick = e => { e.preventDefault(); document.getElementById('agd-verdict').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   document.querySelectorAll('#ag-detail [data-go]').forEach(b => b.onclick = () => { const a = b.dataset.go; logEvent(`You chose “${a}” for ${c.name}`); toast(`Opens ${c.name}'s ${OPENS[a]} in Fuse360`); });
   document.querySelectorAll('#ag-detail [data-verdict]').forEach(b => b.onclick = () => { c.verdict = b.dataset.verdict; logEvent(`You marked the call on ${c.name} as ${c.verdict}`); openDetail(c); toast(c.verdict === 'right' ? 'Thanks, marked as right' : 'Thanks, marked as wrong'); });
