@@ -813,7 +813,7 @@
     .ag-go { display: flex; justify-content: flex-end; color: #623CEA; padding-right: 16px !important; } /* row opens the detail page; chevron only points there */
     .ag-go svg { transition: transform 150ms ease-out; }
     @media (hover: hover) and (pointer: fine) { .ag-row:hover .ag-go svg { transform: translateX(2px); } }
-    #ag-state-tabs { width: max-content; grid-template-columns: max-content repeat(3, minmax(120px, 1fr)); } /* ponytail: 120 fits 'Dismissed (9)'; raise if counts reach 2 digits */ /* first tab hugs its long label; Watch/Done/Dismissed equal, min 100 (user, 3 Dec 2026) */
+    #ag-state-tabs { width: max-content; grid-template-columns: max-content repeat(3, minmax(100px, 1fr)); } /* first tab hugs its label; others equal, min 100 */ /* first tab hugs its long label; Watch/Done/Dismissed equal, min 100 (user, 3 Dec 2026) */
     .ag-row > *:first-child { padding-left: 16px; }
     .ag-row > span > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* long names and reasons end in … */
     #agents-view { font-variant-numeric: tabular-nums; } /* money lines up */
@@ -836,9 +836,9 @@
     .agx-legend b .agx-c { font-size: 12px; color: #8C8D8F; letter-spacing: 0; }
     @media (max-width: 1100px) { .agx { grid-template-columns: 1fr; } .agx-total { border-right: 0; border-bottom: 1px solid #EDEDED; } .agx-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .ag-wait { font-variant-numeric: tabular-nums; } .ag-wait.late { color: #262626; font-weight: 500; }
-    .ag-row > span:first-child > div:first-child { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } /* names wrap to 2 lines instead of cutting */
     .ag-red { color: #CC2828; } .ag-red-strong { color: #CC2828; font-weight: 500; }
     .ag-trend { display: flex; gap: 3px; }
+    .ag-row .ag-trend { margin-bottom: 2px; } /* table: a bit more air above 'n/10 paid on time' */
     .ag-trend > i { width: 10px; height: 16px; border-radius: 1px; display: block; } /* last-10 bars, same colours as Credit Intelligence */
     .ag-empty { padding: 48px 16px; text-align: center; color: #8C8D8F; font-size: 16px; line-height: 24px; border-top: 1px solid #EDEDED; }
     .ag-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; color: #262626; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: -0.24px; }
@@ -1239,7 +1239,7 @@
           <div class="tab-group" id="ag-state-tabs"></div>
         </div>
         <div class="ag-table">
-          <div class="ag-row head"><span>Customer</span><span>Why</span><span>Last 10 invoices</span><span>Overdue (SR)</span><span></span></div>
+          <div class="ag-row head"><span>Vendor</span><span>Why</span><span>Last 10 invoices</span><span>Overdue (SR)</span><span></span></div>
           <div id="ag-rows"></div>
         </div>
       </div>
@@ -3230,10 +3230,9 @@ function dueBoxes(c, late) {
 console.assert(likelyLate({ speed: [34, 18] }) === 39 && likelyLate({ speed: [2, 9] }) === 0, 'forecast self-check');
 
 function renderTable() {
-  const n = f => CUSTOMERS.filter(f).length;
   const isOpen = (c, cat) => c.state === 'open' && c.cat === cat;
   const TABS = { attention: c => isOpen(c, 'review'), watch: c => isOpen(c, 'watch'), done: c => c.state === 'done', dismissed: c => c.state === 'dismissed' };
-  tabs('ag-state-tabs', [['attention', `Needs your attention (${n(TABS.attention)})`], ['watch', `Watch (${n(TABS.watch)})`], ['done', `Done (${n(TABS.done)})`], ['dismissed', `Dismissed (${n(TABS.dismissed)})`]], stateTab, k => { stateTab = k; renderTable(); });
+  tabs('ag-state-tabs', [['attention', 'Needs your attention'], ['watch', 'Watch'], ['done', 'Done'], ['dismissed', 'Dismissed']], stateTab, k => { stateTab = k; renderTable(); });
   const rows = CUSTOMERS.filter(TABS[stateTab]).sort((a, b) => (b.waiting || 0) - (a.waiting || 0) || b.od61 - a.od61 || b.overdue - a.overdue);
   const urgent = stateTab === 'attention';
   // Urgency banner: counts and money from the rows themselves
@@ -3248,7 +3247,7 @@ function renderTable() {
     const t = trend(c), onTime = t.filter(x => x.k === 'G').length, open = c.state === 'open', age = oldest(c);
     return `
     <div class="ag-row${c.fresh ? ' fresh' : ''}" data-code="${c.code}" role="button" tabindex="0">
-      <span><div>${esc(c.name)}</div><div class="ag-sub">${status(c)}</div></span>
+      <span><div title="${esc(c.name)}">${esc(c.name)}</div><div class="ag-sub">${status(c)}</div></span>
       <span title="${c.triggers.map(k => TRIG[k].label).join(', ')}"><div>${TRIG[c.triggers[0]].label}</div><div class="ag-sub">${c.triggers.slice(1).map(k => TRIG[k].label).join(' · ') || '&nbsp;'}</div></span>
       <span><div class="ag-trend">${t.map(x => `<i style="background:${BAR[x.k]}" data-tt-line1="Amount - SR ${x.amount.toLocaleString('en-US')}.00" data-tt-line2="${x.label}" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}</div><div class="ag-sub" style="font-variant-numeric:tabular-nums;">${onTime}/10 paid on time</div></span>
       <span><div class="${urgent ? 'ag-red-strong' : ''}" style="font-variant-numeric:tabular-nums;">${sr(c.overdue).replace('SR ', '')}</div><div class="ag-sub">${age ? `Oldest ${age} days` : 'Nothing overdue'}</div></span>
