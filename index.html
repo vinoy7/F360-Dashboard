@@ -3283,7 +3283,6 @@ function openDetail(c) {
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:16px; flex-shrink:0;">
-      <label class="agv-toggle"><button type="button" role="switch" id="agv-switch" aria-checked="${showVars}"><i></i></button>Variations</label>
       ${open ? `<div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
         <div style="display:flex; gap:12px;">
           <button class="ag-btn" id="agd-dismiss">Dismiss</button>
@@ -3457,7 +3456,7 @@ function openDetail(c) {
   document.getElementById('ag-detail').classList.toggle('show-vars', showVars);
   if (!wasOpen) { document.getElementById('ag-main').scrollTop = 0; document.getElementById('agp-back').focus({ preventScroll: true }); }
   document.getElementById('agp-back').onclick = backToList;
-  document.getElementById('agv-switch').onclick = e => { showVars = !showVars; e.currentTarget.setAttribute('aria-checked', showVars); document.getElementById('ag-detail').classList.toggle('show-vars', showVars); };
+  if (document.getElementById('agv-switch')) document.getElementById('agv-switch').onclick = e => { showVars = !showVars; e.currentTarget.setAttribute('aria-checked', showVars); document.getElementById('ag-detail').classList.toggle('show-vars', showVars); };
   const about = document.getElementById('agd-about'); if (about) about.ontoggle = () => { aboutOpen = about.open; };
   document.querySelectorAll('#ag-detail [name=agv3]').forEach(r => r.onchange = () => { document.getElementById('agv3-go').dataset.go = r.value; });
   document.querySelectorAll('#ag-detail [data-go]').forEach(b => b.onclick = () => { const a = b.dataset.go; logEvent(`You chose “${a}” for ${c.name}`); toast(`Opens ${c.name}'s ${OPENS[a]} in Fuse360`); });
