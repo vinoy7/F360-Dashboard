@@ -128,13 +128,13 @@
     .due-bar .prog-segment { cursor: default; } /* no hover state; width is driven by Web Animations in buildSnapshots */
     .due-bar .prog-segment:hover { filter: none; }
     .due-split { width: 180px; display: flex; flex-direction: column; gap: 2px; }
-    .due-split-label { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; letter-spacing: -0.28px; color: #8C8D8F; }
+    .due-split-label { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #8C8D8F; }
     .due-split-value { padding-left: 16px; /* 8px dot + 8px gap: amount starts under "Due"/"Overdue", not the dot */ font-size: 18px; font-weight: 500; line-height: 28px; letter-spacing: -0.36px; color: #262626; white-space: nowrap; }
     .due-cents { font-size: 16px; letter-spacing: -0.32px; line-height: 0; } /* no extra line-box height from the smaller cents (was making the row 104.5px) */
     .snap-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
     .snap-table-wrap { padding: 16px; }
     .snap-table { outline: 1px solid #EDEDED; outline-offset: -1px; border-radius: 8px; overflow: hidden; } /* outline, not border: keeps content at 16px inset so column 1 can be 324 */
-    .snap-row { display: grid; align-items: center; font-size: 14px; line-height: 20px; letter-spacing: -0.28px; color: #262626; }
+    .snap-row { display: grid; align-items: center; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
     .snap-row > * { padding: 0 16px; min-width: 0; white-space: nowrap; }
     #aging-rows .snap-row { height: 44px; text-decoration: none; cursor: pointer; }
     #aging-rows .snap-row:hover { background: #F9FAFB; }
@@ -163,12 +163,12 @@
 
     /* Payments method table (Figma 8117:22250) */
     .pay-bar { height: 32px; display: flex; gap: 4px; border-radius: 6px; overflow: hidden; }
-    .pay-row { display: grid; grid-template-columns: minmax(0, 1fr) 160px 160px; align-items: center; height: 40px; border-bottom: 1px solid #EDEDED; font-size: 14px; line-height: 20px; letter-spacing: -0.28px; color: #262626; }
+    .pay-row { display: grid; grid-template-columns: minmax(0, 1fr) 160px 160px; align-items: center; height: 40px; border-bottom: 1px solid #EDEDED; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
     .pay-row > span + span { padding-left: 16px; }
     #pay-methods .pay-row { flex: 1; height: auto; min-height: 40px; } /* rows share the card's spare height */
     #pay-methods .pay-row:last-child { border-bottom: none; }
     @media (max-width: 1416px) { .pay-row { grid-template-columns: minmax(0, 1fr) 148px 148px; } } /* 160 wraps "Credit Adjustment" at 1250 */
-    .pay-row-head { height: 36px; font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -0.28px; }
+    .pay-row-head { height: 36px; font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: -0.32px; }
     .pay-row-head > span { display: flex; align-items: center; gap: 4px; }
 
     /* "Just a moment..." loader (Figma 8152:206014) */
@@ -209,7 +209,7 @@
       background: #F4F4F5;
       border-radius: 8px;
       padding: 4px;
-      display: flex;
+      display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; /* every tab as wide as the widest one (rule, 3 Dec 2026) */
       gap: 8px;
       position: relative;
     }
@@ -222,27 +222,27 @@
       background: white;
       border-radius: 6px;
       box-shadow: 0px 1px 3px 0px rgba(16,24,40,0.1), 0px 1px 2px 0px rgba(16,24,40,0.06);
-      transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), width 250ms cubic-bezier(0.23, 1, 0.32, 1);
+      transition: transform 250ms cubic-bezier(0.77, 0, 0.175, 1), width 250ms cubic-bezier(0.77, 0, 0.175, 1);
       z-index: 0;
     }
 
     .tab-btn {
       flex: 1;
-      min-width: 0;
+      min-width: 100px; /* tabs never narrower than 100 */
       overflow: hidden;
       position: relative;
       z-index: 1;
       padding: 6px 12px;
       border-radius: 6px;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
       color: #8C8D8F;
       cursor: pointer;
       border: none;
       background: transparent;
       white-space: nowrap;
-      letter-spacing: -0.28px;
-      transition: all 0.15s;
+      letter-spacing: -0.32px;
+      transition: color 150ms ease;
       font-family: 'DM Sans', sans-serif;
     }
 
@@ -330,10 +330,10 @@
       color: #FFFFFF;
       border: none;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
-      line-height: 20px;
-      letter-spacing: -0.28px;
+      line-height: 24px;
+      letter-spacing: -0.32px;
       cursor: pointer;
     }
     .btn-outline {
@@ -343,10 +343,10 @@
       color: #623CEA;
       border: 1px solid #623CEA;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
-      line-height: 20px;
-      letter-spacing: -0.28px;
+      line-height: 24px;
+      letter-spacing: -0.32px;
       cursor: pointer;
       transition: background 0.15s;
     }
@@ -419,10 +419,10 @@
       border-radius: 6px;
       background: transparent;
       color: #623CEA;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
-      line-height: 20px;
-      letter-spacing: -0.28px;
+      line-height: 24px;
+      letter-spacing: -0.32px;
       cursor: pointer;
     }
     #pin-card.loading #pin-forgot { color: #D7CCFF; pointer-events: none; }
@@ -483,10 +483,10 @@
     }
 
     .nav-label {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 400;
       color: #262626;
-      letter-spacing: -0.28px;
+      letter-spacing: -0.32px;
     }
 
     .nav-item.active .nav-label {
@@ -513,12 +513,12 @@
       border-radius: 8px;
       padding: 10px 16px 10px 12px;
       color: #623CEA;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
       font-family: 'DM Sans', sans-serif;
       cursor: pointer;
-      letter-spacing: -0.28px;
-      line-height: 20px;
+      letter-spacing: -0.32px;
+      line-height: 24px;
       transition: background 0.15s, color 0.15s;
       white-space: nowrap;
       display: flex;
@@ -720,11 +720,11 @@
       padding: 10px 8px;
       border-radius: 4px;
       cursor: pointer;
-      font-size: 14px;
-      line-height: 20px;
+      font-size: 16px;
+      line-height: 24px;
       font-family: 'DM Sans', sans-serif;
       color: #262626;
-      letter-spacing: -0.28px;
+      letter-spacing: -0.32px;
     }
     .dropdown-menu li + li { margin-top: 4px; }
     .dropdown-menu li:hover { background: #F3F0FF; }
@@ -763,6 +763,37 @@
     .scroll-area::-webkit-scrollbar-thumb { background: transparent; transition: background 200ms ease; }
     .scroll-area:hover::-webkit-scrollbar-thumb { background: #D4D4D6; }
 
+    /* ===== FuseAgents home: agent cards, Active / Available (inspired by Settings cards, Figma 8152:145499) ===== */
+    /* Main page title bar (Figma 8152:145500): use on every top-level page; title only, no description; right side = page buttons */
+    .page-head { flex: none; height: 64px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.06); position: relative; z-index: 2; }
+    .page-head h2 { margin: 0; font-size: 24px; font-weight: 500; line-height: 36px; letter-spacing: -0.48px; color: #262626; }
+    #agents-home .scroll-area { padding: 16px; gap: 12px; } /* tabs → cards 12px */
+    #agh-tabs { width: max-content; }
+    .agh-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .agh-card { display: flex; flex-direction: column; padding: 20px; border: 1px solid #E3E3E5; border-radius: 12px; background: #fff; }
+    .agh-card > svg { width: 24px; height: 24px; color: #623CEA; flex: none; }
+    .agh-card h3 { margin: 16px 0 4px; font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
+    .agh-card p { margin: 0 0 20px; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #8C8D8F; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 40px; }
+    .agh-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid #EDEDED; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .agh-meta { font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; min-width: 0; }
+    .agh-meta b { display: block; font-weight: 500; color: #262626; }
+    .agh-meta b.ag-red { color: #CC2828; }
+    .agh-card.fresh { animation: ag-flash 1600ms ease-out; }
+    .agh-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 64px 16px; }
+    .agh-empty > svg { width: 40px; height: 40px; color: #623CEA; margin-bottom: 8px; }
+    .agh-empty h3 { margin: 0; font-size: 20px; font-weight: 500; line-height: 28px; letter-spacing: -0.4px; color: #262626; }
+    .agh-empty p { margin: 0 0 12px; max-width: 400px; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #8C8D8F; }
+    /* Skeleton (Risk Analyst first check) */
+    .sk { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #F4F4F5 25%, #EDEDED 50%, #F4F4F5 75%); background-size: 200% 100%; animation: sk 1.2s linear infinite; }
+    .sk + .sk { margin-top: 8px; }
+    @keyframes sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    .ag-row.sk-row { cursor: default; } .ag-row.sk-row:hover { background: none; }
+    @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+    /* Reset demo: prototype-only control, sits in the 16px page margin so it never covers the Send button */
+    #demo-reset { position: fixed; right: 4px; bottom: 4px; z-index: 600; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #E3E3E5; background: #fff; color: #8C8D8F; display: grid; place-items: center; cursor: pointer; padding: 0; }
+    #demo-reset:hover { color: #262626; border-color: #C1C1C3; }
+    #demo-reset:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
+
     /* ===== FuseAgents: Risk Analyst (spec: FuseAgents v1, 2 Dec 2026) ===== */
     #agents-view { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); } /* 70% agent, 30% chat; shown with display:grid */
     #agents-view.detail { grid-template-columns: minmax(0, 1fr); } #agents-view.detail #ag-chat { display: none; } /* detail page uses the full width */ /* beats inline display:flex */
@@ -771,20 +802,41 @@
     .ag-sub { font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; }
     .ag-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .ag-table { outline: 1px solid #EDEDED; outline-offset: -1px; border-radius: 8px; overflow: hidden; }
-    .ag-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(128px, 1.2fr) minmax(144px, 1.4fr) 184px 136px 152px; min-width: 744px; /* chevron column dropped (row is clickable); 744 fits the 70% column from ~1400px */ align-items: center; width: 100%; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
+    .ag-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(176px, 1.4fr) minmax(120px, 1.2fr) 152px 128px 168px; min-width: 744px; /* chevron column dropped (row is clickable); 744 fits the 70% column from ~1400px */ align-items: center; width: 100%; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
     .ag-row > * { padding: 0 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ag-row.head { height: 40px; background: #F4F4F5; color: #8C8D8F; font-size: 12px; line-height: 16px; letter-spacing: 0; }
     .ag-row:not(.head) { height: 76px; border-top: 1px solid #EDEDED; cursor: pointer; }
     .ag-row:not(.head):hover { background: #F9FAFB; }
-    .ag-row.urgent { box-shadow: inset 4px 0 0 #CC2828; } /* red edge: Review rows waiting for action */
     .ag-row.fresh { animation: ag-flash 1600ms ease-out; }
     @keyframes ag-flash { from { background: #F4F4F5; } }
     .ag-row:not(.head):focus-visible { outline: 2px solid #623CEA; outline-offset: -2px; }
-    .ag-row .ag-cta { min-width: 100px; height: 32px; font-size: 12px; line-height: 16px; letter-spacing: 0; padding: 0 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-    #ag-state-tabs .tab-btn { flex: none; padding: 6px 16px; } /* tabs size to their labels */
+    .ag-row .ag-cta { min-width: 100px; height: 32px; font-size: 14px; line-height: 20px; letter-spacing: 0; padding: 0 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    #ag-state-tabs { width: max-content; grid-template-columns: max-content repeat(3, minmax(120px, 1fr)); } /* ponytail: 120 fits 'Dismissed (9)'; raise if counts reach 2 digits */ /* first tab hugs its long label; Watch/Done/Dismissed equal, min 100 (user, 3 Dec 2026) */
     .ag-row > *:first-child { padding-left: 16px; }
     .ag-row > span > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* long names and reasons end in … */
     #agents-view { font-variant-numeric: tabular-nums; } /* money lines up */
+    .agx { display: grid; grid-template-columns: 280px minmax(0, 1fr); border: 1px solid #EDEDED; border-radius: 12px; background: #fff; }
+    .agx > div { padding: 20px; display: flex; flex-direction: column; }
+    .agx-total { gap: 4px; border-right: 1px solid #EDEDED; }
+    .agx-label { font-size: 16px; line-height: 24px; color: #8C8D8F; }
+    .agx-label .cents { font-size: inherit; }
+    .agx-fig { font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: -0.64px; color: #262626; font-variant-numeric: tabular-nums; }
+    .agx-fig .cents { font-size: 20px; color: #8C8D8F; letter-spacing: -0.4px; }
+    .agx-age { gap: 16px; justify-content: center; }
+    .agx-bar { display: flex; gap: 2px; height: 12px; }
+    .agx-bar > i { min-width: 4px; border-radius: 2px; }
+    .agx-bar > i:first-child { border-radius: 6px 2px 2px 6px; } .agx-bar > i:last-child { border-radius: 2px 6px 6px 2px; }
+    .agx-legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .agx-legend > div { display: flex; flex-direction: column; gap: 4px; }
+    .agx-legend > div > span { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    .agx-legend > div > span i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+    .agx-legend b { font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; font-variant-numeric: tabular-nums; }
+    .agx-legend b .agx-c { font-size: 12px; color: #8C8D8F; letter-spacing: 0; }
+    @media (max-width: 1100px) { .agx { grid-template-columns: 1fr; } .agx-total { border-right: 0; border-bottom: 1px solid #EDEDED; } .agx-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ag-wait { font-variant-numeric: tabular-nums; } .ag-wait.late { color: #262626; font-weight: 500; }
+    .ag-more { all: unset; cursor: pointer; color: #623CEA; font-weight: 500; } .ag-more:hover { color: #4A25C9; } .ag-more:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; border-radius: 4px; }
+    .ag-tail { padding: 16px; border-top: 1px solid #EDEDED; font-size: 16px; line-height: 24px; color: #5C5D60; display: flex; gap: 8px; }
+    .ag-row > span:first-child > div:first-child { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } /* names wrap to 2 lines instead of cutting */
     .ag-red { color: #CC2828; } .ag-red-strong { color: #CC2828; font-weight: 500; }
     .ag-trend { display: flex; gap: 3px; }
     .ag-trend > i { width: 10px; height: 16px; border-radius: 1px; display: block; } /* last-10 bars, same colours as Credit Intelligence */
@@ -815,11 +867,23 @@
     .agc-steps li.done { color: #262626; }
     .agc-steps li.done i { background: #0E8F53; box-shadow: none; }
     .agc-bubble p { margin: 0; } .agc-bubble p + p { margin-top: 8px; }
-    #ag-chat .ag-sub { font-size: 14px; line-height: 20px; letter-spacing: 0; } /* chat panel text all 14 */
+    #ag-chat .ag-sub { font-size: 14px; line-height: 20px; letter-spacing: 0; } /* activity panel base is 14 (rule exception, 3 Dec 2026) */
     .agc-item details summary { cursor: pointer; color: #623CEA; margin-top: 4px; list-style: none; }
     .agc-form { padding: 12px 16px 16px; border-top: 1px solid #EDEDED; display: flex; flex-direction: column; gap: 8px; }
-    .agc-form textarea { font: inherit; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; border: 1px solid #D4D4D6; border-radius: 8px; padding: 8px 12px; resize: none; }
-    .agc-form textarea:focus { outline: 2px solid #623CEA; outline-offset: -1px; border-color: transparent; }
+    /* Composer: Slack-style, send icon sits inside the field, bottom right */
+    .agc-dots { display: inline-flex; gap: 4px; margin-right: 8px; vertical-align: middle; }
+    .agc-dots i { width: 6px; height: 6px; border-radius: 3px; background: #623CEA; animation: agc-dot 1s ease-in-out infinite; }
+    .agc-dots i:nth-child(2) { animation-delay: 150ms; } .agc-dots i:nth-child(3) { animation-delay: 300ms; }
+    @keyframes agc-dot { 0%, 60%, 100% { opacity: 0.25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-2px); } }
+    @media (prefers-reduced-motion: reduce) { .agc-dots i { animation: none; opacity: 0.6; } }
+    .agc-box { position: relative; border: 1px solid #D4D4D6; border-radius: 8px; background: #fff; transition: border-color 150ms ease-out; }
+    .agc-box:focus-within { border-color: #623CEA; box-shadow: 0 0 0 1px #623CEA; }
+    .agc-form textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; line-height: 20px; letter-spacing: 0; color: #262626; border: 0; background: none; padding: 8px 48px 8px 12px; resize: none; outline: none; }
+    .agc-send { position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 6px; background: #623CEA; color: #fff; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; }
+    .agc-send:hover { background: #4A25C9; }
+    .agc-send:active { transform: scale(0.96); }
+    .agc-send:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
+    .agc-box:has(textarea:placeholder-shown) .agc-send { background: transparent; color: #B4B5B8; cursor: default; } /* nothing typed: quiet, like Slack */
     .ag-table { overflow-x: auto; } /* narrow screens: scroll sideways inside the table */
     #ag-detail { display: flex; flex-direction: column; gap: 16px; animation: agr-fade 200ms ease-out; }
     .agp-head { display: flex; align-items: center; gap: 12px; }
@@ -827,6 +891,13 @@
     .agp-back:hover { background: #F4F4F5; }
     .agp-back:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
     .agp-grid { display: flex; flex-direction: column; gap: 16px; }
+    .agd-thumb { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #E3E3E5; border-radius: 8px; background: #fff; color: #8C8D8F; cursor: pointer; transition: color 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out; }
+    .agd-thumb:hover { color: #262626; border-color: #D4D4D6; }
+    .agd-thumb[aria-pressed="true"] { color: #623CEA; border-color: #623CEA; background: #F7F5FF; }
+    .agd-thumb[aria-pressed="true"] svg { fill: #E4DCFD; }
+    .agd-thumb:active { transform: scale(0.96); }
+    .agd-thumb:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
+    .agd-sec-title { margin: 8px 0 -8px; padding: 0 12px; /* starts where the card's 12px corner ends */ font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.32px; color: #262626; } /* 8px to its card, 24 to the card above */
     .agf-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; line-height: 16px; color: #8C8D8F; }
     .agf-legend span { display: inline-flex; align-items: center; gap: 6px; }
     .agf-legend i { width: 12px; height: 12px; border-radius: 2px; display: block; }
@@ -835,10 +906,14 @@
     .agd-stats > div > span:first-child { font-size: 12px; line-height: 16px; color: #8C8D8F; }
     .agp-acc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .agp-acc > summary::-webkit-details-marker { display: none; }
+    .agva-about[open] > * + * { margin-top: 20px; } .agva-about[open] > summary + * { margin-top: 4px; } /* + card gap 16 = 20 under the text */
+    .agva-about > summary { align-items: flex-start; }
+    .agva-lead { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .agva-about[open] .agva-lead { white-space: normal; } /* one line closed, full text open */
+    .agp-acc:not([open]) { gap: 0; } /* card flex gap otherwise spaces the hidden content slot */
     .agp-acc > summary img { transform: rotate(90deg); transition: transform 200ms ease-out; flex-shrink: 0; }
     .agp-acc[open] > summary img { transform: rotate(-90deg); }
     .agp-acc > summary:focus-visible { outline: 2px solid #623CEA; outline-offset: 4px; border-radius: 4px; }
-    .agp-acc { display: block; } .agp-acc > * + * { margin-top: 16px; } /* details ignores flex gap, so space with margins */
+    .agp-acc { display: block; } .agp-acc[open] > * + * { margin-top: 16px; } /* details ignores flex gap, so space with margins */
     .agp-about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .agp-box { border: 1px solid #EDEDED; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .agp-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
@@ -849,19 +924,101 @@
     .agp-kpis > div > span:first-child { font-size: 12px; line-height: 16px; color: #8C8D8F; }
     @media (max-width: 1100px) { .agp-about { grid-template-columns: 1fr; } }
     .ag-trend.big { gap: 8px; flex-wrap: wrap; }
-    .ag-trend.big > i { width: 50px; height: 80px; border-radius: 4px; } /* 5x the table boxes */
-    .ag-trend.big > i.due { background: #CFE6FF; box-shadow: inset 0 0 0 1px #0A84FF; }
+    .ag-trend.big > i { width: 58px; height: 80px; border-radius: 12px; }
+    .ag-trend.big > i { position: relative; overflow: hidden; }
+    .ag-trend.big > i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--s), var(--c)); transform: translateY(-100%); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); pointer-events: none; }
+    @media (hover: hover) and (pointer: fine) { .ag-trend.big > i:hover::after { transform: none; } } /* hover: light end slides in from the top, pushing the full colour down; bottom end = resting colour, so no seam */
+    @media (prefers-reduced-motion: reduce) { .ag-trend.big > i::after { transition: none; } }
+    .ag-trend.big > i.due { --c: #0A84FF; --s: #ACD4FF; background: #ACD4FF; }
+    .ag-trend.big > i.due::after { background: linear-gradient(to top, var(--c), var(--s)); transform: translateY(100%); } /* forecast keeps its earlier hover: blue rises from the bottom */
+    @media (hover: hover) and (pointer: fine) { .ag-trend.big > i.due:hover::after { transform: none; } }
+    .ag-trend.big > i.due.late { --s: #F8C792; background: linear-gradient(to top, #ACD4FF, #F8C792); } /* forecast: likely paid after the due date */
     .agp-card { border: 1px solid #EDEDED; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    [data-lisse-border]::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--lisse-stroke) no-repeat 0 0 / 100% 100%; z-index: 1; } /* squircle border, on top of child backgrounds */
     /* Dialog, toast, run modal: data-no-lisse so the squircle clip doesn't cut their shadows */
     #ag-scrim { position: fixed; inset: 0; background: rgba(38,38,38,0.3); z-index: 300; display: none; }
     #ag-scrim.open { display: block; }
     .agd-label { font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; margin-bottom: 8px; }
     .agd-text { font-size: 16px; line-height: 24px; letter-spacing: -0.32px; margin: 0; }
-    .agd-action { border: 1px solid #EDEDED; background: #fff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    /* Why + next step: facts left, decision right */
+    .agd-why { display: grid; grid-template-columns: minmax(0, 1fr) 320px; padding: 0; gap: 0; }
+    .agd-why > div { padding: 16px; }
+    .agd-why > div + div { border-left: 1px solid #EDEDED; display: flex; flex-direction: column; gap: 12px; }
+    .agd-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+    .agd-facts li { display: grid; grid-template-columns: 8px 1fr; gap: 12px; align-items: baseline; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
+    .agd-facts li > i { width: 8px; height: 8px; border-radius: 50%; transform: translateY(-1px); }
+    .agd-facts b { font-weight: 500; font-variant-numeric: tabular-nums; }
+    .agd-why .ag-btn.primary { width: 100%; }
+    .agd-alts { display: flex; flex-direction: column; border-top: 1px solid #EDEDED; }
+    .agd-alts > button { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 40px; padding: 0; border: 0; border-bottom: 1px solid #EDEDED; background: none; font: 500 16px/24px 'DM Sans', sans-serif; color: #623CEA; cursor: pointer; text-align: left; transition: color 150ms ease-out; }
+    .agd-alts > button:last-child { border-bottom: 0; }
+    .agd-alts > button:hover { color: #4A25C9; }
+    .agd-alts > button:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
+    .agd-alts > button > span { font-weight: 400; font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    #ag-detail:not(.show-vars) .agv-alt { display: none !important; }
+    .agv-toggle { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; color: #5C5D60; cursor: pointer; }
+    .agv-toggle button { width: 36px; height: 20px; border-radius: 10px; border: 0; padding: 2px; background: #D4D4D8; cursor: pointer; transition: background-color 150ms ease-out; }
+    .agv-toggle button i { display: block; width: 16px; height: 16px; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.16); transition: transform 150ms ease-out; }
+    .agv-toggle button[aria-checked="true"] { background: #623CEA; }
+    .agv-toggle button[aria-checked="true"] i { transform: translateX(16px); }
+    .agv-toggle button:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
+    .agva-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .agva-strip > div { display: flex; flex-direction: column; gap: 4px; padding: 0 16px; }
+    .agva-strip > div:first-child { padding-left: 0; }
+    .agva-strip > div + div { border-left: 1px solid #EDEDED; }
+    .agva-strip span { font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    .agva-strip b { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.4px; font-variant-numeric: tabular-nums; color: #262626; }
+    .agva-strip b .ag-cents { color: #8C8D8F; }
+    .agva-strip em { font-style: normal; font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    .agva-share { display: grid; grid-template-columns: 220px 1fr 48px; gap: 16px; align-items: center; font-size: 16px; line-height: 24px; color: #262626; }
+    .agva-share > div { height: 8px; border-radius: 4px; background: #F4F4F5; }
+    .agva-share i { display: block; height: 100%; border-radius: 4px; background: #BFB3F0; }
+    .agva-share b { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+    .agva-verdict { margin: 0; padding: 12px 16px; border-left: 2px solid #623CEA; background: #FAFAFA; border-radius: 0 8px 8px 0; font-size: 16px; line-height: 24px; color: #262626; }
+    .agva-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; }
+    .agva-sheet > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #EDEDED; font-size: 16px; line-height: 24px; }
+    .agva-sheet > div.wide { grid-column: 1 / -1; border-bottom: 0; }
+    .agva-sheet dt { color: #8C8D8F; } .agva-sheet dd { margin: 0; color: #262626; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+    .agva-wide { display: grid !important; grid-template-columns: repeat(15, minmax(0, 58px)); } /* 10 past + 5 due, 58px boxes, shrink only if the card is too narrow */
+    .agva-wide > i { width: auto !important; height: 64px !important; border-radius: 12px; } /* squircled by lisse */
+    .agva-split { display: flex; gap: 32px; }
+    .agva-split > div { display: flex; flex-direction: column; gap: 4px; }
+    .agva-split b { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.48px; color: #262626; }
+    .agva-split span { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; color: #5C5D60; }
+    .agva-split i { width: 8px; height: 8px; border-radius: 2px; }
+    .agva-big { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.48px; }
+    @media (max-width: 1100px) { .agva-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; } .agva-strip > div:nth-child(3) { padding-left: 0; border-left: 0; } .agva-sheet { grid-template-columns: 1fr; } .agva-share { grid-template-columns: 160px 1fr 48px; } }
+    .agd-var { font-size: 16px; line-height: 24px; font-weight: 500; color: #8C8D8F; margin: 8px 0 -4px; } /* ponytail: variation labels, remove after pick */
+    /* Variation 2: figure tiles + decision bar */
+    .agv2 { padding: 0; gap: 0; }
+    .agv2-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
+    .agv2-tiles > div { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+    .agv2-tiles > div + div { border-left: 1px solid #EDEDED; }
+    .agv2-tiles .fig { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.48px; font-variant-numeric: tabular-nums; color: #262626; }
+    .agv2-tiles .fig .ag-cents { color: #8C8D8F; }
+    .agv2-tiles .lbl { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; color: #262626; }
+    .agv2-tiles .lbl > i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .agv2-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-top: 1px solid #EDEDED; background: #FAFAFA; border-radius: 0 0 12px 12px; }
+    /* Variation 3: recommendation sentence + choose an action */
+    .agv3-lead { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.4px; margin: 0; color: #262626; }
+    .agv3-because { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 24px; color: #5C5D60; }
+    .agv3-because li::before { content: '–'; margin-right: 8px; color: #8C8D8F; }
+    .agv3-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .agv3-opts label { display: grid; grid-template-columns: 16px 1fr; gap: 12px; padding: 12px; border: 1px solid #E3E3E5; border-radius: 8px; cursor: pointer; transition: border-color 150ms ease-out, background-color 150ms ease-out; }
+    .agv3-opts label:hover { border-color: #C9BDF8; }
+    .agv3-opts label:has(input:checked) { border-color: #623CEA; background: #F7F5FF; }
+    .agv3-opts input { accent-color: #623CEA; margin: 2px 0 0; width: 16px; height: 16px; }
+    .agv3-opts b { display: flex; gap: 8px; align-items: center; font-weight: 500; font-size: 16px; line-height: 20px; color: #262626; }
+    .agv3-opts b em { font-style: normal; font-weight: 400; font-size: 12px; line-height: 16px; color: #623CEA; }
+    .agv3-opts span { font-size: 16px; line-height: 24px; color: #8C8D8F; }
+    @media (max-width: 1100px) { .agv2-tiles { grid-auto-flow: row; } .agv2-tiles > div + div { border-left: 0; border-top: 1px solid #EDEDED; } .agv3-opts { grid-template-columns: 1fr; } }
+    @media (max-width: 1100px) { .agd-why { grid-template-columns: 1fr; } .agd-why > div + div { border-left: 0; border-top: 1px solid #EDEDED; } }
     .agd-bar { height: 8px; border-radius: 4px; background: #F4F4F5; overflow: hidden; margin: 8px 0 4px; }
     .agd-bar > div { height: 100%; border-radius: 4px; }
     .ag-btn { min-width: 100px; height: 40px; padding: 0 16px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -0.32px; cursor: pointer; border: 1px solid #623CEA; background: #fff; color: #623CEA; text-align: center; }
     .ag-btn.primary { background: #623CEA; color: #fff; }
+    .ag-btn, .agd-thumb, .agc-send { transition-property: transform, color, background-color, border-color; transition-duration: 160ms; transition-timing-function: ease-out; }
+    .ag-btn:active:not(:disabled) { transform: scale(0.97); } /* press feedback */
     .ag-btn:disabled { border-color: #D7CCFF; color: #D7CCFF; cursor: default; }
     .ag-btn.primary:disabled { background: #D7CCFF; color: #fff; }
     .ag-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #623CEA; } /* selected verdict: thicker border, no fill */
@@ -944,8 +1101,8 @@
         <img src="assets/imgProfileBuilding.svg" style="width:22px; height:22px;" alt="" />
       </div>
       <div style="min-width:0; flex:1; display:flex; flex-direction:column; justify-content:center;">
-        <div style="font-size:14px; font-weight:500; color:#262626; letter-spacing:-0.28px; line-height:20px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Galaxy Electronics Pvt. Ltd.</div>
-        <div style="font-size:14px; font-weight:400; color:#8C8D8F; letter-spacing:-0.28px; line-height:20px;">Owner</div>
+        <div style="font-size:16px; font-weight:500; color:#262626; letter-spacing:-0.32px; line-height:24px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Galaxy Electronics Pvt. Ltd.</div>
+        <div style="font-size:16px; font-weight:400; color:#8C8D8F; letter-spacing:-0.32px; line-height:24px;">Owner</div>
       </div>
       <img src="assets/icon-chevron-down-24.svg" width="24" height="24" style="margin:2px; flex-shrink:0;" alt="" />
     </div>
@@ -1046,12 +1203,21 @@
     </div>
     -->
 
-    <!-- ---- FUSEAGENTS: RISK ANALYST (shown via sidebar "FuseAgents" or #agents) ---- -->
+    <!-- ---- FUSEAGENTS HOME (sidebar "FuseAgents" or #agents): Active / Available agent cards ---- -->
+    <div id="agents-home" style="display:none; flex-direction:column; max-width:1300px; margin:0 auto; width:100%; flex:1; min-height:0;">
+      <div class="page-head"><h2>FuseAgents</h2></div>
+      <div class="scroll-area" style="display:flex; flex-direction:column; flex:1; min-height:0; overflow-y:auto;">
+        <div class="ag-toolbar"><div class="tab-group" id="agh-tabs"></div></div>
+        <div class="agh-grid" id="agh-grid"></div>
+      </div>
+    </div>
+
+    <!-- ---- FUSEAGENTS: RISK ANALYST (opened from its card on FuseAgents home, or #risk-analyst) ---- -->
     <div id="agents-view" style="display:none; max-width:1300px; margin:0 auto; width:100%; flex:1; min-height:0;">
      <div id="ag-main" class="scroll-area" style="display:flex; flex-direction:column; min-height:0; min-width:0; overflow-y:auto;">
       <div class="ag-head" style="align-items:center;">
         <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-          <button class="agp-back" id="ag-back" aria-label="Back to Dashboard"><img src="assets/icon-chevron-right-24.svg" width="24" height="24" alt="" style="transform:rotate(180deg);" /></button>
+          <button class="agp-back" id="ag-back" aria-label="Back to FuseAgents"><img src="assets/icon-chevron-right-24.svg" width="24" height="24" alt="" style="transform:rotate(180deg);" /></button>
           <div style="min-width:0;">
             <h2 class="ag-title" style="font-size:24px; line-height:32px; letter-spacing:-0.48px;">Risk Analyst</h2>
             <div class="ag-sub" id="ag-asof" style="font-size:16px; line-height:24px; letter-spacing:-0.32px;"></div>
@@ -1059,33 +1225,15 @@
         </div>
         <button class="ag-btn primary" id="ag-run">Run agent</button>
       </div>
-      <!-- Total exposure: same design as the dashboard's Total Due card (Figma 8136:18332), header only -->
-      <div class="stat-cards-wrapper">
-        <div class="snap-card">
-          <div class="snap-head" style="border-bottom:none;">
-            <div class="snap-summary">
-              <img src="assets/icon-dues-20.svg" width="20" height="21" alt="" />
-              <div class="snap-metric">
-                <div style="display:flex; align-items:center;">
-                  <span class="stat-card-label">Total exposure</span>
-                  <img class="info-icon" src="assets/icon-info-16.svg" width="16" height="16" alt="Due plus overdue on delivered invoices" tabindex="0" data-info="Due plus overdue on delivered invoices" />
-                </div>
-                <span class="stat-card-value" id="ag-exp"></span>
-              </div>
-            </div>
-            <div class="snap-breakdown">
-              <div style="display:flex; gap:16px;">
-                <div class="due-split"><span class="due-split-label"><i class="snap-dot" style="background:#0A84FF;"></i>Due</span><span id="ag-exp-due" class="due-split-value"></span></div>
-                <div class="due-split"><span class="due-split-label"><i class="snap-dot" style="background:#CC2828;"></i>Overdue</span><span id="ag-exp-overdue" class="due-split-value"></span></div>
-              </div>
-              <div class="due-bar">
-                <div id="ag-seg-due" class="prog-segment" style="background:#0A84FF; border-radius:5px 2px 2px 5px;"></div>
-                <div id="ag-seg-overdue" class="prog-segment" style="background:#E72D2D; border-radius:2px 5px 5px 2px;"></div>
-              </div>
-            </div>
-          </div>
+      <!-- Total exposure as an aged-debt bar: the one place on this page that carries colour -->
+      <section class="agx">
+        <div class="agx-total">
+          <div style="display:flex; align-items:center; gap:4px;"><span class="agx-label">Total exposure</span><img class="info-icon" src="assets/icon-info-16.svg" width="16" height="16" alt="Due plus overdue on delivered invoices" tabindex="0" data-info="Due plus overdue on delivered invoices" /></div>
+          <span class="agx-fig" id="ag-exp"></span>
+          <span class="agx-label" id="ag-exp-od"></span>
         </div>
-      </div>
+        <div class="agx-age" id="ag-age"></div>
+      </section>
       <div style="display:flex; flex-direction:column; gap:16px;">
         <div class="ag-toolbar">
           <div class="tab-group" id="ag-state-tabs"></div>
@@ -1100,11 +1248,13 @@
      </div>
      <!-- Activity + chat: runs (scheduled or manual) with their steps, user actions, questions -->
      <aside id="ag-chat" aria-label="Risk Analyst activity">
-       <div class="agc-head"><span class="agd-text" style="font-weight:500;">Activity</span><span class="ag-sub">Runs and actions</span></div>
+       <div class="agc-head"><span class="agd-text" style="font-weight:500;">Activity</span></div>
        <div class="agc-log" id="agc-log" aria-live="polite"></div>
        <form class="agc-form" id="agc-form">
-         <textarea id="agc-text" rows="2" placeholder="Ask about a customer…" aria-label="Ask the Risk Analyst"></textarea>
-         <div style="display:flex; justify-content:flex-end;"><button class="ag-btn" type="submit">Send</button></div>
+         <div class="agc-box">
+           <textarea id="agc-text" rows="2" placeholder="Ask about a customer…" aria-label="Ask the Risk Analyst"></textarea>
+           <button class="agc-send" type="submit" aria-label="Send" title="Send (Enter)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21.7a.5.5 0 0 0 .9 0L22 2.6a.5.5 0 0 0-.6-.6L2.3 8.6a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1z"/><path d="m21.9 2.1-10.9 10.9"/></svg></button>
+         </div>
        </form>
      </aside>
     </div>
@@ -1280,17 +1430,17 @@
             <div style="background:white; border:1px solid #D9D9D9; border-radius:4px; display:flex; align-items:stretch; overflow:hidden;">
               <div class="cashflow-legend-item">
                 <div class="cashflow-legend-swatch" style="background:repeating-linear-gradient(-45deg, #623CEA 0px, #623CEA 2px, #D7CCFF 2px, #D7CCFF 6px); border-radius:50%;"></div>
-                <span style="font-size:14px; color:#262626; letter-spacing:-0.28px;">Purchase</span>
+                <span style="font-size:16px; color:#262626; letter-spacing:-0.32px;">Purchase</span>
               </div>
               <div class="separator-v"></div>
               <div class="cashflow-legend-item">
                 <div class="cashflow-legend-swatch" style="background:repeating-linear-gradient(-45deg, #E07509 0px, #E07509 2px, #FFDDB0 2px, #FFDDB0 6px); border-radius:50%;"></div>
-                <span style="font-size:14px; color:#262626; letter-spacing:-0.28px;">Total Sales</span>
+                <span style="font-size:16px; color:#262626; letter-spacing:-0.32px;">Total Sales</span>
               </div>
               <div class="separator-v"></div>
               <div class="cashflow-legend-item">
                 <div class="cashflow-legend-swatch" style="background:repeating-linear-gradient(-45deg, #0E8F53 0px, #0E8F53 2px, #87D08A 2px, #87D08A 6px); border-radius:50%;"></div>
-                <span style="font-size:14px; color:#262626; letter-spacing:-0.28px;">Received Payments</span>
+                <span style="font-size:16px; color:#262626; letter-spacing:-0.32px;">Received Payments</span>
               </div>
             </div>
           </div>
@@ -1366,8 +1516,8 @@
             <div style="display:flex; gap:8px; align-items:center;">
               <img src="assets/icon-payments-received-40.svg" width="40" height="40" style="flex-shrink:0;" alt="" />
               <div style="flex:1; display:flex; flex-direction:column; gap:4px;">
-                <span style="font-size:14px; font-weight:500; line-height:20px; color:#8C8D8F; letter-spacing:-0.28px;">Total Payments Received</span>
-                <span id="pay-transactions" style="font-size:14px; font-weight:500; line-height:20px; color:#262626; letter-spacing:-0.28px;">14 Transactions</span>
+                <span style="font-size:16px; font-weight:500; line-height:24px; color:#8C8D8F; letter-spacing:-0.32px;">Total Payments Received</span>
+                <span id="pay-transactions" style="font-size:16px; font-weight:500; line-height:24px; color:#262626; letter-spacing:-0.32px;">14 Transactions</span>
               </div>
               <span style="font-size:18px; font-weight:500; line-height:28px; color:#262626; letter-spacing:-0.36px; white-space:nowrap;" id="pay-received-total"></span>
             </div>
@@ -2020,8 +2170,8 @@ function buildVendorList() {
           <img src="${iconSrc}" style="width:20px; height:20px;" alt="" />
         </div>
         <div style="flex:1; min-width:0;">
-          <div style="font-size:14px; color:#262626; letter-spacing:-0.28px; line-height:20px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${v.name}</div>
-          <div style="font-size:14px; color:#8C8D8F; letter-spacing:-0.28px; line-height:20px;">${v.loc}</div>
+          <div style="font-size:16px; color:#262626; letter-spacing:-0.32px; line-height:24px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${v.name}</div>
+          <div style="font-size:16px; color:#8C8D8F; letter-spacing:-0.32px; line-height:24px;">${v.loc}</div>
         </div>
       </div>
       <span class="vendor-amt" style="font-size:18px; font-weight:500; color:#262626; letter-spacing:-0.36px; line-height:28px; white-space:nowrap; flex-shrink:0; margin-left:12px;"></span>
@@ -2063,7 +2213,7 @@ function rollSR(el, target, centsSmall) {
     const [w, c] = n.toFixed(2).split('.');
     const whole = 'SR ' + Number(w).toLocaleString('en-US');
     return centsSmall
-      ? `${whole}<span style="font-size:14px;font-weight:500;">.${c}</span>`
+      ? `${whole}<span style="font-size:16px;font-weight:500;">.${c}</span>`
       : `${whole}.${c}`;
   };
   const tick = (now) => {
@@ -2443,7 +2593,9 @@ function showCIBarTooltip(el) {
   document.getElementById('ci-bar-tt-line1').textContent = el.dataset.ttLine1;
   const line2 = document.getElementById('ci-bar-tt-line2');
   line2.textContent = el.dataset.ttLine2;
-  line2.style.color = el.dataset.ttColor;
+  line2.style.color = el.dataset.ttColor2 || el.dataset.ttColor;
+  const line3 = document.getElementById('ci-bar-tt-line3'); // optional third line (forecast boxes)
+  line3.textContent = el.dataset.ttLine3 || ''; line3.style.display = el.dataset.ttLine3 ? 'block' : 'none'; line3.style.color = el.dataset.ttColor;
   tt.style.display = 'block';
   const rect = el.getBoundingClientRect();
   const ttRect = tt.getBoundingClientRect();
@@ -2453,8 +2605,14 @@ function showCIBarTooltip(el) {
   if (top < 8) top = rect.bottom + 8;
   tt.style.left = left + 'px';
   tt.style.top = top + 'px';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; // rise + fade in from below
+  tt.getAnimations().forEach(an => an.cancel());
+  if (performance.now() - ttHiddenAt < 300) return; // gliding box to box: show instantly, animate only the first
+  tt.animate([{ opacity: 0, transform: still ? 'none' : 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 150, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
 }
+let ttHiddenAt = -1e9;
 function hideCIBarTooltip() {
+  ttHiddenAt = performance.now();
   document.getElementById('ci-bar-tooltip').style.display = 'none';
 }
 function buildCIVendorTable() {
@@ -2486,8 +2644,8 @@ function buildCIVendorTable() {
           <img src="${iconSrc}" style="width:20px;height:20px;" alt=""/>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:14px;font-weight:400;color:#262626;letter-spacing:-0.28px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${v.name}</div>
-          <div style="font-size:14px;font-weight:400;color:#8C8D8F;letter-spacing:-0.28px;line-height:20px;">${VENDOR_AREA[v.name] || 'Mahe'}</div>
+          <div style="font-size:16px;font-weight:400;color:#262626;letter-spacing:-0.32px;line-height:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${v.name}</div>
+          <div style="font-size:16px;font-weight:400;color:#8C8D8F;letter-spacing:-0.32px;line-height:24px;">${VENDOR_AREA[v.name] || 'Mahe'}</div>
         </div>
       </div>${divider}`);
     function amtCell(val, prefix) {
@@ -2495,7 +2653,7 @@ function buildCIVendorTable() {
       const pl = val === 0 ? '27px' : '16px';
       return `<div style="display:flex;align-items:center;padding:14px 16px 14px ${pl};height:68px;box-sizing:border-box;">
         <span style="font-size:0;color:${color};white-space:nowrap;">
-          <span style="font-size:14px;font-weight:400;line-height:20px;letter-spacing:-0.28px;">${text}</span><span style="font-size:10px;font-weight:500;line-height:16px;letter-spacing:-0.2px;">${cents}</span>
+          <span style="font-size:16px;font-weight:400;line-height:24px;letter-spacing:-0.32px;">${text}</span><span style="font-size:10px;font-weight:500;line-height:16px;letter-spacing:-0.2px;">${cents}</span>
         </span>
       </div>${divider}`;
     }
@@ -2510,14 +2668,14 @@ function buildCIVendorTable() {
     payRows.insertAdjacentHTML('beforeend',
       `<div style="padding:12px 16px 10px;display:flex;flex-direction:column;gap:8px;">
         <div style="display:flex;gap:3px;align-items:flex-start;">${bars}</div>
-        <span style="font-size:14px;font-weight:400;color:#8C8D8F;letter-spacing:-0.28px;line-height:20px;white-space:nowrap;">${v.summary}</span>
+        <span style="font-size:16px;font-weight:400;color:#8C8D8F;letter-spacing:-0.32px;line-height:24px;white-space:nowrap;">${v.summary}</span>
       </div>${divider}`);
     if (v.risk && CI_RISK[v.risk]) {
       const r = CI_RISK[v.risk];
       riskRows.insertAdjacentHTML('beforeend',
         `<div style="display:flex;align-items:center;padding:14px 16px;height:68px;box-sizing:border-box;">
           <div style="background:${r.bg};border-radius:4px;padding:4px 8px;height:28px;display:flex;align-items:center;justify-content:center;">
-            <span style="font-size:14px;font-weight:500;color:${r.color};letter-spacing:-0.28px;line-height:20px;white-space:nowrap;">${v.risk}</span>
+            <span style="font-size:16px;font-weight:500;color:${r.color};letter-spacing:-0.32px;line-height:24px;white-space:nowrap;">${v.risk}</span>
           </div>
         </div>${divider}`);
     } else {
@@ -2551,17 +2709,19 @@ document.querySelectorAll('.nav-item').forEach(item => {
   });
 });
 
-function showView(nav) {
-  const agents = nav === 'FuseAgents';
-  document.getElementById('agents-view').style.display = agents ? 'grid' : 'none';
-  document.getElementById('dash-view').style.display = agents ? 'none' : 'flex';
-  history.replaceState(null, '', agents ? '#agents' : location.pathname + location.search);
+function showView(nav) { // 'Dashboard' | 'FuseAgents' (home) | 'RiskAnalyst'
+  document.getElementById('agents-view').style.display = nav === 'RiskAnalyst' ? 'grid' : 'none';
+  document.getElementById('agents-home').style.display = nav === 'FuseAgents' ? 'flex' : 'none';
+  document.getElementById('dash-view').style.display = nav === 'Dashboard' ? 'flex' : 'none';
+  if (nav === 'FuseAgents') window.renderAgentsHome?.();
+  history.replaceState(null, '', { FuseAgents: '#agents', RiskAnalyst: '#risk-analyst' }[nav] || location.pathname + location.search);
 }
 
 // Init: position indicator on Dashboard (default active), or FuseAgents when opened with #agents
 (function initNavIndicator() {
-  const active = document.querySelector(location.hash === '#agents' ? '[data-nav="FuseAgents"]' : '[data-nav="Dashboard"]');
-  if (location.hash === '#agents') showView('FuseAgents');
+  const hashView = { '#agents': 'FuseAgents', '#risk-analyst': 'RiskAnalyst' }[location.hash];
+  const active = document.querySelector(hashView ? '[data-nav="FuseAgents"]' : '[data-nav="Dashboard"]');
+  if (hashView) showView(hashView);
   active.classList.add('active');
   if (active.offsetHeight > 0) {
     moveNavIndicator(active);
@@ -2766,12 +2926,18 @@ function updateClipPath(el, radii) {
   const w = el.offsetWidth;
   const h = el.offsetHeight;
   if (!w || !h) return;
-  el.style.clipPath = generateClipPath(w, h, {
+  const clip = generateClipPath(w, h, {
     topLeft: radii.tl,
     topRight: radii.tr,
     bottomRight: radii.br,
     bottomLeft: radii.bl,
   });
+  el.style.clipPath = clip;
+  if (radii.border) { // border drawn along the squircle itself, so corners keep their line (an inset shadow got cut off there)
+    const d = clip.slice(6, -2), { width: bw, color } = radii.border;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="${color}" stroke-width="${bw * 2 + 1}"/></svg>`; // outer half is clipped away; +1 so the inner line stays a full pixel after anti-aliasing
+    el.style.setProperty('--lisse-stroke', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  }
 }
 
 const ro = new ResizeObserver(entries => {
@@ -2796,7 +2962,7 @@ function getBorderInset(s) {
   return { width: w, color };
 }
 
-const LISSE_SKIP = '.action-btn, .dropdown-trigger, .dropdown-menu, .user-card, .nav-indicator, .nav-item, .nav-section, #sidebar, .pay-tooltip, .pt-swatch, #ci-bar-tooltip, #info-tooltip, #agents-view *, #ag-dialog *, #ag-run-modal *'; // ponytail: FuseAgents UI keeps native radius (squircle clip rendered square corners there)
+const LISSE_SKIP = '.action-btn, .dropdown-trigger, .dropdown-menu, .user-card, .nav-indicator, .nav-item, .nav-section, #sidebar, .pay-tooltip, .pt-swatch, #ci-bar-tooltip, #info-tooltip, #ag-dialog *, #ag-run-modal *, #agents-view button, #agents-home button, #agents-view input, #agents-view textarea, #agents-view summary, .tab-indicator, .agc-box, .sk, .ag-table, .agv-toggle *'; // FuseAgents: squircles on surfaces; controls keep native radius so focus rings/shadows aren't clipped
 
 function applyLisse(el) {
   if (lisseMap.has(el)) return;
@@ -2804,12 +2970,13 @@ function applyLisse(el) {
   const radii = parseRadii(el);
   if (!radii) return;
   const s = getComputedStyle(el);
+  if (s.boxShadow !== 'none' && s.boxShadow.split(/,(?![^(]*\))/).some(x => !x.includes('inset'))) return; // a clip would cut the drop shadow and flatten the corner: keep native radius
   const border = getBorderInset(s);
   if (border) {
-    const inset = `inset 0 0 0 ${border.width}px ${border.color}`;
-    const existing = s.boxShadow && s.boxShadow !== 'none' ? s.boxShadow : '';
-    el.style.boxShadow = existing ? `${inset}, ${existing}` : inset;
+    radii.border = border;
     el.style.border = 'none';
+    el.dataset.lisseBorder = '';
+    if (s.position === 'static') el.style.position = 'relative'; // anchor for the ::after stroke
   }
   el.style.borderRadius = '0';
   lisseMap.set(el, radii);
@@ -2860,6 +3027,7 @@ window.addEventListener('load', () => {
   <div class="agr-foot" id="agr-foot"></div>
 </div>
 <div id="ag-toasts" aria-live="polite"></div>
+<button id="demo-reset" data-no-lisse title="Reset demo" aria-label="Reset demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
 <script>
 // ============================================================
 // FuseAgents: Risk Analyst prototype.
@@ -2922,7 +3090,7 @@ const pct = x => Math.round(x * 100) + '%';
 const catName = c => c === 'review' ? 'Review' : 'Watch';
 
 // "Model" explanation: wording around slots, every value filled from the customer's computed facts
-function explain(c) {
+function explain(c, list = false) { // list: one sentence per trigger, same order as c.triggers
   const s = {
     cheque: () => `A cheque for SR ${money(c.cheque.amount)} was returned on ${c.cheque.date} (${c.cheque.reason}).`,
     od61: () => `SR ${money(c.od61)} has been overdue for more than 60 days.`,
@@ -2932,8 +3100,24 @@ function explain(c) {
     limit80: () => `They are using ${pct(c.use)} of their SR ${money(c.limit)} credit limit.`,
     override: () => `An order was created on ${c.override.date} by ${c.override.by} while they were overdue.`,
   };
-  return c.triggers.slice(0, 3).map(k => s[k]()).join(' ');
+  const facts = c.triggers.slice(0, 3).map(k => s[k]());
+  return list ? facts : facts.join(' ');
 }
+
+// ponytail: variations 2 and 3 for review; delete the losing ones and these maps if unused
+function factTiles(c) { // [figure, what it means, comparison]
+  const t = {
+    cheque: () => [sr(c.cheque.amount), 'Cheque returned', `${c.cheque.date}, ${c.cheque.reason}`],
+    od61: () => [sr(c.od61), 'Overdue more than 60 days', 'Oldest money owed'],
+    overLimit: () => [sr(c.exposure), 'Owed, over their limit', `Limit SR ${money(c.limit)}, ordered ${c.lastOrder} days ago`],
+    od31: () => [sr(c.od31), 'Overdue 31–60 days', 'Will pass 60 days soon'],
+    slower: () => [`${c.speed[0]} days`, 'Late on average', `Up from ${c.speed[1]} days, previous 90 days`],
+    limit80: () => [pct(c.use), 'Of credit limit used', `Limit SR ${money(c.limit)}`],
+    override: () => [c.override.date, 'Ordered while overdue', `Created by ${c.override.by}`],
+  };
+  return c.triggers.slice(0, 3).map(k => [...t[k](), TRIG[k].review]);
+}
+const DOES = { 'Hold new credit': 'Stop new orders on credit until the overdue is paid', 'Call customer': 'Talk to them and agree a date to pay', 'Send statement': 'Email them a statement of what they owe', 'Review credit limit': 'Lower or raise the limit they can owe', 'Require payment before delivery': 'Deliver only once payment is in' };
 
 // Run briefing, written like a staff report. Same slot rule: every number and name comes from the computed facts.
 // daysAgo replays an earlier night: a Review customer was on the list that night if it had been flagged by then (waiting >= daysAgo).
@@ -2960,16 +3144,16 @@ function briefing(daysAgo = 0, withTotals = true) {
 // Customer profile: what they buy and how they pay, in plain words. Same slot rule as explain(): every figure from data.
 // ponytail: mock buying history per customer; comes from Fuse360 orders once wired in
 const PROFILE = {
-  'C-017': { since: 2022, perMonth: 6, buys: [['AA and AAA batteries', 38], ['phone chargers and cables', 24], ['LED bulbs', 15]] },
-  'C-042': { since: 2024, perMonth: 4, buys: [['Bluetooth speakers', 41], ['extension cords', 22], ['LED strip lights', 18]] },
-  'C-008': { since: 2021, perMonth: 9, buys: [['phone chargers and cables', 35], ['AA and AAA batteries', 30], ['earphones', 14]] },
-  'C-031': { since: 2020, perMonth: 3, buys: [['32-inch TVs', 36], ['electric kettles', 21], ['hair dryers', 17]] },
-  'C-003': { since: 2019, perMonth: 14, buys: [['phone chargers and cables', 27], ['extension cords', 23], ['LED bulbs', 20]] },
-  'C-055': { since: 2023, perMonth: 5, buys: [['AA and AAA batteries', 46], ['torches', 19], ['phone chargers and cables', 16]] },
-  'C-024': { since: 2022, perMonth: 4, buys: [['rice cookers', 29], ['electric fans', 26], ['extension cords', 15]] },
-  'C-012': { since: 2021, perMonth: 5, buys: [['LED bulbs', 33], ['electric fans', 24], ['AA and AAA batteries', 18]] },
-  'C-066': { since: 2023, perMonth: 4, buys: [['microwave ovens', 34], ['electric kettles', 28], ['extension cords', 12]] },
-  'C-071': { since: 2024, perMonth: 4, buys: [['electric fans', 31], ['LED bulbs', 25], ['AA and AAA batteries', 20]] },
+  'C-017': { since: 2022, perMonth: 6, buys: [['PET cocktail 50 cl', 38], ['Sabro 90 cl', 24], ['Guinness 90 cl', 15]] },
+  'C-042': { since: 2024, perMonth: 4, buys: [['PET cocktail 50 cl', 41], ['Sabro 90 cl', 22], ['Guinness 90 cl', 18]] },
+  'C-008': { since: 2021, perMonth: 9, buys: [['PET cocktail 50 cl', 35], ['Sabro 90 cl', 30], ['Guinness 90 cl', 14]] },
+  'C-031': { since: 2020, perMonth: 3, buys: [['PET cocktail 50 cl', 36], ['Sabro 90 cl', 21], ['Guinness 90 cl', 17]] },
+  'C-003': { since: 2019, perMonth: 14, buys: [['PET cocktail 50 cl', 27], ['Sabro 90 cl', 23], ['Guinness 90 cl', 20]] },
+  'C-055': { since: 2023, perMonth: 5, buys: [['PET cocktail 50 cl', 46], ['Sabro 90 cl', 19], ['Guinness 90 cl', 16]] },
+  'C-024': { since: 2022, perMonth: 4, buys: [['PET cocktail 50 cl', 29], ['Sabro 90 cl', 26], ['Guinness 90 cl', 15]] },
+  'C-012': { since: 2021, perMonth: 5, buys: [['PET cocktail 50 cl', 33], ['Sabro 90 cl', 24], ['Guinness 90 cl', 18]] },
+  'C-066': { since: 2023, perMonth: 4, buys: [['PET cocktail 50 cl', 34], ['Sabro 90 cl', 28], ['Guinness 90 cl', 12]] },
+  'C-071': { since: 2024, perMonth: 4, buys: [['PET cocktail 50 cl', 31], ['Sabro 90 cl', 25], ['Guinness 90 cl', 20]] },
 };
 function profile(c) {
   const p = PROFILE[c.code]; if (!p) return '';
@@ -2984,36 +3168,37 @@ function profile(c) {
 }
 console.assert(CUSTOMERS.every(c => profile(c).length > 0), 'profile self-check: every customer has a profile');
 
-let stateTab = 'attention', current = null, aboutOpen = false; // About card stays closed until opened; kept open across re-renders
+let stateTab = 'attention', current = null, aboutOpen = false, showVars = false; // showVars: design-review toggle for section variations // About card stays closed until opened; kept open across re-renders
 
-let lastDuePct = null;
+let lastDuePct = null; // null = bar grows in next render
+const AGE = [['Not due yet', '#D4D4D8'], ['1–30 days', '#F2B66D'], ['31–60 days', '#E07509'], ['61+ days', '#CC2828']];
 function renderCards() {
   const owed = sum(CUSTOMERS.map(c => c.owed)) + OTHERS.owed;           // total exposure = due + overdue
-  const overdue = sum(CUSTOMERS.map(c => c.overdue)) + OTHERS.overdue, due = owed - overdue;
+  const overdue = sum(CUSTOMERS.map(c => c.overdue)) + OTHERS.overdue;
+  // ponytail: unlisted stable customers' overdue counted as 1–30 days (they trip no aging rule); real data splits them by age
+  const parts = [owed - overdue, sum(CUSTOMERS.map(c => c.b[1])) + OTHERS.overdue, sum(CUSTOMERS.map(c => c.b[2])), sum(CUSTOMERS.map(c => c.b[3] + c.b[4]))];
+  console.assert(Math.abs(sum(parts) - owed) < 0.01, 'aging buckets add up to exposure');
   document.getElementById('ag-exp').innerHTML = sr(owed, 'cents');
-  document.getElementById('ag-exp-due').innerHTML = sr(due, 'due-cents');
-  document.getElementById('ag-exp-overdue').innerHTML = sr(overdue, 'due-cents');
-  // Split bar, same motion as the dashboard: first time grows in, later only glides when the split changes
-  const duePct = due * 100 / owed, w = p => `calc(${p}% - 2px)`;
-  if (duePct !== lastDuePct) [[document.getElementById('ag-seg-due'), duePct], [document.getElementById('ag-seg-overdue'), 100 - duePct]].forEach(([el, end]) => {
-    el.getAnimations().forEach(an => an.cancel());
-    const from = el.style.width || '0px';
-    el.style.width = w(end);
-    el.animate(lastDuePct === null
-      ? [{ width: '0px', easing: 'cubic-bezier(0.33, 1, 0.68, 1)' }, { width: w(50), offset: 0.43, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }, { width: w(end) }]
-      : [{ width: from }, { width: w(end) }], { duration: lastDuePct === null ? 1400 : 600, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
-  });
-  lastDuePct = duePct;
-  document.getElementById('ag-asof').textContent = `${ASOF_NOW} · ${CUSTOMERS.filter(c => c.state === 'open').length} open findings`;
+  document.getElementById('ag-exp-od').innerHTML = `SR ${money(overdue)} overdue · ${pct(overdue / owed)}`;
+  document.getElementById('ag-age').innerHTML = `<div class="agx-bar">${parts.map((v, i) => `<i style="flex-grow:${v}; background:${AGE[i][1]};"></i>`).join('')}</div>
+    <div class="agx-legend">${parts.map((v, i) => `<div><span><i style="background:${AGE[i][1]};"></i>${AGE[i][0]}</span><b>${sr(v, 'agx-c')}</b></div>`).join('')}</div>`;
+  if (lastDuePct === null) document.querySelector('#ag-age .agx-bar').animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+  lastDuePct = overdue;
+  document.getElementById('ag-asof').textContent = ASOF_NOW;
 }
 
 function tabs(id, items, active, onPick) {
   const el = document.getElementById(id);
-  el.innerHTML = items.map(([k, label]) => `<button class="tab-btn${k === active ? ' active' : ''}" data-k="${k}">${label}</button>`).join('');
+  // Indicator stays in the DOM across re-renders so it can slide (same pill as the dashboard tabs)
+  let ind = el.querySelector('.tab-indicator'), fresh = !ind;
+  if (fresh) ind = el.insertAdjacentElement('afterbegin', Object.assign(document.createElement('div'), { className: 'tab-indicator' }));
+  el.querySelectorAll('.tab-btn').forEach(b => b.remove());
+  el.insertAdjacentHTML('beforeend', items.map(([k, label]) => `<button class="tab-btn${k === active ? ' active' : ''}" data-k="${k}">${label}</button>`).join(''));
+  (function place() { const btn = el.querySelector('.tab-btn.active'); if (!btn.offsetWidth) return requestAnimationFrame(place); if (fresh) ind.style.transition = 'none'; ind.style.width = btn.offsetWidth + 'px'; ind.style.transform = `translateX(${btn.offsetLeft - 4}px)`; if (fresh) { ind.offsetWidth; ind.style.transition = ''; } })(); // first placement jumps, later picks slide // hidden view: wait until laid out
   el.onclick = e => { const b = e.target.closest('button'); if (b) onPick(b.dataset.k); };
 }
 
-const SHORT = { 'Require payment before delivery': 'Require prepayment' };
+const SHORT = { 'Require payment before delivery': 'Prepayment only' };
 const oldest = c => c.b[4] ? 95 : c.b[3] ? 68 : c.b[2] ? 42 : c.b[1] ? 18 : 0; // ponytail: bucket midpoints; real data uses the oldest open invoice's age
 // Last 10 invoices, oldest → newest, derived from the customer's own signals: on-time share → green, still-open buckets → red, rest paid late → orange
 function trend(c) {
@@ -3026,11 +3211,22 @@ function trend(c) {
   }));
 }
 const BAR = { G: '#0E8F53', O: '#E07509', R: '#E72D2D' };
+const SOFT = { G: '#7FC4A4', O: '#EEB67D', R: '#F39090' }; // BAR ~50% toward white: hover tint that slides down over the full colour: resting fill of the big boxes; BAR rises in on hover
 // Due invoice (not yet past its due date) and when it is likely paid: lateness carried one step along the 90-day trend.
 // ponytail: one due invoice per customer (the "not due" bucket), split per invoice once real invoice data is wired in
 const DUE_IN = 8;
 const dayLabel = d => new Date(2026, 11, 2 + d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const likelyLate = c => Math.max(0, Math.round(c.speed[0] + (c.speed[0] - c.speed[1]) / 3));
+// Upcoming invoices: the not-due bucket split into 5 invoices due over the next weeks, each with its paid-by forecast.
+// ponytail: fixed split and spacing; real data lists each open invoice with its own due date
+const DUE_SPLIT = [0.3, 0.25, 0.2, 0.15], DUE_DAYS = [DUE_IN, DUE_IN + 6, DUE_IN + 13, DUE_IN + 19, DUE_IN + 26];
+const longDate = d => new Date(2026, 11, 2 + d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); // Dec 10, 2026
+function dueBoxes(c, late) {
+  if (!c.b[0]) return '';
+  const parts = DUE_SPLIT.map(f => Math.round(c.b[0] * f)); parts.push(Math.round((c.b[0] - sum(parts)) * 100) / 100); // last one takes the remainder so they add up
+  // ponytail: first 3 forecast on time, last 2 late for slow payers (mock); real model forecasts each invoice
+  return parts.map((amt, i) => `<i class="due${late && i >= 3 ? ' late' : ''}" data-tt-line1="Amount - SR ${money(amt)}" data-tt-line2="Due Date - ${longDate(DUE_DAYS[i])}" data-tt-color2="#8C8D8F" data-tt-line3="${late && i >= 3 ? `Will likely pay around ${longDate(DUE_DAYS[i] + late)}` : 'Will likely pay on due date'}" data-tt-color="${late && i >= 3 ? '#E07509' : '#0E8F53'}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('');
+}
 console.assert(likelyLate({ speed: [34, 18] }) === 39 && likelyLate({ speed: [2, 9] }) === 0, 'forecast self-check');
 
 function renderTable() {
@@ -3045,20 +3241,22 @@ function renderTable() {
     if (c.state === 'dismissed') return `${catName(c.cat)} · dismissed: ${esc(c.reason)}`;
     if (c.state === 'done') return `${catName(c.cat)} · done`;
     if (c.fresh) return c.fresh === 'new' ? 'New · just now' : c.fresh === 'up' ? `Moved up from ${catName(c.prev)} · just now` : 'Got worse · just now';
-    if (c.waiting >= 3) return `<span class="ag-red-strong">Waiting ${c.waiting} days, no action yet</span>`;
-    if (c.waiting) return `Flagged ${c.waiting === 1 ? 'yesterday' : c.waiting + ' days ago'}`;
+    if (c.waiting) return `<span class="ag-wait${c.waiting >= 3 ? ' late' : ''}">${c.waiting} day${c.waiting > 1 ? 's' : ''} open${c.waiting >= 3 ? ', no action' : ''}</span>`; // signature: how long it has waited
     return c.prev === 'stable' ? 'New today' : `Moved up from ${catName(c.prev)} today`;
   };
   document.getElementById('ag-rows').innerHTML = rows.length ? rows.map(c => {
     const t = trend(c), onTime = t.filter(x => x.k === 'G').length, open = c.state === 'open', age = oldest(c);
     return `
-    <div class="ag-row${c.fresh ? ' fresh' : ''}${urgent ? ' urgent' : ''}" data-code="${c.code}" role="button" tabindex="0">
+    <div class="ag-row${c.fresh ? ' fresh' : ''}" data-code="${c.code}" role="button" tabindex="0">
       <span><div>${esc(c.name)}</div><div class="ag-sub">${status(c)}</div></span>
       <span title="${c.triggers.map(k => TRIG[k].label).join(', ')}"><div>${TRIG[c.triggers[0]].label}</div><div class="ag-sub">${c.triggers.slice(1).map(k => TRIG[k].label).join(' · ') || '&nbsp;'}</div></span>
-      <span><div class="ag-trend">${t.map(x => `<i style="background:${BAR[x.k]}" data-tt-line1="Amount - SR ${x.amount.toLocaleString('en-US')}.00" data-tt-line2="${x.label}" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}</div><div class="ag-sub" style="margin-top:4px;">${onTime}/10 paid on time</div></span>
-      <span><div class="${urgent ? 'ag-red-strong' : ''}">${sr(c.overdue).replace('SR ', '')}</div><div class="ag-sub${urgent && age > 60 ? ' ag-red' : ''}">${age ? `Oldest ${age} days` : 'Nothing overdue'}</div></span>
+      <span><div class="ag-trend">${t.map(x => `<i style="background:${BAR[x.k]}" data-tt-line1="Amount - SR ${x.amount.toLocaleString('en-US')}.00" data-tt-line2="${x.label}" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}</div><div class="ag-sub" style="font-variant-numeric:tabular-nums;">${onTime}/10 paid on time</div></span>
+      <span><div class="${urgent ? 'ag-red-strong' : ''}" style="font-variant-numeric:tabular-nums;">${sr(c.overdue).replace('SR ', '')}</div><div class="ag-sub">${age ? `Oldest ${age} days` : 'Nothing overdue'}</div></span>
       <span>${open && OPENS[c.action] ? `<button class="ag-btn ag-cta" data-act="${c.code}" title="${c.action}">${SHORT[c.action] || c.action}</button>` : `<span class="ag-sub">${c.action}</span>`}</span>
     </div>`; }).join('') : `<div class="ag-empty">${urgent ? 'Nothing needs your attention right now' : `No ${stateTab} findings`}</div>`;
+  const w = n(TABS.watch);
+  if (urgent && w) document.getElementById('ag-rows').insertAdjacentHTML('beforeend', `<div class="ag-tail">${w} more to watch, nothing to do yet<button class="ag-more" id="ag-to-watch">See watch list</button></div>`);
+  const tw = document.getElementById('ag-to-watch'); if (tw) tw.onclick = e => { e.stopPropagation(); stateTab = 'watch'; renderTable(); };
 }
 document.getElementById('ag-rows').addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
@@ -3072,9 +3270,8 @@ function openDetail(c) {
   const late = likelyLate(c), hist = trend(c), pf = PROFILE[c.code], amts = hist.map(x => x.amount);
   const avgInv = sum(amts) / amts.length, minInv = Math.min(...amts), maxInv = Math.max(...amts);
   const useColor = c.use > 1 ? '#CC2828' : c.use > 0.8 ? '#E07509' : '#623CEA';
-  const needsVerdict = c.cat === 'review' && !c.verdict;
   const open = c.state === 'open';
-  const others = c.allowed.filter(a => a !== c.action), second = others.find(a => OPENS[a]), rest = others.filter(a => a !== second);
+  const others = c.allowed.filter(a => a !== c.action); // 'No action' has no page to open; Dismiss covers it
   const v = document.getElementById('agents-view'), wasOpen = v.classList.contains('detail');
   document.getElementById('ag-detail').innerHTML = `
     <div class="agp-head" style="justify-content:space-between; align-items:flex-start;">
@@ -3085,16 +3282,19 @@ function openDetail(c) {
           <div style="display:flex; align-items:center; gap:8px;"><span class="ag-chip ${c.cat}">${catName(c.cat)}</span><span class="ag-sub">${esc(c.area)} · credit period 14 days · ${ASOF_NOW.split(' · ')[0]}</span></div>
         </div>
       </div>
+      <div style="display:flex; align-items:center; gap:16px; flex-shrink:0;">
+      <label class="agv-toggle"><button type="button" role="switch" id="agv-switch" aria-checked="${showVars}"><i></i></button>Variations</label>
       ${open ? `<div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
         <div style="display:flex; gap:12px;">
-          <button class="ag-btn" id="agd-dismiss" ${needsVerdict ? 'disabled' : ''}>Dismiss</button>
-          <button class="ag-btn" id="agd-done" ${needsVerdict ? 'disabled' : ''}>Mark as done</button>
+          <button class="ag-btn" id="agd-dismiss">Dismiss</button>
+          <button class="ag-btn" id="agd-done">Mark as done</button>
         </div>
-        ${needsVerdict ? '<a href="#agd-verdict" class="ag-sub" id="agd-jump" style="color:#623CEA;">Rate this call below first</a>' : ''}
       </div>` : `<span class="ag-sub" style="flex-shrink:0;">${c.state === 'done' ? 'Marked as done' : 'Dismissed: ' + esc(c.reason)}</span>`}
+      </div>
     </div>
     <div class="agp-grid">
-      ${pf ? `<details class="agp-card agp-acc" id="agd-about"${aboutOpen ? ' open' : ''}>
+      <div class="agd-var agv-alt">About this customer · 1 · Current</div>
+      ${pf ? `<details class="agp-card agp-acc agv-alt"${aboutOpen ? ' open' : ''}>
         <summary><span class="agd-text" style="font-weight:500;">About this customer</span><img src="assets/icon-chevron-right-24.svg" width="24" height="24" alt="" /></summary>
         <p class="agd-text">${profile(c)}</p>
         <div class="agp-about">
@@ -3115,30 +3315,87 @@ function openDetail(c) {
           </div>
         </div>
       </details>` : ''}
-      <section class="agp-card">
-        <div><div class="agd-label">Why</div><p class="agd-text">${explain(c)}</p></div>
-        <div class="agd-action">
-          <div><div class="agd-label" style="margin-bottom:4px;">Recommended action</div><div class="agd-text" style="font-weight:500;">${c.action}</div>
-          ${rest.length ? `<div class="ag-sub" style="margin-top:4px;">Also possible: ${rest.join(', ')}</div>` : ''}</div>
-          ${open && (OPENS[c.action] || second) ? `<div style="display:flex; gap:12px; flex-wrap:wrap;">
+      ${pf ? `<div class="agd-var agv-alt">About this customer · 2 · Figures strip and share bars</div>
+      <h3 class="agd-sec-title">About this customer</h3>
+      <details class="agp-card agp-acc agva-about" id="agd-about"${aboutOpen ? ' open' : ''}>
+        <summary><span class="agd-text agva-lead">${profile(c)}</span><img src="assets/icon-chevron-right-24.svg" width="24" height="24" alt="" /></summary>
+        <div class="agva-strip">
+          <div><span>Monthly spend</span><b>${sr(avgInv * pf.perMonth)}</b></div>
+          <div><span>Average invoice</span><b>${sr(avgInv)}</b></div>
+          <div><span>Orders a month</span><b>About ${pf.perMonth}</b></div>
+          <div><span>Usual invoice</span><b>SR ${money(minInv).split('.')[0]} – ${money(maxInv).split('.')[0]}</b></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="agd-label" style="margin:0;">Usually orders, share of the last 12 months</div>
+          ${pf.buys.map(([item, share], i) => `<div class="agva-share"><span>${item[0].toUpperCase() + item.slice(1)}</span><div><i style="width:${share}%;${i ? '' : ' background:#623CEA;'}"></i></div><b>${share}%</b></div>`).join('')}
+        </div>
+      </details>
+      <div class="agd-var agv-alt">About this customer · 3 · Fact sheet with a verdict</div>
+      <section class="agp-card agv-alt">
+        <span class="agd-text" style="font-weight:500;">About this customer</span>
+        <p class="agva-verdict">${profile(c).split('. ').slice(-1)[0]}</p>
+        <dl class="agva-sheet">
+          <div><dt>Customer since</dt><dd>${pf.since} (${2026 - pf.since} years)</dd></div>
+          <div><dt>Paid on time</dt><dd>${c.onTime}% of invoices</dd></div>
+          <div><dt>Average days late</dt><dd>${c.speed[0]} days (was ${c.speed[1]})</dd></div>
+          <div><dt>Last payment</dt><dd>${c.lastPay} days ago</dd></div>
+          <div><dt>Orders a month</dt><dd>About ${pf.perMonth}</dd></div>
+          <div><dt>Average invoice</dt><dd>SR ${money(avgInv)}</dd></div>
+          <div><dt>Monthly spend</dt><dd>SR ${money(avgInv * pf.perMonth)}</dd></div>
+          <div><dt>Usual range</dt><dd>SR ${money(minInv)} – ${money(maxInv)}</dd></div>
+          <div class="wide"><dt>Usually orders</dt><dd>${pf.buys.map(([item, share]) => `${item} ${share}%`).join(' · ')}</dd></div>
+        </dl>
+      </section>` : ''}
+      <div class="agd-var agv-alt">Why · 1 · Facts and decision side by side</div>
+      <h3 class="agd-sec-title">Why it was flagged</h3>
+      <section class="agp-card agd-why">
+        <div>
+          <ul class="agd-facts">${explain(c, true).map((f, i) => `<li><i style="background:${TRIG[c.triggers[i]].review ? '#CC2828' : '#E07509'}"></i><span>${f.replace(/SR [\d,]+\.\d\d/g, '<b>$&</b>')}</span></li>`).join('')}</ul>
+        </div>
+        <div>
+          <div class="agd-label" style="margin:0;">Recommended next step</div>
+          ${open && OPENS[c.action] ? `<button class="ag-btn primary" data-go="${c.action}">${c.action}</button>` : `<div class="agd-text" style="font-weight:500;">${c.action}</div>`}
+          ${open && others.some(a => OPENS[a]) ? `<div class="agd-alts">${others.filter(a => OPENS[a]).map(a => `<button data-go="${a}">${a}<span>Opens ${OPENS[a]}</span></button>`).join('')}</div>` : ''}
+        </div>
+      </section>
+      <div class="agd-var agv-alt">Why · 2 · Key figures with a decision bar</div>
+      <section class="agp-card agv2 agv-alt">
+        <div class="agv2-tiles">${factTiles(c).map(([fig, lbl, note, rev]) => `<div><span class="fig">${fig}</span><span class="lbl"><i style="background:${rev ? '#CC2828' : '#E07509'}"></i>${lbl}</span><span class="ag-sub">${esc(note)}</span></div>`).join('')}</div>
+        <div class="agv2-bar">
+          <span class="agd-text">Recommended: <b style="font-weight:500;">${c.action.toLowerCase()}</b></span>
+          ${open ? `<div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end;">
+            ${others.filter(a => OPENS[a]).slice(0, 1).map(a => `<button class="ag-btn" data-go="${a}">${a}</button>`).join('')}
             ${OPENS[c.action] ? `<button class="ag-btn primary" data-go="${c.action}">${c.action}</button>` : ''}
-            ${second ? `<button class="ag-btn" data-go="${second}">${second}</button>` : ''}
           </div>` : ''}
         </div>
       </section>
-      <section class="agp-card">
+      <div class="agd-var agv-alt">Why · 3 · Recommendation first, pick what to do</div>
+      <section class="agp-card agv-alt">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="agd-label" style="margin:0;">Recommended next step</div>
+          <p class="agv3-lead">${c.action} for ${esc(c.name)}</p>
+          <ul class="agv3-because">${explain(c, true).map(f => `<li>${f}</li>`).join('')}</ul>
+        </div>
+        ${open ? `<fieldset style="border:0; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;">
+          <legend class="agd-label" style="padding:0;">What do you want to do?</legend>
+          <div class="agv3-opts">${[c.action, ...others.filter(a => OPENS[a])].map((a, i) => `<label><input type="radio" name="agv3" value="${a}"${i ? '' : ' checked'} /><div style="display:flex; flex-direction:column; gap:4px;"><b>${a}${i ? '' : '<em>Recommended</em>'}</b><span>${DOES[a] || ''}</span></div></label>`).join('')}</div>
+          <div style="display:flex; justify-content:flex-end;"><button class="ag-btn primary" id="agv3-go" data-go="${c.action}">Continue</button></div>
+        </fieldset>` : ''}
+      </section>
+      <div class="agd-var agv-alt">Payment behaviour · 1 · Current</div>
+      <section class="agp-card agv-alt">
         <div class="agd-label">Payment behaviour</div>
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;"><span class="agd-text" style="font-weight:500;">Credit use ${c.limit ? pct(c.use) : ''}</span><span class="ag-sub">${c.limit ? `SR ${money(c.exposure)} owed of SR ${money(c.limit)} limit` : 'No limit set'}</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;"><span class="agd-text" style="font-weight:500;">Credit use ${c.limit ? pct(c.use) : ''}</span><span class="ag-sub">${c.limit ? `SR ${money(c.exposure)} used of SR ${money(c.limit)} limit` : 'No limit set'}</span></div>
           <div class="agd-bar"><div style="width:${Math.min(c.use || 0, 1) * 100}%; background:${useColor};"></div></div>
         </div>
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-bottom:12px;"><span class="agd-text" style="font-weight:500;">Last 10 invoices${c.b[0] ? ' and what’s due' : ''}</span>${c.b[0] ? `<span class="ag-sub">Hover the blue box for the forecast</span>` : ''}</div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-bottom:12px;"><span class="agd-text" style="font-weight:500;">Last 15 invoices and forecast</span>${c.b[0] ? `<span class="ag-sub">Hover a blue box for its forecast</span>` : ''}</div>
           <div class="ag-trend big">
-            ${hist.map(x => `<i style="background:${BAR[x.k]}" data-tt-line1="Amount - SR ${x.amount.toLocaleString('en-US')}.00" data-tt-line2="${x.label}" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}
-            ${c.b[0] ? `<i class="due" data-tt-line1="Due ${dayLabel(DUE_IN)} - SR ${money(c.b[0])}" data-tt-line2="Forecast: likely paid around ${dayLabel(DUE_IN + late)}${late ? ` (${late} days late)` : ' (on time)'}" data-tt-color="#0A84FF" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>` : ''}
+            ${hist.map(x => `<i style="--c:${BAR[x.k]}; --s:${SOFT[x.k]}; background:var(--c)" data-tt-line1="Amount - SR ${x.amount.toLocaleString('en-US')}.00" data-tt-line2="${x.label}" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}
+            ${dueBoxes(c, late)}
           </div>
-          <div class="agf-legend" style="margin-top:12px;"><span><i style="background:#0E8F53"></i>Paid on time</span><span><i style="background:#E07509"></i>Paid late</span><span><i style="background:#E72D2D"></i>Overdue</span>${c.b[0] ? '<span><i style="background:#CFE6FF; box-shadow:inset 0 0 0 1px #0A84FF;"></i>Due, not paid yet</span>' : ''}</div>
+          <div class="agf-legend" style="margin-top:12px;"><span><i style="background:#0E8F53"></i>Paid on time</span><span><i style="background:#E07509"></i>Paid late</span><span><i style="background:#E72D2D"></i>Overdue</span>${c.b[0] ? '<span><i style="background:#ACD4FF; box-shadow:inset 0 0 0 1px #0A84FF;"></i>Due, not paid yet</span>' : ''}</div>
         </div>
         <div class="agd-stats">
           <div><span>Days late, last 90 days</span><span>${c.speed[0]} (was ${c.speed[1]})</span></div>
@@ -3146,19 +3403,63 @@ function openDetail(c) {
           <div><span>Last payment</span><span>${c.lastPay} days ago</span></div>
         </div>
       </section>
-      <section class="agp-card" id="agd-verdict">
+      <div class="agd-var agv-alt">Payment behaviour · 2 · Credit use, figures, then invoices</div>
+      <h3 class="agd-sec-title">Payment behaviour</h3>
+      <section class="agp-card" style="gap:20px;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;"><span class="agd-text" style="font-weight:500;">Credit use <span style="color:${useColor};">${c.limit ? pct(c.use) : ''}</span></span><span style="font-size:16px; line-height:24px; color:#5C5D60; font-variant-numeric:tabular-nums;">${c.limit ? `<b style="font-weight:500; color:#262626;">SR ${money(c.exposure)}</b> used of SR ${money(c.limit)} limit` : 'No limit set'}</span></div>
+          <div class="agd-bar"><div style="width:${Math.min(c.use || 0, 1) * 100}%; background:${useColor};"></div></div>
+        </div>
+        <div class="agva-strip" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
+          <div><span>Average days late</span><b style="color:${c.speed[0] > c.speed[1] ? '#CC2828' : '#262626'};">${c.speed[0]} days</b></div>
+          <div><span>Paid on time</span><b>${c.onTime}%</b></div>
+          <div><span>Last payment</span><b>${c.lastPay} days ago</b></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="agd-label" style="margin:0;">Last 15 invoices and forecast</div>
+          <div class="ag-trend big agva-wide">
+            ${hist.map(x => `<i style="--c:${BAR[x.k]}; --s:${SOFT[x.k]}; background:var(--c)" data-tt-line1="Amount - SR ${x.amount.toLocaleString('en-US')}.00" data-tt-line2="${x.label}" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}
+            ${dueBoxes(c, late)}
+          </div>
+          <div class="agf-legend"><span><i style="background:#0E8F53"></i>Paid on time</span><span><i style="background:#E07509"></i>Paid late</span><span><i style="background:#E72D2D"></i>Overdue</span>${c.b[0] ? '<span><i style="background:#ACD4FF; box-shadow:inset 0 0 0 1px #0A84FF;"></i>Due, not paid yet</span>' : ''}</div>
+        </div>
+      </section>
+      <div class="agd-var agv-alt">Payment behaviour · 3 · Invoice count and credit side by side</div>
+      <section class="agp-card agv-alt agd-why">
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="agd-label" style="margin:0;">Last 10 invoices</div>
+          <div class="agva-split">${[['G', 'Paid on time'], ['O', 'Paid late'], ['R', 'Overdue']].map(([k, l]) => `<div><b>${hist.filter(x => x.k === k).length}</b><span><i style="background:${BAR[k]}"></i>${l}</span></div>`).join('')}</div>
+          <div class="ag-trend big agva-wide">
+            ${hist.map(x => `<i style="--c:${BAR[x.k]}; --s:${SOFT[x.k]}; background:var(--c)" data-tt-line1="Amount - SR ${x.amount.toLocaleString('en-US')}.00" data-tt-line2="${x.label}" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}
+            ${dueBoxes(c, late)}
+          </div>
+          <div class="ag-sub">Hover a box for the amount${c.b[0] ? '. Blue boxes are invoices still to come, with a forecast' : ''}</div>
+        </div>
+        <div>
+          <div class="agd-label" style="margin:0;">Credit</div>
+          <div><span class="agva-big">${c.limit ? pct(c.use) : '–'}</span><div class="ag-sub">${c.limit ? `SR ${money(c.exposure)} used of SR ${money(c.limit)} limit` : 'No limit set'}</div>
+          <div class="agd-bar"><div style="width:${Math.min(c.use || 0, 1) * 100}%; background:${useColor};"></div></div></div>
+          <div class="agd-stats" style="grid-template-columns:1fr;">
+            <div><span>Days late, last 90 days</span><span>${c.speed[0]} (was ${c.speed[1]})</span></div>
+            <div><span>Last payment</span><span>${c.lastPay} days ago</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="agp-card" id="agd-verdict" style="flex-direction:row; align-items:center; justify-content:space-between;">
         <span class="agd-text">Was this call right?</span>
-        <div style="display:flex; gap:12px;">
-          <button class="ag-btn" data-verdict="right" aria-pressed="${c.verdict === 'right'}">Right</button>
-          <button class="ag-btn" data-verdict="wrong" aria-pressed="${c.verdict === 'wrong'}">Wrong</button>
+        <div style="display:flex; gap:8px;">
+          <button class="agd-thumb" data-verdict="right" aria-pressed="${c.verdict === 'right'}" aria-label="Right" title="Right"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button>
+          <button class="agd-thumb" data-verdict="wrong" aria-pressed="${c.verdict === 'wrong'}" aria-label="Wrong" title="Wrong"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button>
         </div>
       </section>
     </div>`;
   v.classList.add('detail');
+  document.getElementById('ag-detail').classList.toggle('show-vars', showVars);
   if (!wasOpen) { document.getElementById('ag-main').scrollTop = 0; document.getElementById('agp-back').focus({ preventScroll: true }); }
   document.getElementById('agp-back').onclick = backToList;
+  document.getElementById('agv-switch').onclick = e => { showVars = !showVars; e.currentTarget.setAttribute('aria-checked', showVars); document.getElementById('ag-detail').classList.toggle('show-vars', showVars); };
   const about = document.getElementById('agd-about'); if (about) about.ontoggle = () => { aboutOpen = about.open; };
-  const jump = document.getElementById('agd-jump'); if (jump) jump.onclick = e => { e.preventDefault(); document.getElementById('agd-verdict').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  document.querySelectorAll('#ag-detail [name=agv3]').forEach(r => r.onchange = () => { document.getElementById('agv3-go').dataset.go = r.value; });
   document.querySelectorAll('#ag-detail [data-go]').forEach(b => b.onclick = () => { const a = b.dataset.go; logEvent(`You chose “${a}” for ${c.name}`); toast(`Opens ${c.name}'s ${OPENS[a]} in Fuse360`); });
   document.querySelectorAll('#ag-detail [data-verdict]').forEach(b => b.onclick = () => { c.verdict = b.dataset.verdict; logEvent(`You marked the call on ${c.name} as ${c.verdict}`); openDetail(c); toast(c.verdict === 'right' ? 'Thanks, marked as right' : 'Thanks, marked as wrong'); });
   const done = document.getElementById('agd-done'); if (done) done.onclick = () => close('done');
@@ -3198,9 +3499,9 @@ function toast(msg) {
 
 // Run agent: step-by-step run modal. Every result line is computed from the same data the table uses.
 const RUN_STEPS = [
-  ['Refreshing the numbers', () => { refreshData(); return `${run.changed} customers have new invoices or payments since the last run`; }],
+  ['Refreshing the numbers', () => { if (run.first) { run.changed = openFindings().length; return `${CUSTOMERS.length + OTHERS.count} customers loaded with their invoices, payments and limits`; } refreshData(); return `${run.changed} customers have new invoices or payments since the last run`; }],
   ['Applying the rules', () => { CUSTOMERS.forEach(assess); const n = k => CUSTOMERS.filter(c => c.cat === k).length; return `${n('review')} Review · ${n('watch')} Watch · ${OTHERS.count} Stable`; }],
-  ['Comparing with the last run', () => { const f = k => CUSTOMERS.filter(c => c.fresh === k).length; return `${f('new')} new · ${f('up')} moved up · ${f('worse')} got worse`; }],
+  ['Comparing with the last run', () => { if (run.first) return `First check, so all ${openFindings().length} findings are new`; const f = k => CUSTOMERS.filter(c => c.fresh === k).length; return `${f('new')} new · ${f('up')} moved up · ${f('worse')} got worse`; }],
   ['Protecting customer names', () => `${openFindings().length} names replaced with codes (e.g. ${openFindings()[0].code}) before writing`],
   ['Writing reasons and actions', () => `${CUSTOMERS.filter(c => c.fresh).length} explanations written, each action picked from its allowed list`],
   ['Checking every number', () => { const n = sum(openFindings().map(c => (explain(c).match(/\d[\d,.]*/g) || []).length)); return `${n} numbers checked against the data, all match`; }],
@@ -3246,16 +3547,16 @@ function runFoot() {
 }
 function showRun() { document.getElementById('ag-run-modal').classList.add('open'); const sc = document.getElementById('ag-scrim'); sc.classList.add('open'); sc.style.zIndex = 350; }
 function hideRun() { document.getElementById('ag-run-modal').classList.remove('open'); const sc = document.getElementById('ag-scrim'); sc.classList.remove('open'); sc.style.zIndex = ''; }
-function runButton() { const b = document.getElementById('ag-run'); b.textContent = run && !run.finished ? 'View progress' : 'Run agent'; }
+function runButton() { const b = document.getElementById('ag-run'), firstGoing = run && run.first && !run.finished; b.disabled = !!firstGoing; b.textContent = firstGoing ? 'Running…' : run && !run.finished ? 'View progress' : 'Run agent'; }
 
-function startRun() {
+function startRun(first = false) {
   clearTimeout(run && run.timer);
-  run = { step: 0, finished: false };
+  run = { step: 0, finished: false, first };
   document.getElementById('agr-title').textContent = 'Running Risk Analyst';
   document.getElementById('agr-steps').innerHTML = RUN_STEPS.map(([t]) => `<li class="agr-step"><span class="agr-icon">${TICK}</span><div><div class="agr-title">${t}</div><div class="agr-detail"></div></div></li>`).join('');
   document.getElementById('agr-bar').style.width = '0';
-  run.log = logAgent(`<b>Run started by you.</b><ol class="agc-steps">${RUN_STEPS.map(([t]) => `<li><i></i>${t}</li>`).join('')}</ol>`);
-  runFoot(); runButton(); showRun(); tick();
+  run.log = logAgent(`<b>${first ? 'First check started.' : 'Run started by you.'}</b><ol class="agc-steps">${RUN_STEPS.map(([t]) => `<li><i></i>${t}</li>`).join('')}</ol>`);
+  runFoot(); runButton(); if (!first) showRun(); tick();
 }
 function tick() {
   const items = document.querySelectorAll('#agr-steps .agr-step'), k = run.step;
@@ -3269,6 +3570,7 @@ function tick() {
     run.log.querySelectorAll('li')[k].classList.replace('running', 'done');
     items[k].querySelector('.agr-detail').textContent = RUN_STEPS[k][1]();
     document.getElementById('agr-bar').style.width = `${(k + 1) / RUN_STEPS.length * 100}%`;
+    if (run.first && k === 0) { renderCards(); document.getElementById('ag-asof').textContent = 'First check running · Runs nightly at 02:00'; } // first check: exposure card fills once the numbers are in
     run.step++; tick();
   }, 700 + (k % 3) * 250); // ponytail: fixed fake durations, real runs report progress from the worker
 }
@@ -3281,6 +3583,12 @@ function finishRun() {
   const steps = [...document.querySelectorAll('#agr-steps .agr-step')].map(li => `<li class="done"><i></i>${li.querySelector('.agr-detail').textContent}</li>`).join('');
   run.log.innerHTML = `<p class="ag-sub">Run finished at ${t}</p>${briefing().html}<details><summary>Show ${RUN_STEPS.length} steps</summary><ol class="agc-steps">${steps}</ol></details>`;
   runFoot(); runButton();
+  if (run.first) { // first check: rows arrive one by one
+    showFindings();
+    document.querySelectorAll('#ag-rows .ag-row').forEach((r, i) => r.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: i * 150, easing: 'ease-out', fill: 'backwards' }));
+    const n = openFindings().filter(c => c.cat === 'review').length;
+    return toast(`First check done. ${n} need${n === 1 ? 's' : ''} your attention`);
+  }
   if (!document.getElementById('ag-run-modal').classList.contains('open')) { showFindings(); toast(`Risk Analyst finished. ${run.changed} findings updated`); }
 }
 function cancelRun() { clearTimeout(run.timer); run.log.innerHTML = '<b>Run cancelled by you.</b> Nothing was changed.'; if (run.snap) restoreData(); run = null; hideRun(); runButton(); toast('Run cancelled. Nothing was changed'); }
@@ -3304,28 +3612,107 @@ function answer(q) {
 document.getElementById('agc-form').onsubmit = e => {
   e.preventDefault();
   const box = document.getElementById('agc-text'), q = box.value.trim(); if (!q) return;
+  if (thinking) return; // one answer at a time
   addLog('user', esc(q)); box.value = '';
-  setTimeout(() => logAgent(answer(q)), 400);
+  thinking = addLog('agent', '<span class="agc-dots" aria-label="Thinking"><i></i><i></i><i></i></span><span class="ag-sub">Thinking</span>').parentElement;
+  setTimeout(() => { thinking.remove(); thinking = null; logAgent(answer(q)); }, 2000 + Math.random() * 1000); // ponytail: fake 2–3 s think, real latency once wired to a model
 };
+let thinking = null;
 document.getElementById('agc-text').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('agc-form').requestSubmit(); } };
-document.getElementById('ag-back').onclick = () => document.querySelector('[data-nav="Dashboard"]').click();
+document.getElementById('ag-back').onclick = () => showView('FuseAgents');
+// FuseAgents home. ponytail: only Risk Analyst has a page; other agents are catalogue entries (activate = move to Active, mock)
+const AGENTS = [
+  { id: 'risk', active: true, name: 'Risk Analyst', desc: 'Spots customers likely to pay late or go over their credit limit, and suggests the next step.',
+    icon: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>' },
+  { id: 'collect', name: 'Collections Assistant', desc: 'Drafts payment reminders for overdue invoices and keeps track of promises to pay.',
+    icon: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>' },
+  { id: 'stock', name: 'Stock Watch', desc: 'Warns before an item runs low in a warehouse, based on how fast it has been ordered.',
+    icon: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' },
+  { id: 'crates', name: 'Crate Tracker', desc: 'Flags customers holding too many crates and suggests collections on the next trip.',
+    icon: '<path d="M3 7h18v13H3zM3 7l2-4h14l2 4M9 11h6"/>' },
+  { id: 'trips', name: 'Delivery Planner', desc: 'Groups pending orders into trips by area and vehicle, so each truck goes out full.',
+    icon: '<path d="M1 4h14v12H1zM15 9h4l3 3v4h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/>' },
+  { id: 'brief', name: 'Business Briefing', desc: 'A short morning summary of yesterday’s sales, collections and stock, ready when you log in.',
+    icon: '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>' },
+];
+// Demo state: first-time user until Risk Analyst is activated (kept in localStorage; Reset demo clears it)
+const FIRST = !localStorage.getItem('f360-ra-active');
+if (FIRST) {
+  AGENTS[0].active = false;
+  CUSTOMERS.forEach(c => { c.state = 'open'; c.fresh = 'new'; delete c.waiting; delete c.verdict; delete c.reason; }); // nobody has acted on anything yet
+}
+document.getElementById('demo-reset').onclick = () => { localStorage.removeItem('f360-ra-active'); location.hash = '#agents'; location.reload(); };
+function firstCheck() { // empty Risk Analyst page with skeletons; steps tick in Activity; data fills in as steps finish
+  showView('RiskAnalyst');
+  const sk = w => `<i class="sk" style="width:${w}"></i>`;
+  document.getElementById('ag-asof').textContent = 'First check running · Runs nightly at 02:00';
+  document.getElementById('ag-exp').innerHTML = '<i class="sk" style="width:200px; height:24px; margin:4px 0;"></i>';
+  document.getElementById('ag-exp-od').innerHTML = sk('160px');
+  document.getElementById('ag-age').innerHTML = `<i class="sk" style="height:12px;"></i><div class="agx-legend">${sk('80%').repeat(1)}${sk('80%')}${sk('80%')}${sk('80%')}</div>`;
+  lastDuePct = null; // aged bar grows in when the numbers arrive
+  tabs('ag-state-tabs', [['attention', 'Needs your attention'], ['watch', 'Watch'], ['done', 'Done'], ['dismissed', 'Dismissed']], 'attention', () => {});
+  document.querySelectorAll('#ag-state-tabs .tab-btn').forEach(b => b.disabled = !b.classList.contains('active'));
+  document.getElementById('ag-rows').innerHTML = [0, 1, 2].map(() => `<div class="ag-row sk-row">${['70%', '80%', '90%', '60%', '80%'].map((w, i) => `<span>${sk(w)}${i < 4 ? sk('50%') : ''}</span>`).join('')}</div>`).join('');
+  document.getElementById('agc-log').innerHTML = '';
+  logAgent('<b>Hi, I’m your Risk Analyst.</b> I’m running my first check of your customers now. Nothing in Fuse360 is changed. From tomorrow I’ll check every night at 02:00.');
+  stateTab = 'attention';
+  startRun(true);
+}
+let homeTab = 'active', freshAgent = null;
+window.renderAgentsHome = function () {
+  const list = AGENTS.filter(a => !!a.active === (homeTab === 'active'));
+  tabs('agh-tabs', [['active', `Active (${AGENTS.filter(a => a.active).length})`], ['available', `Available (${AGENTS.filter(a => !a.active).length})`]], homeTab, k => { homeTab = k; renderAgentsHome(); });
+  const meta = a => {
+    if (a.id === 'risk' && run && run.first && !run.finished) return '<b>First check running…</b>Started just now';
+    if (!a.active) return 'Reads your data only. Nothing in Fuse360 is changed.';
+    if (a.id !== 'risk') return '<b>Activated just now</b>First run tonight at 02:00';
+    const n = CUSTOMERS.filter(c => c.state === 'open' && c.cat === 'review').length;
+    return `<b class="${n ? 'ag-red' : ''}">${n ? `${n} need${n === 1 ? 's' : ''} your attention` : 'Nothing needs you'}</b>Last run ${ASOF_NOW.match(/as of (.*?) ·/)[1]}`;
+  };
+  document.getElementById('agh-grid').innerHTML = list.length ? list.map(a => `
+    <div class="agh-card${a.id === freshAgent ? ' fresh' : ''}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a.icon}</svg>
+      <h3>${a.name}</h3><p>${a.desc}</p>
+      <div class="agh-foot"><span class="agh-meta">${meta(a)}</span>
+        <button class="ag-btn${a.active ? '' : ' primary'}" data-agent="${a.id}" aria-label="${a.active ? 'Open' : 'Activate'} ${a.name}">${a.active ? 'Open' : 'Activate'}</button></div>
+    </div>`).join('') : homeTab === 'active' ? `<div class="agh-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AGENTS[0].icon}</svg>
+      <h3>No agents working for you yet</h3>
+      <p>Agents check your Fuse360 data every night and tell you what needs doing. Start with the Risk Analyst.</p>
+      <button class="ag-btn primary" id="agh-browse">Browse agents</button></div>`
+    : '<div class="ag-empty" style="grid-column:1/-1; border:none;">Every agent is active.</div>';
+  const browse = document.getElementById('agh-browse'); if (browse) browse.onclick = () => { homeTab = 'available'; renderAgentsHome(); };
+  freshAgent = null;
+};
+document.getElementById('agh-grid').onclick = e => {
+  const b = e.target.closest('[data-agent]'); if (!b) return;
+  const a = AGENTS.find(x => x.id === b.dataset.agent);
+  if (!a.active && a.id === 'risk') { a.active = true; homeTab = 'active'; localStorage.setItem('f360-ra-active', '1'); return firstCheck(); }
+  if (!a.active) { a.active = true; freshAgent = a.id; renderAgentsHome(); return toast(`${a.name} is active. Find it under Active.`); }
+  a.id === 'risk' ? showView('RiskAnalyst') : toast(`${a.name} has its first run tonight at 02:00`);
+};
 // Past scheduled nightly runs. ponytail: static history, mock only
 const NIGHTLY = [['30 Nov, 02:00', '02:03', 2, 39], ['1 Dec, 02:00', '02:04', 1, 44], ['Today, 02:00', '02:04', 0, 41]]; // [when, finished, daysAgo, numbers checked]
-NIGHTLY.forEach(([when, end, ago, nums]) => {
+if (!FIRST) NIGHTLY.forEach(([when, end, ago, nums]) => {
   const br = briefing(ago, ago === 0);
   const steps = [`Aging, payment speed and credit use calculated for ${CUSTOMERS.length + OTHERS.count} customers`, 'Review and Watch rules applied to every customer',
     `${br.review} in Review, ${br.watch} to watch`, `${br.review + br.watch} names replaced with codes before writing`,
     `${br.review + br.watch} explanations written, each action picked from its allowed list`, `${nums} numbers checked against the data, all match`, 'Inbox, risk badges and tomorrow’s briefing updated'];
+  const stepsList = `<ol class="agc-steps">${steps.map(t => `<li class="done"><i></i>${t}</li>`).join('')}</ol>`;
+  if (ago) return logAgent(`<p style="margin:0;">Nightly run finished at ${end} · ${br.review} needed your attention, ${br.watch} to watch</p><details><summary>Show report</summary>${br.html}${stepsList}</details>`, `${when} · Scheduled`); // older runs fold to one line
   logAgent(`<p class="ag-sub">Nightly run finished at ${end}</p>${br.html}<details><summary>Show ${steps.length} steps</summary><ol class="agc-steps">${steps.map(t => `<li class="done"><i></i>${t}</li>`).join('')}</ol></details>`, `${when} · Scheduled`);
 });
 document.getElementById('ag-run').onclick = () => run && !run.finished ? showRun() : startRun();
 renderCards(); renderTable();
+if (FIRST && location.hash === '#risk-analyst') showView('FuseAgents'); // not activated yet: no Risk Analyst page
+if (location.hash === '#agents') renderAgentsHome();
 })();
 </script>
-<div id="info-tooltip" data-no-lisse style="display:none;position:fixed;z-index:9999;pointer-events:none;background:#1E1E1F;color:#fff;font-size:14px;font-weight:500;line-height:20px;letter-spacing:-0.28px;text-align:center;padding:8px 12px;border-radius:6px;width:max-content;max-width:200px;box-sizing:border-box;"></div>
+<div id="info-tooltip" data-no-lisse style="display:none;position:fixed;z-index:9999;pointer-events:none;background:#1E1E1F;color:#fff;font-size:16px;font-weight:500;line-height:24px;letter-spacing:-0.32px;text-align:center;padding:8px 12px;border-radius:6px;width:max-content;max-width:200px;box-sizing:border-box;"></div>
 <div id="ci-bar-tooltip" data-no-lisse style="display:none;position:fixed;z-index:9999;pointer-events:none;background:white;border-radius:8px;padding:8px 10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);min-width:140px;">
-  <div id="ci-bar-tt-line1" style="font-size:14px;font-weight:500;color:#262626;letter-spacing:-0.28px;line-height:20px;white-space:nowrap;"></div>
-  <div id="ci-bar-tt-line2" style="font-size:14px;font-weight:400;letter-spacing:-0.28px;line-height:20px;white-space:nowrap;margin-top:2px;"></div>
+  <div id="ci-bar-tt-line1" style="font-size:16px;font-weight:500;color:#262626;letter-spacing:-0.32px;line-height:24px;white-space:nowrap;"></div>
+  <div id="ci-bar-tt-line2" style="font-size:16px;font-weight:400;letter-spacing:-0.32px;line-height:24px;white-space:nowrap;margin-top:2px;"></div>
+  <div id="ci-bar-tt-line3" style="font-size:16px;font-weight:400;letter-spacing:-0.32px;line-height:24px;white-space:nowrap;"></div>
 </div>
 </body>
 </html>
