@@ -802,7 +802,7 @@
     .ag-sub { font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; }
     .ag-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .ag-table { outline: 1px solid #EDEDED; outline-offset: -1px; border-radius: 8px; overflow: hidden; }
-    .ag-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(176px, 1.4fr) minmax(120px, 1.2fr) 152px 128px 168px; min-width: 744px; /* chevron column dropped (row is clickable); 744 fits the 70% column from ~1400px */ align-items: center; width: 100%; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
+    .ag-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(176px, 1.1fr) minmax(160px, 1.9fr) 152px 128px 56px; min-width: 744px; /* chevron column dropped (row is clickable); 744 fits the 70% column from ~1400px */ align-items: center; width: 100%; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
     .ag-row > * { padding: 0 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ag-row.head { height: 40px; background: #F4F4F5; color: #8C8D8F; font-size: 12px; line-height: 16px; letter-spacing: 0; }
     .ag-row:not(.head) { height: 76px; border-top: 1px solid #EDEDED; cursor: pointer; }
@@ -810,7 +810,9 @@
     .ag-row.fresh { animation: ag-flash 1600ms ease-out; }
     @keyframes ag-flash { from { background: #F4F4F5; } }
     .ag-row:not(.head):focus-visible { outline: 2px solid #623CEA; outline-offset: -2px; }
-    .ag-row .ag-cta { min-width: 100px; height: 32px; font-size: 14px; line-height: 20px; letter-spacing: 0; padding: 0 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .ag-go { display: flex; justify-content: flex-end; color: #623CEA; padding-right: 16px !important; } /* row opens the detail page; chevron only points there */
+    .ag-go svg { transition: transform 150ms ease-out; }
+    @media (hover: hover) and (pointer: fine) { .ag-row:hover .ag-go svg { transform: translateX(2px); } }
     #ag-state-tabs { width: max-content; grid-template-columns: max-content repeat(3, minmax(120px, 1fr)); } /* ponytail: 120 fits 'Dismissed (9)'; raise if counts reach 2 digits */ /* first tab hugs its long label; Watch/Done/Dismissed equal, min 100 (user, 3 Dec 2026) */
     .ag-row > *:first-child { padding-left: 16px; }
     .ag-row > span > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* long names and reasons end in … */
@@ -834,8 +836,6 @@
     .agx-legend b .agx-c { font-size: 12px; color: #8C8D8F; letter-spacing: 0; }
     @media (max-width: 1100px) { .agx { grid-template-columns: 1fr; } .agx-total { border-right: 0; border-bottom: 1px solid #EDEDED; } .agx-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .ag-wait { font-variant-numeric: tabular-nums; } .ag-wait.late { color: #262626; font-weight: 500; }
-    .ag-more { all: unset; cursor: pointer; color: #623CEA; font-weight: 500; } .ag-more:hover { color: #4A25C9; } .ag-more:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; border-radius: 4px; }
-    .ag-tail { padding: 16px; border-top: 1px solid #EDEDED; font-size: 16px; line-height: 24px; color: #5C5D60; display: flex; gap: 8px; }
     .ag-row > span:first-child > div:first-child { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } /* names wrap to 2 lines instead of cutting */
     .ag-red { color: #CC2828; } .ag-red-strong { color: #CC2828; font-weight: 500; }
     .ag-trend { display: flex; gap: 3px; }
@@ -1239,7 +1239,7 @@
           <div class="tab-group" id="ag-state-tabs"></div>
         </div>
         <div class="ag-table">
-          <div class="ag-row head"><span>Customer</span><span>Why</span><span>Last 10 invoices</span><span>Overdue (SR)</span><span>Next step</span></div>
+          <div class="ag-row head"><span>Customer</span><span>Why</span><span>Last 10 invoices</span><span>Overdue (SR)</span><span></span></div>
           <div id="ag-rows"></div>
         </div>
       </div>
@@ -3252,11 +3252,8 @@ function renderTable() {
       <span title="${c.triggers.map(k => TRIG[k].label).join(', ')}"><div>${TRIG[c.triggers[0]].label}</div><div class="ag-sub">${c.triggers.slice(1).map(k => TRIG[k].label).join(' · ') || '&nbsp;'}</div></span>
       <span><div class="ag-trend">${t.map(x => `<i style="background:${BAR[x.k]}" data-tt-line1="Amount - SR ${x.amount.toLocaleString('en-US')}.00" data-tt-line2="${x.label}" data-tt-color="${BAR[x.k]}" onmouseenter="showCIBarTooltip(this)" onmouseleave="hideCIBarTooltip()"></i>`).join('')}</div><div class="ag-sub" style="font-variant-numeric:tabular-nums;">${onTime}/10 paid on time</div></span>
       <span><div class="${urgent ? 'ag-red-strong' : ''}" style="font-variant-numeric:tabular-nums;">${sr(c.overdue).replace('SR ', '')}</div><div class="ag-sub">${age ? `Oldest ${age} days` : 'Nothing overdue'}</div></span>
-      <span>${open && OPENS[c.action] ? `<button class="ag-btn ag-cta" data-act="${c.code}" title="${c.action}">${SHORT[c.action] || c.action}</button>` : `<span class="ag-sub">${c.action}</span>`}</span>
+      <span class="ag-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>`; }).join('') : `<div class="ag-empty">${urgent ? 'Nothing needs your attention right now' : `No ${stateTab} findings`}</div>`;
-  const w = n(TABS.watch);
-  if (urgent && w) document.getElementById('ag-rows').insertAdjacentHTML('beforeend', `<div class="ag-tail">${w} more to watch, nothing to do yet<button class="ag-more" id="ag-to-watch">See watch list</button></div>`);
-  const tw = document.getElementById('ag-to-watch'); if (tw) tw.onclick = e => { e.stopPropagation(); stateTab = 'watch'; renderTable(); };
 }
 document.getElementById('ag-rows').addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
