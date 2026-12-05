@@ -770,6 +770,30 @@
     #agents-home .scroll-area { padding: 16px; gap: 12px; } /* tabs → cards 12px */
     #agh-tabs { width: max-content; }
     .agh-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .agh-grid.table { display: block; } /* Option 3: table from Figma "AI Staff · Active (Table)" */
+    .agt { border: 1px solid #E3E3E5; border-radius: 12px; overflow: hidden; background: #fff; }
+    .agt-head, .agt-row { display: grid; align-items: center; gap: 16px; padding: 0 20px; }
+    .agt.active .agt-head, .agt.active .agt-row { grid-template-columns: minmax(220px, 1.4fr) 112px minmax(140px, 1fr) minmax(200px, 1.3fr) 128px 120px; }
+    .agt.available .agt-head, .agt.available .agt-row { grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr) 100px; }
+    .agt-head { height: 40px; background: #F7F7F8; border-bottom: 1px solid #EDEDED; font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    .agt-row { min-height: 76px; padding-block: 14px; border-bottom: 1px solid #EDEDED; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
+    .agt-row:last-child { border-bottom: 0; }
+    .agt-row.fresh { animation: ag-flash 1600ms ease-out; }
+    .agt-row b { display: block; font-weight: 500; }
+    .agt-row span:not([class]), .agt-staff div span { display: block; font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; }
+    .agt-row > p { margin: 0; color: #8C8D8F; }
+    .agt-staff { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .agt-ico { flex: none; display: flex; align-items: center; isolation: isolate; }
+    .agt-ico > i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; box-sizing: border-box; }
+    .agt-ico > i:first-child { background: #F3F0FF; border: 2px solid #fff; margin-right: -4px; z-index: 2; }
+    .agt-ico > i:last-child { background: #FFEBF3; color: #E6B8CB; }
+    .agt-pill { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 6px; background: #F1F1F2; color: #5C5D60; font-size: 12px; line-height: 20px; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
+    .agt-pill.green { background: #E6F4EC; color: #1E7A46; } .agt-pill.green::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .agt-pill.amber { background: #FDF1E3; color: #A35A06; } .agt-pill.red { background: #FBE9E9; color: #CC2828; }
+    .agt-none { color: #8C8D8F; }
+    .agt-link { justify-self: end; border: 0; background: none; padding: 0; cursor: pointer; font: inherit; font-weight: 500; color: #623CEA; white-space: nowrap; }
+    .agt-link:hover { text-decoration: underline; }
+    .agt-link:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; border-radius: 4px; }
     .agh-card { display: flex; flex-direction: column; padding: 20px; border: 1px solid #E3E3E5; border-radius: 12px; background: #fff; }
     .agh-card > svg { width: 24px; height: 24px; color: #623CEA; flex: none; }
     .agh-card h3 { margin: 16px 0 4px; font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
@@ -797,6 +821,145 @@
     /* ===== FuseAgents: Risk Analyst (spec: FuseAgents v1, 2 Dec 2026) ===== */
     #agents-view { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); } /* 70% agent, 30% chat; shown with display:grid */
     #agents-view.detail { grid-template-columns: minmax(0, 1fr); } #agents-view.detail #ag-chat { display: none; } /* detail page uses the full width */ /* beats inline display:flex */
+    /* Option switch (Option 1 = dashboard + chat, Option 2 = owner view: one number, inbox, history, about). Review meeting 4 Dec 2026 */
+    .ag-select { height: 40px; min-width: 140px; padding: 0 12px; border: 1px solid #E3E3E5; border-radius: 8px; background: #fff; font-family: 'DM Sans', sans-serif; font-size: 16px; letter-spacing: -0.32px; color: #262626; cursor: pointer; }
+    .ag-select:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
+    #agents-view:not(.opt2) .ag2-only, #agents-view.opt2 .ag1-only { display: none !important; }
+    #agents-view.opt2 { grid-template-columns: minmax(0, 1fr); } #agents-view.opt2 #ag-chat { display: none; }
+    #agents-view.opt2:not(.detail) #ag-main > * { width: 100%; max-width: 860px; margin-inline: auto; } /* narrow single column: reads like a phone feed, less on screen */
+    #agents-view.opt2 .agx { grid-template-columns: 1fr; }
+    #agents-view.opt2 .agx-total { border-right: 0; }
+    #agents-view.opt2:not(.split) .agx-age { display: none; } /* breakdown on request only */
+    #agents-view.opt2.split .agx-total { border-bottom: 1px solid #EDEDED; }
+    .ag2-link { all: unset; align-self: flex-start; margin-top: 8px; color: #623CEA; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; font-weight: 500; cursor: pointer; }
+    .ag2-link:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; border-radius: 4px; }
+    #ag2 { flex-direction: column; gap: 16px; }
+    #ag2-tabs { width: max-content; }
+    .ag2-intro { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #5C5D60; }
+    .ag2-intro b { color: #262626; font-weight: 500; }
+    .ag2-list { display: flex; flex-direction: column; gap: 12px; }
+    .ag3-ibtn { width: 40px; height: 40px; border: 1px solid #E3E3E5; border-radius: 8px; background: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
+    .ag3-ibtn:hover { background: #F7F7F8; } .ag3-ibtn:focus-visible, .ag2-dclose:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
+    /* Option 2: About this agent drawer (info button) */
+    #ag2-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 520px; max-width: 100vw; background: #fff; border-left: 1px solid #E3E3E5; z-index: 320; display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 220ms; }
+    #ag2-drawer.open { transform: none; visibility: visible; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .ag2-dhead { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid #E3E3E5; }
+    .ag2-dhead h3 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.4px; color: #262626; }
+    .ag2-dclose { width: 40px; height: 40px; border: 0; background: none; border-radius: 8px; display: grid; place-items: center; cursor: pointer; color: #5C5D60; padding: 0; } .ag2-dclose:hover { background: #F7F7F8; }
+    .ag2-dbody { flex: 1; overflow-y: auto; padding: 24px; }
+    @media (prefers-reduced-motion: reduce) { #ag2-drawer, #ag2-drawer.open { transition: none; } }
+    .ag2-msg { border: 1px solid #EDEDED; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .ag2-from { display: flex; align-items: center; gap: 8px; }
+    .ag2-from > svg { width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: #F1EDFE; color: #623CEA; flex: none; box-sizing: border-box; }
+    .ag2-from b { font-size: 16px; line-height: 24px; letter-spacing: -0.32px; font-weight: 500; color: #262626; }
+    .ag2-text { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; }
+    .ag2-text p { margin: 0; } .ag2-text p + p { margin-top: 8px; }
+    .ag2-text .late { color: #CC2828; }
+    .ag2-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .ag2-acts .ag2-link { margin: 0 0 0 auto; align-self: center; }
+    .ag2-day > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; }
+    .ag2-day > summary::-webkit-details-marker { display: none; }
+    .ag2-day > summary .ag2-link { margin: 0; }
+    .ag2-day > .ag3-steps, .ag2-day > .ag3-card { margin-top: 16px; } /* details ignores flex gap */
+    .ag2-sec { display: flex; flex-direction: column; gap: 8px; }
+    .ag2-sec h3 { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; font-weight: 500; color: #262626; }
+    .ag2-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; } /* dotted-line stepper */
+    .ag2-steps li { position: relative; display: flex; gap: 16px; padding-bottom: 24px; }
+    .ag2-steps li:last-child { padding-bottom: 0; }
+    .ag2-steps li:not(:last-child)::before { content: ''; position: absolute; left: 19px; top: 44px; bottom: 4px; border-left: 2px dotted #D4D4D8; }
+    .ag2-steps li > span { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid #E3E3E5; color: #623CEA; display: grid; place-items: center; }
+    .ag2-steps strong { display: block; font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; padding-top: 8px; }
+    .ag2-steps p { margin: 4px 0 0; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #8C8D8F; }
+    .ag2-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ag2-check { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; cursor: pointer; }
+    .ag2-check input { width: 16px; height: 16px; accent-color: #623CEA; margin: 0; }
+    .ag2-check .ag-sub { margin-left: auto; }
+    /* Option 3: agent detail page from Figma "AI Staff" 8227:21129, made for the Risk Analyst. Left nav of 4 sections, Needs your attention first */
+    #agents-view:not(.opt3) .ag3-only, #agents-view.opt3:not(.detail) #ag-main > :not(#ag3) { display: none !important; }
+    #agents-view.opt3 { grid-template-columns: minmax(0, 1fr); } #agents-view.opt3 #ag-chat { display: none; }
+    #agents-view.opt3:not(.detail) #ag-main { padding: 0; gap: 0; overflow: hidden; }
+    #ag-top { grid-column: 1 / -1; }
+    #agents-view:not(.opt2):not(.opt3) #ag-top, #agents-view.detail #ag-top, #agents-view.opt2 .ag-head { display: none !important; }
+    #agents-view.opt2:not(.detail), #agents-view.opt3:not(.detail) { grid-template-rows: auto minmax(0, 1fr); }
+    #agents-view.opt2 #ag3-rules, #agents-view.opt2 #ag3-pause, #ag2-panel .ag-btn:not(.primary) { background: #fff; color: #262626; border-color: #E3E3E5; transition: background-color 150ms ease; } /* Option 2: violet only on the one main action */
+    #agents-view.opt2 #ag3-rules:hover, #agents-view.opt2 #ag3-pause:hover, #ag2-panel .ag-btn:not(.primary):hover { background: #F7F7F8; }
+    .ag2-stamp { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: #8C8D8F; } /* card header: severity dot (aging colours) + time */
+    .ag2-stamp i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .agv-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .agv-top > span { font-size: 12px; line-height: 16px; color: #8C8D8F; } /* variation tag: review only */
+    .agv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #EDEDED; border-radius: 8px; }
+    .agv-stats > div { padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; } .agv-stats > div + div { border-left: 1px solid #EDEDED; }
+    .agv-stats span, .agv-stats small, .agv-meter small { font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    .agv-stats b { font-size: 18px; line-height: 28px; letter-spacing: -0.36px; font-weight: 500; color: #262626; font-variant-numeric: tabular-nums; } .agv-stats b small { font-size: 12px; }
+    .agv-stats > div:last-child small { color: #CC2828; }
+    .agv-rec { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 8px; background: #F7F7F8; }
+    .agv-rec > span { font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; font-weight: 500; }
+    .agv-meter { display: flex; flex-direction: column; gap: 8px; }
+    .agv-meter > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #5C5D60; }
+    .agv-meter > div b { font-weight: 500; color: #262626; font-variant-numeric: tabular-nums; } .agv-meter b.over { color: #CC2828; }
+    .agv-meter > i { height: 8px; border-radius: 4px; background: #EDEDED; overflow: hidden; } .agv-meter > i > b { display: block; height: 100%; border-radius: 4px; background: #262626; } .agv-meter > i > b.over { background: #CC2828; }
+    .agv-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .agv-line > div { display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; }
+    .agv-line > div b, .agv-line > b { font-weight: 500; color: #262626; } .agv-line > div span { color: #8C8D8F; }
+    .agv-line > b { display: flex; flex-direction: column; align-items: flex-end; font-size: 18px; line-height: 28px; letter-spacing: -0.36px; font-variant-numeric: tabular-nums; white-space: nowrap; } .agv-line > b span small { font-size: 12px; line-height: inherit; letter-spacing: 0; color: inherit; } .agv-line > b > small { font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; font-weight: 400; }
+    .agv-why > summary { list-style: none; cursor: pointer; color: #623CEA; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; font-weight: 500; } .agv-why > summary::-webkit-details-marker { display: none; }
+    .agv-why[open] > summary { margin-bottom: 8px; }
+    #agents-view .ag2-text b { font-weight: 500; }
+    .ag2-day .ag3-steps li { color: #262626; } /* history: tick stays green, text neutral */
+    #ag3 { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    .ag3-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 1px solid #EDEDED; }
+    .ag3-name { display: flex; align-items: center; gap: 16px; }
+    .ag3-name > div { display: flex; align-items: center; gap: 8px; }
+    .ag3-name h3 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.4px; color: #262626; }
+    .ag3-badge { width: 32px; height: 32px; border-radius: 6px; background: #F3F0FF; color: #623CEA; display: grid; place-items: center; }
+    .ag3-back { all: unset; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; cursor: pointer; }
+    .ag3-back:focus-visible, .ag3-nav button:focus-visible { outline: 2px solid #623CEA; outline-offset: 2px; }
+    .ag3-acts { display: flex; align-items: center; gap: 12px; }
+    .ag3-body { flex: 1; min-height: 0; padding: 16px; display: flex; }
+    .ag3-box { flex: 1; min-width: 0; display: flex; border: 1px solid #EDEDED; border-radius: 12px; overflow: hidden; }
+    .ag3-nav { width: 300px; flex: none; border-right: 1px solid #EDEDED; display: flex; flex-direction: column; }
+    .ag3-nav button { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid #EDEDED; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; cursor: pointer; }
+    .ag3-nav button:hover { background: #F9FAFB; }
+    .ag3-nav button[aria-current="true"] { background: #FAFAFF; }
+    .ag3-nav button img { visibility: hidden; transform: rotate(90deg); }
+    .ag3-nav button[aria-current="true"] img { visibility: visible; }
+    .ag3-nav .ag3-count { margin-left: auto; margin-right: 12px; min-width: 24px; height: 20px; padding: 0 6px; border-radius: 10px; background: #FDECEC; color: #CC2828; font-size: 12px; line-height: 20px; text-align: center; box-sizing: border-box; }
+    .ag3-content { flex: 1; min-width: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 20px; scrollbar-width: thin; }
+    .ag3-col { width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 12px; }
+    .ag3-t { font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ag3-date { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.32px; color: #262626; }
+    .ag3-date i { width: 4px; height: 4px; border-radius: 50%; background: #C1C1C3; }
+    .ag3-date::after { content: ''; flex: 1; height: 1px; background: #EDEDED; border-radius: 2px; }
+    .ag3-col > .ag3-date:not(:first-child) { margin-top: 12px; }
+    .ag3-card { border: 1px solid #EDEDED; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .ag3-card h4 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.32px; color: #262626; }
+    .ag3-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; position: relative; }
+    .ag3-steps::before { content: ''; position: absolute; left: 5.5px; top: 12px; bottom: 12px; border-left: 1px dashed #B7DDC9; }
+    .ag3-steps li { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #0E8F53; position: relative; }
+    .ag3-steps li > span { width: 12px; height: 12px; border-radius: 50%; background: #0E8F53; display: grid; place-items: center; flex: none; }
+    .ag3-kv { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #8C8D8F; }
+    .ag3-kv b { font-weight: 500; color: #262626; }
+    .ag3-kv b small { font-size: 12px; }
+    .ag3-kv + .ag3-kv { border-top: 1px solid #EDEDED; padding-top: 12px; }
+    #ag3-period { width: max-content; }
+    .ag3-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .ag3-tile { border: 1px solid #EDEDED; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; }
+    .ag3-tile span { font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #8C8D8F; }
+    .ag3-tile b { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.4px; color: #262626; }
+    .ag3-tile b small { font-size: 16px; color: #8C8D8F; font-weight: 500; }
+    .ag3-sec { display: flex; flex-direction: column; gap: 4px; }
+    .ag3-sec > h4 { margin: 0; padding: 0 12px; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.32px; color: #262626; }
+    .ag3-sec > div { border: 1px solid #F4F4F5; border-radius: 12px; padding: 16px; }
+    .ag3-sec p { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #8C8D8F; }
+    .ag3-tl { display: flex; gap: 8px; }
+    .ag3-tl > i { display: flex; flex-direction: column; align-items: center; flex: none; }
+    .ag3-tl > i > b { width: 28px; height: 28px; border: 1px solid #E3E3E5; border-radius: 50%; display: grid; place-items: center; background: #fff; box-sizing: border-box; }
+    .ag3-tl > i > b svg { width: 16px; height: 16px; color: var(--c); } /* icon from Figma timeline (7846:515455) */
+    .ag3-tl > i::after { content: ''; flex: 1; border-left: 1px dashed #E3E3E5; }
+    .ag3-tl:last-child > i::after { display: none; }
+    .ag3-tl > div { padding: 2px 0 24px; display: flex; flex-direction: column; gap: 4px; }
+    .ag3-tl:last-child > div { padding-bottom: 0; }
+    .ag3-tl strong { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.32px; color: #262626; }
+    .ag3-tl span { font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #8C8D8F; }
     .ag-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
     .ag-title { font-size: 28px; font-weight: 400; line-height: 36px; letter-spacing: -0.56px; color: #262626; margin: 0; }
     .ag-sub { font-size: 12px; line-height: 16px; letter-spacing: 0; color: #8C8D8F; }
@@ -828,12 +991,12 @@
     .agx-bar { display: flex; gap: 2px; height: 12px; }
     .agx-bar > i { min-width: 4px; border-radius: 2px; }
     .agx-bar > i:first-child { border-radius: 6px 2px 2px 6px; } .agx-bar > i:last-child { border-radius: 2px 6px 6px 2px; }
-    .agx-legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .agx-legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
     .agx-legend > div { display: flex; flex-direction: column; gap: 4px; }
-    .agx-legend > div > span { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: #8C8D8F; }
+    .agx-legend > div > span { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; letter-spacing: -0.28px; color: #8C8D8F; } /* 14 label: user ask 4 Dec 2026 */
     .agx-legend > div > span i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
-    .agx-legend b { font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.32px; color: #262626; font-variant-numeric: tabular-nums; }
-    .agx-legend b .agx-c { font-size: 12px; color: #8C8D8F; letter-spacing: 0; }
+    .agx-legend b { font-weight: 500; font-size: 18px; line-height: 28px; letter-spacing: -0.36px; color: #262626; font-variant-numeric: tabular-nums; padding-left: 16px; white-space: nowrap; } /* starts under the label text (8px swatch + 8px gap) */
+    .agx-legend b .agx-c { font-size: 14px; color: #8C8D8F; letter-spacing: -0.28px; }
     @media (max-width: 1100px) { .agx { grid-template-columns: 1fr; } .agx-total { border-right: 0; border-bottom: 1px solid #EDEDED; } .agx-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .ag-wait { font-variant-numeric: tabular-nums; } .ag-wait.late { color: #262626; font-weight: 500; }
     .ag-red { color: #CC2828; } .ag-red-strong { color: #CC2828; font-weight: 500; }
@@ -1207,14 +1370,39 @@
     <div id="agents-home" style="display:none; flex-direction:column; max-width:1300px; margin:0 auto; width:100%; flex:1; min-height:0;">
       <div class="page-head"><h2>FuseAgents</h2></div>
       <div class="scroll-area" style="display:flex; flex-direction:column; flex:1; min-height:0; overflow-y:auto;">
-        <div class="ag-toolbar"><div class="tab-group" id="agh-tabs"></div></div>
+        <div class="ag-toolbar"><div class="tab-group" id="agh-tabs"></div><select class="ag-select" id="ag-opt" aria-label="Layout option"><option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option></select></div>
         <div class="agh-grid" id="agh-grid"></div>
       </div>
     </div>
 
     <!-- ---- FUSEAGENTS: RISK ANALYST (opened from its card on FuseAgents home, or #risk-analyst) ---- -->
     <div id="agents-view" style="display:none; max-width:1300px; margin:0 auto; width:100%; flex:1; min-height:0;">
+    <!-- Options 2 and 3: shared top (FuseAgents title bar + agent header, Figma "AI Staff" detail) -->
+     <div id="ag-top">
+       <div class="page-head"><h2>FuseAgents</h2></div>
+       <div class="ag3-head">
+         <div class="ag3-name">
+           <button class="ag3-back" id="ag3-back" aria-label="Back to FuseAgents"><img src="assets/ag3-left-arrow-24.svg" width="24" height="24" alt="" /></button>
+           <div><span class="ag3-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Risk Analyst</h3></div>
+         </div>
+         <div class="ag3-acts">
+           <button class="ag3-ibtn ag2-only" id="ag2-info" aria-label="About this agent" aria-controls="ag2-drawer" aria-expanded="false"><img src="assets/ag3-info-20.svg" width="20" height="20" alt="" /></button>
+           <button class="ag-btn" id="ag3-pause">Pause agent</button>
+           <button class="ag-btn primary" id="ag3-rules">Edit rules</button>
+           <button class="ag-btn primary ag2-only" id="ag3-run">Run agent</button>
+         </div>
+       </div>
+     </div>
      <div id="ag-main" class="scroll-area" style="display:flex; flex-direction:column; min-height:0; min-width:0; overflow-y:auto;">
+     <!-- Option 3: agent detail page (Figma "AI Staff" detail), Risk Analyst data -->
+     <div id="ag3" class="ag3-only">
+       <div class="ag3-body">
+         <div class="ag3-box">
+           <nav class="ag3-nav" id="ag3-nav" aria-label="Risk Analyst sections"></nav>
+           <div class="ag3-content" id="ag3-content"></div>
+         </div>
+       </div>
+     </div>
       <div class="ag-head" style="align-items:center;">
         <div style="display:flex; align-items:center; gap:12px; min-width:0;">
           <button class="agp-back" id="ag-back" aria-label="Back to FuseAgents"><img src="assets/icon-chevron-right-24.svg" width="24" height="24" alt="" style="transform:rotate(180deg);" /></button>
@@ -1223,18 +1411,27 @@
             <div class="ag-sub" id="ag-asof" style="font-size:16px; line-height:24px; letter-spacing:-0.32px;"></div>
           </div>
         </div>
-        <button class="ag-btn primary" id="ag-run">Run agent</button>
+        <div style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
+          <button class="ag-btn primary" id="ag-run">Run agent</button>
+        </div>
       </div>
+      <p class="ag2-intro ag2-only" id="ag2-intro"></p>
       <!-- Total exposure as an aged-debt bar: the one place on this page that carries colour -->
       <section class="agx">
         <div class="agx-total">
           <div style="display:flex; align-items:center; gap:4px;"><span class="agx-label">Total exposure</span><img class="info-icon" src="assets/icon-info-16.svg" width="16" height="16" alt="Due plus overdue on delivered invoices" tabindex="0" data-info="Due plus overdue on delivered invoices" /></div>
           <span class="agx-fig" id="ag-exp"></span>
           <span class="agx-label" id="ag-exp-od"></span>
+          <button class="ag2-link ag2-only" id="ag2-split" aria-expanded="false">See breakdown</button>
         </div>
         <div class="agx-age" id="ag-age"></div>
       </section>
-      <div style="display:flex; flex-direction:column; gap:16px;">
+      <!-- Option 2: owner view. Tabs show one thing at a time: inbox from the agent, work history by date, what the agent is and how it works -->
+      <div id="ag2" class="ag2-only" style="display:flex;">
+        <div class="tab-group" id="ag2-tabs"></div>
+        <div id="ag2-panel"></div>
+      </div>
+      <div class="ag1-only" style="display:flex; flex-direction:column; gap:16px;">
         <div class="ag-toolbar">
           <div class="tab-group" id="ag-state-tabs"></div>
         </div>
@@ -2962,7 +3159,7 @@ function getBorderInset(s) {
   return { width: w, color };
 }
 
-const LISSE_SKIP = '.action-btn, .dropdown-trigger, .dropdown-menu, .user-card, .nav-indicator, .nav-item, .nav-section, #sidebar, .pay-tooltip, .pt-swatch, #ci-bar-tooltip, #info-tooltip, #ag-dialog *, #ag-run-modal *, #agents-view button, #agents-home button, #agents-view input, #agents-view textarea, #agents-view summary, .tab-indicator, .agc-box, .sk, .ag-table, .agv-toggle *'; // FuseAgents: squircles on surfaces; controls keep native radius so focus rings/shadows aren't clipped
+const LISSE_SKIP = '#agents-view *, #agents-home *, #ag2-drawer, #ag2-drawer *, .action-btn, .dropdown-trigger, .dropdown-menu, .user-card, .nav-indicator, .nav-item, .nav-section, #sidebar, .pay-tooltip, .pt-swatch, #ci-bar-tooltip, #info-tooltip, #ag-dialog *, #ag-run-modal *, #agents-view button, #agents-home button, #agents-view input, #agents-view select, #agents-view textarea, #agents-view summary, .tab-indicator, .agc-box, .sk, .ag-table, .agv-toggle *, .agx-bar *, .agx-legend *, #agents-home select, .agt-pill, .agt-ico *'; // FuseAgents: squircles on surfaces; controls keep native radius so focus rings/shadows aren't clipped
 
 function applyLisse(el) {
   if (lisseMap.has(el)) return;
@@ -3005,6 +3202,10 @@ window.addEventListener('load', () => {
 </script>
 <!-- FuseAgents overlays -->
 <div id="ag-scrim" data-no-lisse></div>
+<aside id="ag2-drawer" role="dialog" aria-modal="true" aria-labelledby="ag2-drawer-title" data-no-lisse>
+  <div class="ag2-dhead"><h3 id="ag2-drawer-title">About this agent</h3><button class="ag2-dclose" id="ag2-dclose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="ag2-dbody" id="ag2-dbody"></div>
+</aside>
 <div id="ag-dialog" data-no-lisse role="dialog" aria-modal="true" aria-labelledby="agdlg-title">
   <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
     <img src="assets/icon-info-16.svg" width="32" height="32" alt="" />
@@ -3138,7 +3339,7 @@ function briefing(daysAgo = 0, withTotals = true) {
   });
   if (watch.length) p.push(`${watch.length} more to watch, nothing to do yet: ${watch.map(c => `${esc(c.name)} (${{ od31: '31–60 days overdue', slower: 'paying slower', limit80: `${pct(c.use)} of limit used`, override: 'order created while overdue', overLimit: 'close to its credit limit' }[c.triggers.find(k => !TRIG[k].review) || c.triggers[0]]})`).join(', ')}.`);
   if (withTotals) { const owed = sum(CUSTOMERS.map(c => c.owed)) + OTHERS.owed, od = sum(CUSTOMERS.map(c => c.overdue)) + OTHERS.overdue; p.push(`Total exposure is SR ${money(owed)}, of which SR ${money(od)} (${pct(od / owed)}) is overdue.`); }
-  return { html: p.map(x => `<p>${x}</p>`).join(''), review: review.length, watch: watch.length };
+  return { html: p.map(x => `<p>${x}</p>`).join(''), review: review.length, watch: watch.length, list: review };
 }
 
 // Customer profile: what they buy and how they pay, in plain words. Same slot rule as explain(): every figure from data.
@@ -3171,17 +3372,17 @@ console.assert(CUSTOMERS.every(c => profile(c).length > 0), 'profile self-check:
 let stateTab = 'attention', current = null, aboutOpen = false, showVars = false; // showVars: design-review toggle for section variations // About card stays closed until opened; kept open across re-renders
 
 let lastDuePct = null; // null = bar grows in next render
-const AGE = [['Not due yet', '#D4D4D8'], ['1–30 days', '#F2B66D'], ['31–60 days', '#E07509'], ['61+ days', '#CC2828']];
+const AGE = [['Due', '#D4D4D8'], ['1–30 days overdue', '#F2B66D'], ['31–60 days overdue', '#E07509'], ['61–90 days overdue', '#CC2828'], ['90+ days overdue', '#8A1C1C']];
 function renderCards() {
   const owed = sum(CUSTOMERS.map(c => c.owed)) + OTHERS.owed;           // total exposure = due + overdue
   const overdue = sum(CUSTOMERS.map(c => c.overdue)) + OTHERS.overdue;
   // ponytail: unlisted stable customers' overdue counted as 1–30 days (they trip no aging rule); real data splits them by age
-  const parts = [owed - overdue, sum(CUSTOMERS.map(c => c.b[1])) + OTHERS.overdue, sum(CUSTOMERS.map(c => c.b[2])), sum(CUSTOMERS.map(c => c.b[3] + c.b[4]))];
+  const parts = [owed - overdue, sum(CUSTOMERS.map(c => c.b[1])) + OTHERS.overdue, sum(CUSTOMERS.map(c => c.b[2])), sum(CUSTOMERS.map(c => c.b[3])), sum(CUSTOMERS.map(c => c.b[4]))];
   console.assert(Math.abs(sum(parts) - owed) < 0.01, 'aging buckets add up to exposure');
   document.getElementById('ag-exp').innerHTML = sr(owed, 'cents');
   document.getElementById('ag-exp-od').innerHTML = `SR ${money(overdue)} overdue · ${pct(overdue / owed)}`;
-  document.getElementById('ag-age').innerHTML = `<div class="agx-bar">${parts.map((v, i) => `<i style="flex-grow:${v}; background:${AGE[i][1]};"></i>`).join('')}</div>
-    <div class="agx-legend">${parts.map((v, i) => `<div><span><i style="background:${AGE[i][1]};"></i>${AGE[i][0]}</span><b>${sr(v, 'agx-c')}</b></div>`).join('')}</div>`;
+  document.getElementById('ag-age').innerHTML = `<div class="agx-legend">${parts.map((v, i) => `<div><span><i style="background:${AGE[i][1]};"></i>${AGE[i][0]}</span><b>${sr(v, 'agx-c')}</b></div>`).join('')}</div>
+    <div class="agx-bar">${parts.map((v, i) => v ? `<i style="flex-grow:${v}; background:${AGE[i][1]};"></i>` : '').join('')}</div>`; // legend on top, bar below; empty buckets get no sliver
   if (lastDuePct === null) document.querySelector('#ag-age .agx-bar').animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
   lastDuePct = overdue;
   document.getElementById('ag-asof').textContent = ASOF_NOW;
@@ -3253,6 +3454,7 @@ function renderTable() {
       <span><div class="${urgent ? 'ag-red-strong' : ''}" style="font-variant-numeric:tabular-nums;">${sr(c.overdue).replace('SR ', '')}</div><div class="ag-sub">${age ? `Oldest ${age} days` : 'Nothing overdue'}</div></span>
       <span class="ag-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>`; }).join('') : `<div class="ag-empty">${urgent ? 'Nothing needs your attention right now' : `No ${stateTab} findings`}</div>`;
+  renderOpt2();
 }
 document.getElementById('ag-rows').addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
@@ -3279,6 +3481,7 @@ function openDetail(c) {
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:16px; flex-shrink:0;">
+      <label class="agv-toggle"><button type="button" role="switch" id="agv-switch" aria-checked="${showVars}"><i></i></button>Variations</label>
       ${open ? `<div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
         <div style="display:flex; gap:12px;">
           <button class="ag-btn" id="agd-dismiss">Dismiss</button>
@@ -3452,7 +3655,7 @@ function openDetail(c) {
   document.getElementById('ag-detail').classList.toggle('show-vars', showVars);
   if (!wasOpen) { document.getElementById('ag-main').scrollTop = 0; document.getElementById('agp-back').focus({ preventScroll: true }); }
   document.getElementById('agp-back').onclick = backToList;
-  if (document.getElementById('agv-switch')) document.getElementById('agv-switch').onclick = e => { showVars = !showVars; e.currentTarget.setAttribute('aria-checked', showVars); document.getElementById('ag-detail').classList.toggle('show-vars', showVars); };
+  document.getElementById('agv-switch').onclick = e => { showVars = !showVars; e.currentTarget.setAttribute('aria-checked', showVars); document.getElementById('ag-detail').classList.toggle('show-vars', showVars); };
   const about = document.getElementById('agd-about'); if (about) about.ontoggle = () => { aboutOpen = about.open; };
   document.querySelectorAll('#ag-detail [name=agv3]').forEach(r => r.onchange = () => { document.getElementById('agv3-go').dataset.go = r.value; });
   document.querySelectorAll('#ag-detail [data-go]').forEach(b => b.onclick = () => { const a = b.dataset.go; logEvent(`You chose “${a}” for ${c.name}`); toast(`Opens ${c.name}'s ${OPENS[a]} in Fuse360`); });
@@ -3531,6 +3734,7 @@ function restoreData() {
 }
 const TICK = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.5L5.75 10L11 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let run = null; // { step, timer, finished }
+const HIST = []; // Option 2 work history: { ago, time, kind } one per finished run
 
 function runFoot() {
   const foot = document.getElementById('agr-foot');
@@ -3542,7 +3746,7 @@ function runFoot() {
 }
 function showRun() { document.getElementById('ag-run-modal').classList.add('open'); const sc = document.getElementById('ag-scrim'); sc.classList.add('open'); sc.style.zIndex = 350; }
 function hideRun() { document.getElementById('ag-run-modal').classList.remove('open'); const sc = document.getElementById('ag-scrim'); sc.classList.remove('open'); sc.style.zIndex = ''; }
-function runButton() { const b = document.getElementById('ag-run'), firstGoing = run && run.first && !run.finished; b.disabled = !!firstGoing; b.textContent = firstGoing ? 'Running…' : run && !run.finished ? 'View progress' : 'Run agent'; }
+function runButton() { const firstGoing = run && run.first && !run.finished; ['ag-run', 'ag3-run'].forEach(id => { const b = document.getElementById(id); b.disabled = !!firstGoing; b.textContent = firstGoing ? 'Running…' : run && !run.finished ? 'View progress' : 'Run agent'; }); }
 
 function startRun(first = false) {
   clearTimeout(run && run.timer);
@@ -3573,6 +3777,7 @@ function finishRun() {
   run.finished = true;
   const t = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Indian/Mahe' });
   ASOF_NOW = `Data as of 2 Dec 2026, ${t} · Runs nightly at 02:00`;
+  HIST.push({ ago: 0, time: t, kind: run.first ? 'First check' : 'Run by you' });
   document.getElementById('agr-title').textContent = 'Risk Analyst finished';
   document.getElementById('agr-sub').textContent = `Finished at ${t} · ${run.changed} findings updated`;
   const steps = [...document.querySelectorAll('#agr-steps .agr-step')].map(li => `<li class="done"><i></i>${li.querySelector('.agr-detail').textContent}</li>`).join('');
@@ -3643,7 +3848,7 @@ function firstCheck() { // empty Risk Analyst page with skeletons; steps tick in
   document.getElementById('ag-asof').textContent = 'First check running · Runs nightly at 02:00';
   document.getElementById('ag-exp').innerHTML = '<i class="sk" style="width:200px; height:24px; margin:4px 0;"></i>';
   document.getElementById('ag-exp-od').innerHTML = sk('160px');
-  document.getElementById('ag-age').innerHTML = `<i class="sk" style="height:12px;"></i><div class="agx-legend">${sk('80%').repeat(1)}${sk('80%')}${sk('80%')}${sk('80%')}</div>`;
+  document.getElementById('ag-age').innerHTML = `<div class="agx-legend">${sk('80%').repeat(5)}</div><i class="sk" style="height:12px;"></i>`;
   lastDuePct = null; // aged bar grows in when the numbers arrive
   tabs('ag-state-tabs', [['attention', 'Needs your attention'], ['watch', 'Watch'], ['done', 'Done'], ['dismissed', 'Dismissed']], 'attention', () => {});
   document.querySelectorAll('#ag-state-tabs .tab-btn').forEach(b => b.disabled = !b.classList.contains('active'));
@@ -3652,6 +3857,7 @@ function firstCheck() { // empty Risk Analyst page with skeletons; steps tick in
   logAgent('<b>Hi, I’m your Risk Analyst.</b> I’m running my first check of your customers now. Nothing in Fuse360 is changed. From tomorrow I’ll check every night at 02:00.');
   stateTab = 'attention';
   startRun(true);
+  renderOpt2();
 }
 let homeTab = 'active', freshAgent = null;
 window.renderAgentsHome = function () {
@@ -3664,7 +3870,10 @@ window.renderAgentsHome = function () {
     const n = CUSTOMERS.filter(c => c.state === 'open' && c.cat === 'review').length;
     return `<b class="${n ? 'ag-red' : ''}">${n ? `${n} need${n === 1 ? 's' : ''} your attention` : 'Nothing needs you'}</b>Last run ${ASOF_NOW.match(/as of (.*?) ·/)[1]}`;
   };
-  document.getElementById('agh-grid').innerHTML = list.length ? list.map(a => `
+  const grid = document.getElementById('agh-grid');
+  grid.classList.toggle('table', localStorage.getItem('f360-ra-opt') === '3');
+  if (grid.classList.contains('table') && list.length) { renderHomeTable(list); freshAgent = null; return; }
+  grid.innerHTML = list.length ? list.map(a => `
     <div class="agh-card${a.id === freshAgent ? ' fresh' : ''}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a.icon}</svg>
       <h3>${a.name}</h3><p>${a.desc}</p>
@@ -3679,6 +3888,21 @@ window.renderAgentsHome = function () {
   const browse = document.getElementById('agh-browse'); if (browse) browse.onclick = () => { homeTab = 'available'; renderAgentsHome(); };
   freshAgent = null;
 };
+const ROLE = { risk: 'Credit risk review', collect: 'Payment reminders', stock: 'Stock levels', crates: 'Crate returns', trips: 'Delivery trips', brief: 'Daily summary' };
+function renderHomeTable(list) { // Option 3: agents as a table
+  const ico = a => `<span class="agt-ico"><i><img src="assets/ai-staff-16.svg" width="16" height="16" alt="" /></i><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a.icon}</svg></i></span>`; // Figma 7846:514317: AI staff badge + agent's own icon
+  const staff = a => `<div class="agt-staff">${ico(a)}<div><b>${a.name}</b><span>${ROLE[a.id]}</span></div></div>`;
+  const two = (t, sub) => `<div><b>${t}</b><span>${sub}</span></div>`;
+  const row = a => {
+    if (!a.active) return `<div class="agt-row${a.id === freshAgent ? ' fresh' : ''}">${staff(a)}<p>${a.desc}</p><button class="ag-btn primary" data-agent="${a.id}" aria-label="Activate ${a.name}">Activate</button></div>`;
+    if (a.id !== 'risk') return `<div class="agt-row${a.id === freshAgent ? ' fresh' : ''}">${staff(a)}<span class="agt-pill">Starting</span>${two('Tonight, 02:00', 'First run')}${two('Nothing yet', 'First run tonight')}<span class="agt-none">None</span><button class="agt-link" data-agent="${a.id}">View details</button></div>`;
+    const first = run && run.first && !run.finished, at = (ASOF_NOW.match(/, (\d\d:\d\d)/) || [])[1];
+    const n = CUSTOMERS.filter(c => c.state === 'open' && c.cat === 'review').length, w = CUSTOMERS.filter(c => c.state === 'open' && c.cat === 'watch').length;
+    return `<div class="agt-row">${staff(a)}<span class="agt-pill ${first ? 'amber' : paused ? '' : 'green'}">${first ? 'Checking' : paused ? 'Paused' : 'Working'}</span>${two(first ? 'Today, now' : `Today, ${at}`, paused ? 'Paused' : 'Tomorrow, 02:00')}${first ? two('First check running', 'Started just now') : two(`${CUSTOMERS.length + OTHERS.count} customers checked`, `${n} need you · ${w} to watch`)}${n && !first ? `<span class="agt-pill red">${n} customer${n === 1 ? '' : 's'}</span>` : '<span class="agt-none">None</span>'}<button class="agt-link" data-agent="${a.id}">View details</button></div>`;
+  };
+  const head = homeTab === 'active' ? ['Staff', 'Status', 'Schedule', 'Today’s work', 'Attention', ''] : ['Staff', 'What it does', ''];
+  document.getElementById('agh-grid').innerHTML = `<div class="agt ${homeTab}"><div class="agt-head">${head.map(h => `<span>${h}</span>`).join('')}</div>${list.map(row).join('')}</div>`;
+}
 document.getElementById('agh-grid').onclick = e => {
   const b = e.target.closest('[data-agent]'); if (!b) return;
   const a = AGENTS.find(x => x.id === b.dataset.agent);
@@ -3689,6 +3913,7 @@ document.getElementById('agh-grid').onclick = e => {
 // Past scheduled nightly runs. ponytail: static history, mock only
 const NIGHTLY = [['30 Nov, 02:00', '02:03', 2, 39], ['1 Dec, 02:00', '02:04', 1, 44], ['Today, 02:00', '02:04', 0, 41]]; // [when, finished, daysAgo, numbers checked]
 if (!FIRST) NIGHTLY.forEach(([when, end, ago, nums]) => {
+  HIST.push({ ago, time: end, kind: 'Scheduled' });
   const br = briefing(ago, ago === 0);
   const steps = [`Aging, payment speed and credit use calculated for ${CUSTOMERS.length + OTHERS.count} customers`, 'Review and Watch rules applied to every customer',
     `${br.review} in Review, ${br.watch} to watch`, `${br.review + br.watch} names replaced with codes before writing`,
@@ -3697,7 +3922,188 @@ if (!FIRST) NIGHTLY.forEach(([when, end, ago, nums]) => {
   if (ago) return logAgent(`<p style="margin:0;">Nightly run finished at ${end} · ${br.review} needed your attention, ${br.watch} to watch</p><details><summary>Show report</summary>${br.html}${stepsList}</details>`, `${when} · Scheduled`); // older runs fold to one line
   logAgent(`<p class="ag-sub">Nightly run finished at ${end}</p>${br.html}<details><summary>Show ${steps.length} steps</summary><ol class="agc-steps">${steps.map(t => `<li class="done"><i></i>${t}</li>`).join('')}</ol></details>`, `${when} · Scheduled`);
 });
-document.getElementById('ag-run').onclick = () => run && !run.finished ? showRun() : startRun();
+// ===== Option 2: owner view (review 4 Dec 2026). One number up top, then one thing at a time:
+// inbox of notes from the agent, work history by date, and what the agent does / how / when / for whom.
+// ponytail: reuses Option 1's data, rules, detail page, dismiss dialog and run modal; only the list view differs
+const SCHED = { freq: 'Every day', time: '02:00' };
+const TEAM = [['Rohan Pillay', 'Owner', true], ['Priya Nair', 'Admin', true], ['Marc Hoareau', 'Team member', false], ['Anita Payet', 'Team member', false]];
+const SHIELD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AGENTS[0].icon}</svg>`;
+const IC = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const HOW = [ // [title, detail, icon paths]
+  ['Read your data', 'Invoices, payments and credit limits in Fuse360.', '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'],
+  ['Check every customer', 'Fixed rules: cheque returned, overdue 31 or 61+ days, paying slower, close to or over their limit.', '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>'],
+  ['Compare with last check', 'You only hear about what is new or worse.', '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>'],
+  ['Write you a note', 'One short note per customer with one suggested next step. Every number is checked against your data.', '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>'],
+  ['You decide', 'I never change anything in Fuse360.', '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>']];
+const dayName = ago => new Date(2026, 11, 2 - ago).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const lcf = a => a[0].toLowerCase() + a.slice(1);
+let ag2Tab = 'inbox';
+function runFacts(h) { // one run's steps + counts of data gone through (Option 2 + Option 3 work history)
+  const br = briefing(h.ago), n = CUSTOMERS.length + OTHERS.count, od = CUSTOMERS.filter(c => c.overdue > 0).length + 9; // ponytail: +9 stable customers with small overdue (mock)
+  const exp = sum(CUSTOMERS.map(c => c.owed)) + OTHERS.owed, odv = sum(CUSTOMERS.map(c => c.overdue)) + OTHERS.overdue;
+  const steps = [`Loaded invoices, payments and limits for ${n} customers`, 'Applied the review and watch rules', `${br.review} need${br.review === 1 ? 's' : ''} your attention, ${br.watch} to watch`, 'Checked every number against your data', 'Check complete'];
+  return { br, steps: `<ul class="ag3-steps">${steps.map(s => `<li><span><img src="assets/ag3-tick-16.svg" width="10" height="10" alt="" /></span>${s}</li>`).join('')}</ul>`,
+    counts: [['Customers checked', n], ['Customers with overdue invoices', od], ['Customers needing attention', br.review], ['Customers to watch', br.watch], ['Total exposure', cents(exp)], ['Overdue', cents(odv)]].map(([k, v]) => `<div class="ag3-kv"><span>${k}</span><b>${v}</b></div>`).join('') };
+}
+function noteStatus(c) { const w = c.waiting || 0; return w >= 2 ? `has been waiting ${w} days<span class="late">${w >= 3 ? ', no action yet' : ''}</span>` : w === 1 ? 'was flagged yesterday and is still open' : c.fresh === 'worse' ? 'got worse today' : c.prev === 'watch' ? 'moved up from Watch today' : 'is new today'; }
+// Needs your attention: 3 card layouts to compare (user ask 4 Dec 2026), 1st/2nd/3rd card each a variation. ponytail: pick one, delete the rest
+const cardActs = (c, more = '') => `<div class="ag2-acts">${OPENS[c.action] ? `<button class="ag-btn primary" data-go="${c.code}">${c.action}</button>` : ''}<button class="ag-btn" data-done="${c.code}">Mark as done</button><button class="ag-btn" data-dismiss="${c.code}">Dismiss</button>${more}<button class="ag2-link" data-open="${c.code}">See details</button></div>`;
+function variantCard(c, time, v) {
+  const head = `<div class="agv-top">${stamp(time, c)}<span>Variation ${v}</span></div>`, next = `${(c.waiting || 0) >= 3 ? 'Please act today' : 'Suggested next step'}: ${lcf(c.action)}`;
+  if (v === 1) return `<div class="ag2-msg">${head}<p class="ag2-text"><b>${esc(c.name)}</b> ${noteStatus(c)}</p>
+      <div class="agv-stats">${[['Overdue 61+ days', cents(c.b[3] + c.b[4])], ['Overdue 31–60 days', cents(c.b[2])], ['Pays late by', `${c.speed[0]} days`, c.speed[0] > c.speed[1] ? `up from ${c.speed[1]}` : '']].map(([k, val, sub]) => `<div><span>${k}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ''}</div>`).join('')}</div>
+      <div class="agv-rec"><span>${next}</span>${cardActs(c)}</div></div>`;
+  if (v === 2) { const pctUsed = Math.round(c.exposure / c.limit * 100);
+    return `<div class="ag2-msg">${head}<p class="ag2-text"><b>${esc(c.name)}</b> ${noteStatus(c)}</p>
+      <div class="agv-meter"><div><span>Credit used</span><b class="${pctUsed > 100 ? 'over' : ''}">${pctUsed}%</b></div><i><b style="width:${Math.min(pctUsed, 100)}%;" class="${pctUsed > 100 ? 'over' : ''}"></b></i><div><small>${cents(c.exposure)} of ${cents(c.limit)} limit</small><small>Last order ${c.lastOrder} days ago</small></div></div>
+      <p class="ag2-text">${next}.</p>${cardActs(c)}</div>`; }
+  return `<div class="ag2-msg agv-row">${head}<div class="agv-line"><div><b>${esc(c.name)}</b><span>${c.triggers.map(k => TRIG[k].label).join(' · ')}</span></div><b><span>${cents(c.overdue)}</span><small>overdue</small></b></div>
+      <details class="agv-why"><summary>Why this needs you</summary><p class="ag2-text">${explain(c)} ${next}.</p></details>${cardActs(c)}</div>`;
+}
+function note(c) {
+  const w = c.waiting || 0;
+  const status = noteStatus(c);
+  return `<p><b>${esc(c.name)}</b> ${status}.</p><p>${explain(c)}</p><p>${w >= 3 ? 'Please act today' : 'Suggested next step'}: ${lcf(c.action)}.</p>`;
+}
+function stamp(time, c) { // Option 2 card header; c → dot + its oldest overdue bucket
+  const i = c ? Math.max(0, ...c.b.map((v, k) => v > 0 ? k : 0)) : -1;
+  return `<div class="ag2-stamp">${c ? `<i style="background:${AGE[i][1]};"></i>${i ? AGE[i][0] : 'Not overdue'} · ` : ''}${time}</div>`;
+}
+function from(time) { return `<div class="ag2-from">${SHIELD}<b>Risk Analyst</b><span class="ag-sub">${time}</span></div>`; }
+function renderOpt2() {
+  renderOpt3();
+  if (!document.getElementById('agents-view').classList.contains('opt2')) return; // tabs() waits for layout; skip while hidden
+  const first = run && run.first && !run.finished, N = CUSTOMERS.length + OTHERS.count, at = (ASOF_NOW.match(/, (\d\d:\d\d)/) || [])[1];
+  const review = openFindings().filter(c => c.cat === 'review').sort((a, b) => (b.waiting || 0) - (a.waiting || 0) || b.od61 - a.od61);
+  const watch = openFindings().filter(c => c.cat === 'watch');
+  document.getElementById('ag2-intro').innerHTML = first ? `<b>I’m running my first check of your ${N} customers.</b> Nothing in Fuse360 is changed.`
+    : `<b>Today at ${at} I checked ${N} customers.</b> ${review.length ? `${review.length} need${review.length === 1 ? 's' : ''} you` : 'Nobody needs you'}, ${watch.length} to watch. I check ${SCHED.freq.toLowerCase()} at ${SCHED.time}.`;
+  document.getElementById('ag2-split').hidden = first;
+  if (ag2Tab === 'about') ag2Tab = 'inbox';
+  tabs('ag2-tabs', [['inbox', 'Needs your attention'], ['history', 'Work history']], ag2Tab, k => { ag2Tab = k; renderOpt2(); });
+  const el = document.getElementById('ag2-panel');
+  if (ag2Tab === 'inbox') el.innerHTML = `<div class="ag2-list">${first ? [0, 1].map(() => `<div class="ag2-msg">${stamp('Working…')}<i class="sk" style="width:90%"></i><i class="sk" style="width:60%"></i></div>`).join('')
+    : review.map(c => `<div class="ag2-msg">${stamp(`Today, ${at}`, c)}<div class="ag2-text">${note(c)}</div>
+        <div class="ag2-acts">${OPENS[c.action] ? `<button class="ag-btn primary" data-go="${c.code}">${c.action}</button>` : ''}<button class="ag-btn" data-done="${c.code}">Mark as done</button><button class="ag-btn" data-dismiss="${c.code}">Dismiss</button><button class="ag2-link" data-open="${c.code}">See details</button></div></div>`).join('')
+      + (review.length ? '' : `<div class="ag2-msg">${stamp(`Today, ${at}`)}<p class="ag2-text">You’re all caught up. I’ll check again ${SCHED.freq === 'Every day' ? 'tonight' : 'on my next run'} at ${SCHED.time}.</p></div>`)
+      + (watch.length ? `<div class="ag2-msg">${stamp(`Today, ${at}`)}<p class="ag2-text">${watch.length} more to watch, nothing to do yet: ${watch.map(c => `<button class="ag2-link" style="margin:0; display:inline;" data-open="${c.code}">${esc(c.name)}</button> (${lcf(TRIG[c.triggers[0]].label)})`).join(', ')}.</p></div>` : '')}</div>`;
+  if (ag2Tab === 'history') el.innerHTML = `<div class="ag2-list">${HIST.length ? [...HIST].reverse().map(h => { const { br, steps, counts } = runFacts(h);
+      return `<details class="ag2-msg ag2-day"><summary><div><div class="ag2-text"><b style="font-weight:500;">${dayName(h.ago)}</b> <span class="ag-sub">${h.kind} · ${h.time}</span></div><div class="ag2-text" style="color:#5C5D60;">${br.review} needed you · ${br.watch} to watch</div></div><span class="ag2-link">View steps</span></summary>
+        ${steps}${br.list.length ? `<div class="ag3-card"><h4>Needed your attention</h4>${br.list.map(c => `<div class="ag3-kv"><span><button class="ag2-link" style="margin:0;" data-open="${c.code}">${esc(c.name)}</button> · ${lcf(TRIG[c.triggers[0]].label)}</span><b>${cents(c.overdue)}</b></div>`).join('')}</div>` : ''}<div class="ag3-card">${counts}</div></details>`; }).join('')
+    : `<div class="ag2-msg"><p class="ag2-text">My first report will show up here when the check finishes.</p></div>`}</div>`;
+  if (document.getElementById('ag2-drawer').classList.contains('open')) renderAbout();
+}
+function renderAbout() {
+  document.getElementById('ag2-dbody').innerHTML = `<div class="ag2-list">
+    <section class="ag2-sec"><h3>What I do</h3><div class="ag2-msg"><p class="ag2-text">${AGENTS[0].desc} I only read your data and tell you who needs you.</p></div></section>
+    <section class="ag2-sec"><h3>How I work</h3><div class="ag2-msg"><ol class="ag2-steps">${HOW.map(([t, d, i]) => `<li><span>${IC(i)}</span><div><strong>${t}</strong><p>${d}</p></div></li>`).join('')}</ol></div></section>
+    <section class="ag2-sec"><h3>When I check</h3><div class="ag2-msg"><div class="ag2-row"><select class="ag-select" id="ag2-freq" aria-label="How often">${['Every day', 'Every 2 days', 'Every 3 days', 'Once a week'].map(f => `<option${f === SCHED.freq ? ' selected' : ''}>${f}</option>`).join('')}</select><span class="ag2-text">at</span><input type="time" class="ag-select" id="ag2-time" value="${SCHED.time}" aria-label="Time" /></div></div></section>
+    <section class="ag2-sec"><h3>Who I report to</h3><div class="ag2-msg"><p class="ag2-text" style="color:#5C5D60;">They see my notes and get a short summary after each check.</p>${TEAM.map(([n, role, on], i) => `<label class="ag2-check"><input type="checkbox" data-team="${i}"${on ? ' checked' : ''}${role === 'Owner' ? ' disabled' : ''} /><span>${n} <span style="color:#8C8D8F;">(${n.split(' ')[0].toLowerCase()}@galaxyelectronics.sc)</span></span><span class="ag-sub">${role}</span></label>`).join('')}</div></section></div>`;
+}
+function openAbout() { renderAbout(); document.getElementById('ag2-drawer').classList.add('open'); document.getElementById('ag-scrim').classList.add('open'); document.getElementById('ag2-info').setAttribute('aria-expanded', 'true'); document.getElementById('ag2-dclose').focus(); }
+function closeAbout() { document.getElementById('ag2-drawer').classList.remove('open'); document.getElementById('ag-scrim').classList.remove('open'); const b = document.getElementById('ag2-info'); b.setAttribute('aria-expanded', 'false'); b.focus(); }
+const ag2AboutOpen = () => document.getElementById('ag2-drawer').classList.contains('open');
+document.getElementById('ag2-info').onclick = openAbout;
+document.getElementById('ag2-dclose').onclick = closeAbout;
+document.getElementById('ag-scrim').addEventListener('click', () => ag2AboutOpen() && closeAbout());
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ag2AboutOpen()) { e.stopImmediatePropagation(); closeAbout(); } }, true);
+document.getElementById('ag2-panel').addEventListener('click', e => {
+  const b = e.target.closest('[data-go],[data-done],[data-dismiss],[data-open]'); if (!b) return;
+  const c = CUSTOMERS.find(x => x.code === (b.dataset.go || b.dataset.done || b.dataset.dismiss || b.dataset.open)); current = c;
+  if (b.dataset.go) { logEvent(`You chose “${c.action}” for ${c.name}`); return toast(`Opens ${c.name}'s ${OPENS[c.action]} in Fuse360`); }
+  if (b.dataset.done) return close('done');
+  if (b.dataset.dismiss) return openDialog();
+  openDetail(c);
+});
+['ag2-panel', 'ag2-dbody'].forEach(id => document.getElementById(id).addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'ag2-freq' || t.id === 'ag2-time') { SCHED[t.id === 'ag2-freq' ? 'freq' : 'time'] = t.value; document.getElementById('ag2-intro').innerHTML = document.getElementById('ag2-intro').innerHTML.replace(/I check .*$/, `I check ${SCHED.freq.toLowerCase()} at ${SCHED.time}.`); return toast(`Schedule saved: ${SCHED.freq.toLowerCase()} at ${SCHED.time}`); }
+  if (t.dataset.team) { TEAM[t.dataset.team][2] = t.checked; toast(`${TEAM[t.dataset.team][0]} ${t.checked ? 'will' : 'won’t'} get Risk Analyst reports`); }
+}));
+document.getElementById('ag2-split').onclick = e => {
+  const v = document.getElementById('agents-view'), on = v.classList.toggle('split');
+  e.currentTarget.setAttribute('aria-expanded', on); e.currentTarget.textContent = on ? 'Hide breakdown' : 'See breakdown';
+  if (on) { lastDuePct = null; renderCards(); } // bar wipes in when shown
+};
+// ===== Option 3: agent detail page with a left nav (Figma "AI Staff" detail, made for the Risk Analyst).
+// ponytail: same data, rules, detail page and dismiss dialog as Options 1 and 2; only the layout differs
+const SECTIONS = [['attention', 'Needs your attention'], ['history', 'Work history'], ['value', 'Value added'], ['about', 'About this agent']];
+// ponytail: mock value figures per period; real ones come from run history and payments after each flag
+const VALUE = {
+  overall: { checked: 2116, flagged: 38, caught: [412860, 75], paid: [268400, 50], time: [46, 30] },
+  today:   { checked: 46, flagged: 3, caught: [49850, 50], paid: [3800, 0], time: [1, 5] },
+  week:    { checked: 230, flagged: 6, caught: [86210, 25], paid: [31450, 0], time: [5, 25] },
+  month:   { checked: 920, flagged: 14, caught: [168940, 75], paid: [102300, 50], time: [21, 40] },
+};
+const TL_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0.52 2.08)"><path d="M10.9109 9.56678C11.3345 9.00367 11.8253 8.49433 12.3723 8.05004C12.4438 7.99171 12.5333 7.95991 12.6256 7.96003M12.6256 7.96003C12.7181 7.95975 12.8079 7.99156 12.8796 8.05004C13.4261 8.49441 13.9164 9.00375 14.3397 9.56678M12.6256 7.96003V11.9602M13.8277 3.13313L10.1555 5.46991L10.1435 5.47753C9.11343 6.13249 8.59659 6.46112 8.04138 6.58863C7.54827 6.70239 7.03574 6.70239 6.54264 6.58863C5.98743 6.46112 5.47059 6.13249 4.44053 5.47754L4.42853 5.46991L0.756345 3.13313M13.8277 3.13313C13.7821 2.89428 13.704 2.66279 13.5957 2.44509C13.2761 1.81788 12.7661 1.30794 12.1389 0.988352C11.4255 0.625 10.4922 0.625 8.62541 0.625H5.95861C4.09185 0.625 3.15847 0.625 2.4451 0.988352C1.81789 1.30794 1.30795 1.81788 0.988357 2.44509C0.880013 2.66279 0.801953 2.89428 0.756345 3.13313M13.8277 3.13313C13.947 3.71382 13.9577 4.47319 13.959 5.60192M0.756345 3.13313C0.625006 3.77316 0.625006 4.6292 0.625006 5.9586C0.625006 7.82536 0.625006 8.75874 0.988357 9.47211C1.30795 10.0993 1.81789 10.6093 2.4451 10.9288C3.15847 11.2922 4.09185 11.2922 5.95861 11.2922H8.87808"/></g></svg>';
+const RULES = [ // [when, what I do, colour] strongest last, same order of severity as TRIG
+  ['Every night at 02:00', 'Reads invoices, payments and credit limits for every customer', '#262626'],
+  ['Over 80% of credit limit', 'Adds the customer to the watch list', '#262626'],
+  ['31–60 days overdue or paying slower', 'Adds to the watch list and suggests a call or statement', '#E07509'],
+  ['Ordered while overdue', 'Adds to the watch list and suggests reviewing the limit', '#E07509'],
+  ['61+ days overdue or over the limit', 'Moves to needs your attention and suggests holding new credit', '#E72D2D'],
+  ['Cheque returned', 'Moves to needs your attention and suggests payment before delivery', '#E72D2D'],
+];
+let ag3Sec = 'attention', ag3Period = 'overall', paused = false;
+const cents = n => { const [w, d] = money(n).split('.'); return `SR ${w}.<small>${d}</small>`; };
+function renderOpt3() {
+  if (!document.getElementById('agents-view').classList.contains('opt3')) return;
+  const review = openFindings().filter(c => c.cat === 'review').sort((a, b) => (b.waiting || 0) - (a.waiting || 0) || b.od61 - a.od61);
+  document.getElementById('ag3-nav').innerHTML = SECTIONS.map(([k, l]) => `<button data-sec="${k}" aria-current="${k === ag3Sec}"><span>${l}</span>${k === 'attention' && review.length ? `<span class="ag3-count">${review.length}</span>` : ''}<img src="assets/ag3-caret.svg" width="17" height="10" alt="" /></button>`).join('');
+  const el = document.getElementById('ag3-content');
+  if (ag3Sec === 'attention') { // same agent notes as Option 2's inbox
+    const at = (ASOF_NOW.match(/, (\d\d:\d\d)/) || [])[1], watch = openFindings().filter(c => c.cat === 'watch');
+    // date separators like Work history: each note sits under the run that flagged it (waiting days ago), newest first
+    const run_ = ago => HIST.find(h => h.ago === ago) || { time: at, kind: 'Scheduled' };
+    const sep = ago => `<div class="ag3-date">${new Date(2026, 11, 2 - ago).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}<i></i>${run_(ago).time} · ${run_(ago).kind}</div>`;
+    const when = ago => `${ago ? dayLabel(-ago) : 'Today'}, ${run_(ago).time}`;
+    const card = c => `<div class="ag2-msg">${from(when(c.waiting || 0))}<div class="ag2-text">${note(c)}</div>
+        <div class="ag2-acts">${OPENS[c.action] ? `<button class="ag-btn primary" data-go="${c.code}">${SHORT[c.action] || c.action}</button>` : ''}<button class="ag-btn" data-done="${c.code}">Mark as done</button><button class="ag-btn" data-dismiss="${c.code}">Dismiss</button><button class="ag2-link" data-open="${c.code}">See details</button></div></div>`;
+    const days = [...new Set([0, ...review.map(c => c.waiting || 0)])].sort((x, y) => x - y);
+    el.innerHTML = `<div class="ag3-col">${days.map(d => {
+      const mine = review.filter(c => (c.waiting || 0) === d);
+      const extra = d ? '' : (review.length ? '' : `<div class="ag2-msg">${from(when(0))}<p class="ag2-text">You’re all caught up. I’ll check again tonight at 02:00.</p></div>`)
+        + (watch.length ? `<div class="ag2-msg">${from(when(0))}<p class="ag2-text">${watch.length} more to watch, nothing to do yet: ${watch.map(c => `<button class="ag2-link" style="margin:0; display:inline;" data-open="${c.code}">${esc(c.name)}</button> (${lcf(TRIG[c.triggers[0]].label)})`).join(', ')}.</p></div>` : '');
+      return mine.length || extra ? sep(d) + mine.map(card).join('') + extra : '';
+    }).join('')}</div>`; }
+  if (ag3Sec === 'history') el.innerHTML = HIST.length ? [...HIST].reverse().map(h => {
+      const { steps, counts } = runFacts(h);
+      return `<div class="ag3-col"><div class="ag3-date">${new Date(2026, 11, 2 - h.ago).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}<i></i>${h.time} · ${h.kind}</div>
+        <div class="ag3-card"><h4>Tasks</h4>${steps}</div>
+        <div class="ag3-card">${counts}</div></div>`; }).join('')
+    : '<div class="ag3-col"><div class="ag3-card"><p class="ag3-t" style="white-space:normal;">My first report will show up here when the check finishes.</p></div></div>';
+  if (ag3Sec === 'value') { const v = VALUE[ag3Period];
+    el.innerHTML = `<div class="ag3-col"><div class="tab-group" id="ag3-period"></div><div class="ag3-tiles">
+      <div class="ag3-tile"><span>Customers checked</span><b>${v.checked.toLocaleString('en-US')}</b></div>
+      <div class="ag3-tile"><span>Risks flagged early</span><b>${v.flagged}</b></div>
+      <div class="ag3-tile"><span>Overdue caught</span><b>${cents(v.caught[0] + v.caught[1] / 100)}</b></div>
+      <div class="ag3-tile"><span>Paid after a flag</span><b>${cents(v.paid[0] + v.paid[1] / 100)}</b></div>
+      <div class="ag3-tile"><span>Time saved on credit checks</span><b>${v.time[0]}<small>hr</small> ${v.time[1]}<small>min</small></b></div></div></div>`;
+    tabs('ag3-period', [['overall', 'Overall'], ['today', 'Today'], ['week', 'This week'], ['month', 'This month']], ag3Period, k => { ag3Period = k; renderOpt3(); }); }
+  if (ag3Sec === 'about') el.innerHTML = `<div class="ag3-col" style="gap:24px;">
+      <section class="ag3-sec"><h4>What this agent does</h4><div><p>The Risk Analyst checks every customer’s invoices, payments and credit limit each night. It spots customers likely to pay late or go over their limit, tells you who needs you, and suggests one next step. It only reads your data. Nothing in Fuse360 is changed.</p></div></section>
+      <section class="ag3-sec"><h4>How this agent works</h4><div>${RULES.map(([w, d, c]) => `<div class="ag3-tl"><i style="--c:${c}"><b>${TL_ICON}</b></i><div><strong>${w}</strong><span>${d}</span></div></div>`).join('')}</div></section></div>`;
+}
+document.getElementById('ag3-nav').onclick = e => { const b = e.target.closest('[data-sec]'); if (b) { ag3Sec = b.dataset.sec; renderOpt3(); document.getElementById('ag3-content').scrollTop = 0; } };
+document.getElementById('ag3-content').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) { const c = CUSTOMERS.find(x => x.code === g.dataset.go); logEvent(`You chose “${c.action}” for ${c.name}`); return toast(`Opens ${c.name}'s ${OPENS[c.action]} in Fuse360`); }
+  const d = e.target.closest('[data-done],[data-dismiss]'); if (d) { current = CUSTOMERS.find(c => c.code === (d.dataset.done || d.dataset.dismiss)); return d.dataset.done ? close('done') : openDialog(); }
+  const r = e.target.closest('[data-open]'); if (r) openDetail(CUSTOMERS.find(c => c.code === r.dataset.open));
+});
+document.getElementById('ag3-back').onclick = () => showView('FuseAgents');
+document.getElementById('ag3-pause').onclick = e => { paused = !paused; e.currentTarget.textContent = paused ? 'Resume agent' : 'Pause agent'; toast(paused ? 'Risk Analyst paused. No checks until you resume' : 'Risk Analyst resumed. Next check tonight at 02:00'); };
+document.getElementById('ag3-rules').onclick = () => toast('Rule editing is not in this prototype yet');
+function setOpt(v) { // Option 1 / 2 / 3 switch: one select on FuseAgents home
+  localStorage.setItem('f360-ra-opt', v);
+  document.getElementById('ag-opt').value = v;
+  const av = document.getElementById('agents-view'); av.classList.toggle('opt2', v === '2'); av.classList.toggle('opt3', v === '3');
+  renderOpt2(); renderOpt3();
+  if (document.getElementById('agents-home').style.display !== 'none') renderAgentsHome();
+}
+document.getElementById('ag-opt').onchange = e => setOpt(e.target.value);
+setOpt(localStorage.getItem('f360-ra-opt') || '1');
+document.getElementById('ag-run').onclick = document.getElementById('ag3-run').onclick = () => run && !run.finished ? showRun() : startRun();
 renderCards(); renderTable();
 if (FIRST && location.hash === '#risk-analyst') showView('FuseAgents'); // not activated yet: no Risk Analyst page
 if (location.hash === '#agents') renderAgentsHome();
